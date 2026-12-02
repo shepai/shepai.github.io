@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<title>Intro to Robotics | Dexter Shepherd</title>
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<meta name="description" content="A free, interactive intro to robotics: program a simulated two-wheeled robot in Python and watch it in 3D. Motor control, sensors, Braitenberg vehicles, PID-style feedback control and state machines, with a certificate at the end.">
+	<link rel="stylesheet" type="text/css" href="../../style.css">
+	<link rel="stylesheet" type="text/css" href="../python-basics/course.css">
+	<link rel="stylesheet" type="text/css" href="robotics.css">
+	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+	<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
+	<link rel="shortcut icon" href="../../assets/test1.ico" type="favicon/ico">
+	<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+</head>
+<body class="backgroundC">
+<a class="skip-to" href="#gtgp-app">Skip to course content</a>
+<div class="topnav">
+<p class="title" align="center">Dexter Shepherd</p>
+<a align="left" class="topnavlogo"><img src="../../assets/eyeT.png" width="50px" height="50px" alt=""></a>
+<a class="topnavleft" href="../../index.html">Home</a>
+<a class="topnavleft" href="../../index.html#about">About</a>
+<a class="topnavleft" href="../../downloads.html">Downloads</a>
+<a class="topnavleft" href="../../contact.html">Contact</a><br>
+<a align="right" href="https://www.linkedin.com/in/dexter-shepherd-1a4a991b8/" class="fa fa-linkedin" aria-label="LinkedIn"></a>
+<a align="right" href="https://scholar.google.com/citations?hl=en&user=hJSy6CYAAAAJ" class="ai ai-google-scholar ai-2x" aria-label="Google Scholar"></a>
+<a align="right" href="https://github.com/shepai" class="fa fa-github" aria-label="GitHub"></a>
+<a class="topnavright" class="search-container"><input id="searchbar" type="text" placeholder="Search.." name="search"></a>
+<a href="#" class="topnavright"><i onclick="search()" class="icon fa fa-search"></i></a>
+<script src="../../search.js"></script>
+</div>
+
+<div class="gtgp">
+	<header class="gtgp-hero">
+		<p class="gtgp-crumb"><a href="../../tutorials.html">Tutorials</a> › Courses</p>
+		<h1>Intro to Robotics</h1>
+		<p class="gtgp-lead">Program a two-wheeled robot in Python and watch it drive in a <b>3D simulation</b>. You'll learn <b>motor control</b>, <b>reading sensors</b>, and how to make robots <b>carry out tasks on their own</b> - from Braitenberg vehicles to line followers, PD controllers and maze solvers. Every task is checked automatically; pass them all to earn a certificate.</p>
+		<p class="gtgp-lead rb-prereq">New to Python? Start with <a href="../python-basics/">Getting to Grips with Python</a> - variables, loops, if statements and functions are all you need.</p>
+		<div class="gtgp-meta">
+			<div class="gtgp-progress">
+				<div class="gtgp-progress-track" role="progressbar" aria-label="Course progress" aria-valuemin="0" aria-valuemax="29" aria-valuenow="0"><div id="gtgp-progress-bar"></div></div>
+				<span id="gtgp-progress-text">0 tasks complete</span>
+			</div>
+			<span id="gtgp-engine" class="gtgp-engine" aria-live="polite" data-state="loading">Starting Python…</span>
+			<button type="button" id="gtgp-reset" class="btn btn-ghost btn-small">Reset progress</button>
+		</div>
+	</header>
+
+	<div class="gtgp-layout">
+		<nav id="gtgp-nav" class="gtgp-nav" aria-label="Course modules"></nav>
+		<main id="gtgp-app" class="gtgp-app" tabindex="-1">
+			<noscript><p>This course needs JavaScript enabled to run Python and the robot simulator in your browser.</p></noscript>
+		</main>
+	</div>
+
+	<footer class="gtgp-foot">
+		<p>Your code runs in your browser using <a href="https://pyodide.org">Pyodide</a> and a lightweight robot simulator; nothing is sent to a server. The simulated robot follows the <a href="../../tutorials/openEduBot.html">OpenEduBot</a> wheelBot commands (<code>bot.motorOn(3, "f", 60)</code>), with motors 3 (left) and 4 (right). Progress is stored in a cookie (and code drafts in local storage) on this device only.</p>
+	</footer>
+</div>
+
+<script src="tasks.js"></script>
+<script src="viewer.js"></script>
+<script src="course.js"></script>
+</body>
+</html>

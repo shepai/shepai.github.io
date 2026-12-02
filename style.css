@@ -1748,3 +1748,50 @@ only screen and (max-width: 760px),
   .paper figure img.half,
   .paper figure img.wide { width: 100%; }
 }
+
+/* ===== Courses (tutorials.html) ===== */
+.sectionHeader {
+    width: 80%;
+    margin: 28px auto 6px;
+    border-bottom: 2px solid #0f0f0f;
+    padding-bottom: 4px;
+}
+.main .sectionHeader + p {
+    width: 80%;
+    margin-left: auto;
+    margin-right: auto;
+}
+.courseCard {
+    width: 80%;
+    margin: 14px auto 10px;
+    display: flex;
+    gap: 24px;
+    align-items: center;
+    background: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-left: 5px solid #910000;
+    border-radius: 6px;
+    padding: 18px 20px;
+    box-sizing: border-box;
+}
+.courseCard .projectImage { flex: none; }
+.courseBody { flex: 1; min-width: 0; }
+.courseDetails { font-size: 13px; color: #910000; font-weight: bold; margin-top: 4px; }
+.courseProgress { display: flex; align-items: center; gap: 10px; font-size: 13px; color: #4b5563; margin: 6px 0 12px; }
+.courseProgressTrack { flex: 1; max-width: 260px; height: 8px; background: #e5e7eb; border-radius: 4px; overflow: hidden; }
+.courseProgressTrack div { height: 100%; background: #910000; }
+.courseButton {
+    display: inline-block;
+    background: #910000;
+    color: #ffffff;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 14px;
+    padding: 8px 16px;
+    border-radius: 6px;
+}
+.courseButton:hover { background: #6e0000; }
+@media screen and (max-width: 600px) {
+    .sectionHeader, .main .sectionHeader + p, .courseCard { width: 100%; }
+    .courseCard { flex-direction: column; align-items: flex-start; }
+}

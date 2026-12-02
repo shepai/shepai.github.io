@@ -1,0 +1,61 @@
+/* Intro to Robotics - additions on top of ../python-basics/course.css */
+.gtgp .rb-prereq { font-size: .95rem; margin-top: -.4rem; }
+
+/* ---------- Stage: arena map before a run, 3D player after ---------- */
+.gtgp .stage { margin-top: 12px; }
+.gtgp .stage-map { display: block; width: 100%; height: 260px; border-radius: 6px; border: 1px solid var(--rule); background: #e7e5df; }
+.gtgp .stage-caption { font-size: .8rem; color: var(--muted); margin-top: 4px; }
+
+/* ---------- Player ---------- */
+.gtgp .rv { border: 1px solid var(--rule); border-radius: 8px; overflow: hidden; background: #fff; }
+.gtgp .rv-trials { display: flex; flex-wrap: wrap; gap: 6px; padding: 8px 10px 0; }
+.gtgp .rv-trials:empty { display: none; }
+.gtgp .rv-trial { font: inherit; font-size: .8rem; padding: 4px 10px; border-radius: 99px; border: 1px solid #c9ced4; background: #fff; cursor: pointer; color: var(--text); }
+.gtgp .rv-trial.is-on { background: var(--ink); color: #fff; border-color: var(--ink); }
+.gtgp .rv-stage { position: relative; height: clamp(240px, 42vw, 440px); background: #ecece9; margin-top: 8px; }
+.gtgp .rv-trials:empty + .rv-stage { margin-top: 0; }
+.gtgp .rv-canvas { display: block; width: 100%; height: 100%; touch-action: none; cursor: grab; }
+.gtgp .rv-canvas:active { cursor: grabbing; }
+.gtgp .rv-hud { position: absolute; left: 10px; top: 8px; font-size: .78rem; color: #374151; background: rgba(255, 255, 255, .78); padding: 2px 8px; border-radius: 4px; pointer-events: none; font-family: var(--mono); }
+.gtgp .rv-flash { position: absolute; right: 10px; top: 8px; font-size: .85rem; font-weight: bold; color: #fff; background: rgba(185, 28, 28, .9); padding: 3px 10px; border-radius: 4px; opacity: 0; transition: opacity .15s; pointer-events: none; }
+.gtgp .rv-flash.is-on { opacity: 1; }
+.gtgp .rv-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 8px 10px; border-top: 1px solid var(--rule); background: var(--soft); }
+.gtgp .rv-btn { font: inherit; font-size: 1rem; width: 34px; height: 30px; border-radius: 6px; border: 1.5px solid var(--ink); background: #fff; cursor: pointer; line-height: 1; }
+.gtgp .rv-btn:hover { background: #eee; }
+.gtgp .rv-play { background: var(--ink); color: #fff; }
+.gtgp .rv-scrub { flex: 1 1 140px; accent-color: var(--accent); min-width: 100px; }
+.gtgp .rv-time { font-family: var(--mono); font-size: .85rem; min-width: 52px; text-align: right; }
+.gtgp .rv-select { font: inherit; font-size: .85rem; padding: 3px 4px; border-radius: 6px; border: 1px solid #b9bec5; background: #fff; }
+.gtgp .rv-seg { display: inline-flex; border: 1.5px solid var(--ink); border-radius: 6px; overflow: hidden; }
+.gtgp .rv-segbtn { font: inherit; font-size: .82rem; padding: 4px 10px; border: 0; background: #fff; cursor: pointer; }
+.gtgp .rv-segbtn + .rv-segbtn { border-left: 1px solid #c9ced4; }
+.gtgp .rv-segbtn.is-on { background: var(--ink); color: #fff; }
+.gtgp .rv button:focus-visible, .gtgp .rv select:focus-visible, .gtgp .rv input:focus-visible { outline: 3px solid rgba(145, 0, 0, .5); outline-offset: 1px; }
+
+/* telemetry */
+.gtgp .rv-tele { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); border-top: 1px solid var(--rule); }
+.gtgp .rv-ti { background: #fff; padding: 6px 10px; box-shadow: 1px 0 0 var(--rule), 0 1px 0 var(--rule); }
+.gtgp .rv-tl { font-size: .7rem; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
+.gtgp .rv-tv { font-family: var(--mono); font-size: .9rem; color: var(--ink); white-space: nowrap; }
+.gtgp .rv-bars { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; margin-top: 3px; }
+.gtgp .rv-bar { position: relative; height: 6px; background: #eceef1; border-radius: 3px; overflow: hidden; }
+.gtgp .rv-bar i { position: absolute; top: 0; bottom: 0; left: 0; width: 0; background: var(--accent); }
+
+/* chart */
+.gtgp .rv-chartwrap { border-top: 1px solid var(--rule); padding: 6px 8px 4px; }
+.gtgp .rv-charttabs { display: flex; flex-wrap: wrap; gap: 4px; margin-bottom: 4px; }
+.gtgp .rv-ctab { font: inherit; font-size: .75rem; padding: 2px 9px; border-radius: 99px; border: 1px solid #c9ced4; background: #fff; cursor: pointer; color: var(--muted); }
+.gtgp .rv-ctab.is-on { background: var(--accent); border-color: var(--accent); color: #fff; }
+.gtgp .rv-chart { display: block; width: 100%; height: 150px; cursor: pointer; }
+
+/* console */
+.gtgp pre.rv-console { margin: 0; max-height: 150px; min-height: 2.4em; overflow: auto; background: var(--code-bg); color: var(--code-fg); font-family: var(--mono); font-size: 12.5px; padding: 8px 10px; white-space: pre-wrap; word-break: break-word; }
+.gtgp .rv-ct { color: #7d8590; }
+.gtgp .rv-cerr { color: #ff9b9b; }
+.gtgp .rv-cempty { color: #7d8590; font-style: italic; }
+
+@media (max-width: 600px) {
+  .gtgp .stage-map { height: 200px; }
+  .gtgp .rv-tele { grid-template-columns: repeat(2, 1fr); }
+  .gtgp .rv-chart { height: 120px; }
+}

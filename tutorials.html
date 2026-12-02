@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html>
 <head>
+	<meta charset="utf-8">
 	<title>SHEP AI</title>
 	<link rel="stylesheet" type="text/css" href="style.css">
 	<meta name="viewport" content="width=device-width, initial-scale=1">
@@ -33,7 +34,13 @@
 	<!-- the main content -->
 	<div class="main">
 		<h1 class="headerText">Tutorials</h1>
-		<p>Browse a list of tutorials made for various past projects of mine. </p>
+		<p>Browse interactive courses, and a list of tutorials made for various past projects of mine. </p>
+
+		<h2 class="sectionHeader">Courses</h2>
+		<p>Hands-on courses where you write and run real code in your browser. Every task is checked automatically, your progress is saved on this device, and you can download a certificate once you've completed them all.</p>
+		<div id="courseList"></div>
+
+		<h2 class="sectionHeader">Tutorials</h2>
 			
 	<div class="projectControls">
 
@@ -60,6 +67,78 @@
 </body>
 
 <script>
+// --------------------------------------------------
+// COURSES
+// Interactive courses. `cookie` is where the course
+// page saves progress, so we can show it here.
+// --------------------------------------------------
+
+const courses = [
+    {
+        title: "Getting to Grips with Python",
+        link: "courses/python-basics/",
+        icon: "assets/SHEPpython.png",
+        description: "Learn the scientific Python you need to load, inspect and visualise data - variables, loops, functions, NumPy, pandas and Matplotlib - as preparation for machine learning. Run code in your browser, pass every task, and earn a certificate.",
+        details: "7 modules · 36 auto-checked tasks · certificate",
+        cookie: "gtgp",
+        tasks: 36
+    },
+    {
+        title: "Intro to Robotics",
+        link: "courses/intro-robotics/",
+        icon: "assets/courses/intro-robotics.png",
+        description: "Program a two-wheeled robot in Python and watch it drive in a 3D simulation. Learn motor control, encoders and gyros, light, distance and line sensors, Braitenberg vehicles, P and PD control and state machines - finishing with a maze and a rescue mission.",
+        details: "7 modules · 29 simulated robot challenges · certificate",
+        cookie: "irb",
+        tasks: 29
+    }
+];
+
+function courseProgress(course) {
+    const raw = document.cookie.split("; ").find(c => c.startsWith(course.cookie + "="));
+    if (!raw) return { done: 0, total: course.tasks };
+    const parts = raw.slice(course.cookie.length + 1).split("~");
+    const total = parseInt(parts[3], 10) || course.tasks;
+    const done = (parts[5] || "").split("|").filter(e => e.split(":")[4] === "1").length;
+    return { done: Math.min(done, total), total: total };
+}
+
+function renderCourses() {
+    const list = document.getElementById("courseList");
+    list.innerHTML = "";
+    courses.forEach(course => {
+        const p = courseProgress(course);
+        const pct = Math.round(100 * p.done / p.total);
+        const label = p.done === 0 ? "Start course"
+            : p.done >= p.total ? "View your certificate"
+            : "Continue course";
+        const href = p.done >= p.total ? course.link + "#certificate" : course.link;
+        list.insertAdjacentHTML("beforeend", `
+            <div class="courseCard">
+                <a href="${href}">
+                    <img class="imageCircle2 projectImage" src="${course.icon}" alt="">
+                </a>
+                <div class="courseBody">
+                    <a class="projectTitle" href="${href}">${course.title}</a>
+                    <div class="courseDetails">${course.details}</div>
+                    <p class="textInfo projectDescription">${course.description}</p>
+                    <div class="courseProgress">
+                        <div class="courseProgressTrack" role="progressbar" aria-label="${course.title} progress"
+                             aria-valuemin="0" aria-valuemax="${p.total}" aria-valuenow="${p.done}">
+                            <div style="width:${pct}%"></div>
+                        </div>
+                        <span>${p.done} of ${p.total} tasks complete</span>
+                    </div>
+                    <a class="courseButton" href="${href}">${label} →</a>
+                </div>
+            </div>
+        `);
+    });
+}
+
+renderCourses();
+
+
 const projects = [
     {
         title: "Tactile Gym",
