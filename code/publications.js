@@ -26,6 +26,19 @@ const SITE_DATA = {
     },
     {
       "year": 2026,
+      "type": "dataset",
+      "title": "Multi-Robot Tactile Dataset From 3D-Printable Texture Benchmark",
+      "authors": "Contributors: Mateus Nazario Coelho, Frederico Martins de Sousa, Dexter Shepherd, Andrew Philippides, Thiago Eustaquio Alves de Oliveira, Vinicius Prado da Fonseca",
+      "venue": "Mendeley Data",
+      "links": [
+        {
+          "label": "dataset",
+          "url": "https://data.mendeley.com/datasets/dswydjfhny/1"
+        }
+      ]
+    },
+    {
+      "year": 2026,
       "type": "Preprint",
       "title": "A 3D-Printable Dataset for Fair Testing and Comparisons of Tactile Sensors",
       "authors": "Shepherd D., Herzig N., Husbands P., et al.",
