@@ -1,13 +1,12 @@
 <!DOCTYPE html>
-<html>
-<head>
-	<meta charset="utf-8">
+<html><head>
+	<meta charset="utf-8"/>
 	<title>TacTip gym environment | Dexter Shepherd</title>
-	<link rel="stylesheet" type="text/css" href="https://shepai.github.io/style.css">
-	<meta name="viewport" content="width=device-width, initial-scale=1">
-	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
-	<link rel="shortcut icon" href="https://shepai.github.io/assets/test1.ico" type="favicon/ico">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
+	<link href="https://shepai.github.io/style.css" rel="stylesheet" type="text/css"/>
+	<meta content="width=device-width, initial-scale=1" name="viewport"/>
+	<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css" rel="stylesheet"/>
+	<link href="https://shepai.github.io/assets/test1.ico" rel="shortcut icon" type="favicon/ico"/>
+  <link href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css" rel="stylesheet"/>
   <style>
     /* environment / results tables */
     .env-table { width: 100%; border-collapse: collapse; margin: 16px 0; font-size: 0.95em; }
@@ -29,35 +28,28 @@
 <div class="topnav">
 <p class="title">Dexter Shepherd</p>
 <div class="topnav-bar">
-	<a class="topnavlogo" href="../index.html"><img src="../assets/eyeT.png" width="50" height="50" alt="Home"></a>
-	<nav class="topnav-links" aria-label="Main">
+	<a class="topnavlogo" href="../index.html"><img alt="Home" height="50" src="../assets/eyeT.png" width="50"/></a>
+	<nav aria-label="Main" class="topnav-links">
 		<a href="../index.html">Home</a>
 		<a href="../index.html#about">About</a>
 		<a href="../publications.html">Publications</a>
 		<a href="../contact.html">Contact</a>
 	</nav>
 	<div class="topnav-social">
-		<a href="https://www.linkedin.com/in/dexter-shepherd-1a4a991b8/" class="fa fa-linkedin" aria-label="LinkedIn"></a>
-		<a href="https://scholar.google.com/citations?hl=en&amp;user=hJSy6CYAAAAJ" class="ai ai-google-scholar" aria-label="Google Scholar"></a>
-		<a href="https://github.com/shepai" class="fa fa-github" aria-label="GitHub"></a>
+		<a aria-label="LinkedIn" class="fa fa-linkedin" href="https://www.linkedin.com/in/dexter-shepherd-1a4a991b8/"></a>
+		<a aria-label="Google Scholar" class="ai ai-google-scholar" href="https://scholar.google.com/citations?hl=en&amp;user=hJSy6CYAAAAJ"></a>
+		<a aria-label="GitHub" class="fa fa-github" href="https://github.com/shepai"></a>
 	</div>
 </div>
 </div>
-<script src="https://shepai.github.io/search.js">
 
-</script>
 	<!-- the main content -->
-	<div class="main tutorial">
-        <h1 class="headerText">TacTip gym environment</h1>
-
- <img src="https://raw.githubusercontent.com/shepai/tactip-gym/refs/heads/main/assets/armgif.gif" width="100%">
-
-    <p>
+	<div class="main tutorial page-text"><h1>TacTip gym environment</h1><figure class="fig"><img src="https://raw.githubusercontent.com/shepai/tactip-gym/refs/heads/main/assets/armgif.gif" width="100%"/></figure><p class="lead">
         <strong>TacTip-gym</strong> is a reinforcement learning benchmark for testing <em>tactile</em>,
         <em>visual-tactile</em> and <em>visual</em> sensing on robots. It simulates the TacTip, a soft optical
         tactile sensor, in MuJoCo, and builds standard <code>Gymnasium</code> environments around it.
-    </p>
-    <p>
+    </p><p class="button-row"><a class="link-button" href="https://github.com/shepai/TacTip-gym" target="_blank"><i aria-hidden="true" class="fa fa-github"></i> Code on GitHub</a>
+</p><p>
         The gym has six tasks on three robots. Four share one <strong>robot arm</strong> with the TacTip as its
         fingertip: edge following, peg pushing, shape insertion and incline pushing. Each tests a different part
         of contact-rich manipulation, with the same arm, controller and Gym interface, so a method can be compared
@@ -66,8 +58,7 @@
         <strong>wheeled humanoid with two TacTip palms</strong> picks up soft and rigid objects by squeezing them,
         carries them to a target and puts them down, gripping firmly enough to hold heavy, slippery objects
         without crushing soft ones.
-    </p>
-    <p>
+    </p><p>
         The package is built so that a researcher changes <strong>what is being tested</strong> through
         configuration rather than code. The task, the sensor mounted on the robot, how that sensor is read, which
         inputs the policy gets and how they are fused are all chosen independently, and your own simulated sensor
@@ -76,22 +67,16 @@
         what a real robot would actually have. The <strong>tactile image</strong> is what the camera inside the
         TacTip sees. <strong>Vision</strong> is a small camera image. Training with privileged input first is a quick
         way to check that a task, reward and controller work before moving to the harder sensing versions.
-    </p>
- <div id="table-of-contents">
+    </p><div id="table-of-contents">
     <h2>Contents</h2>
-</div>
-
-    <div class="box">
+</div><div class="box">
         <h3>What is TacTip?</h3>
         <p>
             The TacTip is a biomimetic optical tactile sensor that uses a gel-like surface and internal markers
             tracked by a camera to measure deformation. This allows robots to "feel" contact, edges, texture,
             and shear forces in a way similar to human touch.
         </p>
-    </div>
-
-    <h3>Key Features</h3>
-    <ul>
+    </div><h3>Key Features</h3><ul>
         <li>Gym-style API for reinforcement learning compatibility</li>
         <li>Simulated tactile observations based on TacTip sensor physics</li>
         <li>Choose the policy's inputs with one argument: privileged state, tactile markers, the TacTip's own camera image, a robot camera, taxel events, or any mix</li>
@@ -108,10 +93,7 @@
         <li>One TacTip model reused on any robot: tools to cut it out of a scene and attach renamed copies wherever they are needed</li>
         <li>A command line to list the tasks and sensors, inspect a task's inputs, and train or evaluate from a config file</li>
         <li>Useful for sim-to-real tactile robotics research</li>
-    </ul>
-
-    <h3>Typical Use Cases</h3>
-    <ul>
+    </ul><h3>Typical Use Cases</h3><ul>
         <li>Edge and surface following with tactile feedback</li>
         <li>Object manipulation using touch perception</li>
         <li>Learning contact-rich policies for soft robotics</li>
@@ -120,15 +102,9 @@
         <li>Learning to cope with hidden physical properties such as friction</li>
         <li>Legged locomotion that feels the ground: stable walking on surfaces that change underfoot</li>
         <li>Bimanual grasping by touch: gripping hard enough, but not too hard, for objects whose weight and softness are unknown</li>
-    </ul>
-
-    <h3>Environment Structure</h3>
-    <p>
+    </ul><h3>Environment Structure</h3><p>
         All environments follow the standard Gym interface:
-    </p>
-
-    <pre><code>
-import gymnasium as gym
+    </p><pre><code>import gymnasium as gym
 import tactip_mujoco_gym                            # registers the tasks
 
 env = gym.make("TacArm-peg")                        # privileged observations (default)
@@ -137,45 +113,27 @@ env = gym.make("TacArm-peg")                        # privileged observations (d
 # env = gym.make("TacHumanoid-pick", obs_modes=["object", "tactile"])
 obs, info = env.reset()
 action = policy(obs)
-obs, reward, terminated, truncated, info = env.step(action)
-    </code></pre>
-
-    <p>
+obs, reward, terminated, truncated, info = env.step(action)</code></pre><p>
         From the command line:
-    </p>
-
-<pre><code>python -m tactip_mujoco_gym list                    # tasks, sensor readouts and sensor models
-python -m tactip_mujoco_gym describe TacArm-peg     # a task's inputs, whether each is available, shapes</code></pre>
-
-    <h3>Why TacTip-gym?</h3>
-    <p>
+    </p><pre><code>python -m tactip_mujoco_gym list                    # tasks, sensor readouts and sensor models
+python -m tactip_mujoco_gym describe TacArm-peg     # a task's inputs, whether each is available, shapes</code></pre><h3>Why TacTip-gym?</h3><p>
         Traditional RL environments rely on visual or state-based inputs. TacTip-gym introduces
         <strong>high-dimensional tactile observations</strong>, enabling research into:
-    </p>
-
-    <ul>
+    </p><ul>
         <li>Contact-driven learning</li>
         <li>Robust manipulation under uncertainty</li>
         <li>Sensorimotor learning from touch</li>
-    </ul>
-
-    <div class="box">
+    </ul><div class="box">
         <p>
             This project is ideal for researchers working in robotics, reinforcement learning,
             and tactile perception who want to explore how machines can learn from touch.
         </p>
-    </div>
-
-<h2 id="pipeline">Choosing What Is Being Tested</h2>
-
-<p>
+    </div><h2 id="pipeline">Choosing What Is Being Tested</h2><p>
   A comparison should change one thing at a time. Each part of the pipeline is therefore its own choice, with a
   default that matches how the benchmark has been run so far:
-</p>
-
-<div class="table-wrap">
+</p><div class="table-wrap">
 <table class="env-table">
-  <tr><th>You choose</th><th>How</th><th>Default</th></tr>
+  <tbody><tr><th>You choose</th><th>How</th><th>Default</th></tr>
   <tr><td>The task and robot</td><td>The Gym id: <code>TacArm-peg</code>, <code>TacQuad-walk</code>, <code>TacHumanoid-pick</code>, ...</td><td></td></tr>
   <tr><td>The sensor hardware on the robot</td><td><code>sensor_xml=</code> a registered name or a stand-alone MuJoCo file</td><td>The TacTip</td></tr>
   <tr><td>How the sensor is read</td><td><code>sensors={key: readout}</code>: change, add or remove inputs</td><td>Markers, in-sensor camera, robot camera, taxel events</td></tr>
@@ -183,123 +141,101 @@ python -m tactip_mujoco_gym describe TacArm-peg     # a task's inputs, whether e
   <tr><td>How the inputs are fused</td><td><code>obs_format="flat"</code> or <code>"dict"</code>, and pretrained <code>encoders=</code></td><td>One flat vector</td></tr>
   <tr><td>Task constants</td><td><code>overrides={"TIP_R": 0.03}</code>: geometry, gains, reward weights</td><td>The class constants</td></tr>
   <tr><td>All of the above, plus training</td><td>One YAML or JSON experiment file, with variants</td><td></td></tr>
-</table>
-</div>
-
-<pre><code>env = gym.make("TacArm-peg",
+</tbody></table>
+</div><pre><code>env = gym.make("TacArm-peg",
                sensor_xml="examples/custom_sensor/rigid_pad.xml",   # a different sensor on the arm
                sensors={"contact": "examples.custom_sensor.pad_contact:PadContact"},
                obs_modes=["contact"],                               # read as contact force
-               overrides={"TIP_R": 0.02})                           # the pad's radius</code></pre>
-
-<p>
+               overrides={"TIP_R": 0.02})                           # the pad's radius</code></pre><p>
   Every setting is checked when the environment is made: an unknown input, or one the mounted sensor cannot
   provide (a sensor without markers has no <code>tactile</code> input), fails with an explanation instead of
   quietly changing the experiment.
-</p>
-
-<h2 id="environments">The Environments at a Glance</h2>
-
-<p>
+</p><h2 id="environments">The Environments at a Glance</h2><p>
   The four arm environments inherit from a common <code>RobotArmEnv</code> class, which itself builds
   on <code>TactileGymEnv</code>. The base class owns the arm, the controller, the sensor mounting,
   the observation inputs and the reset logic. Each task then supplies its own scene, task state,
   reward and termination rule. The quadruped and the humanoid build directly on
   <code>TactileGymEnv</code>, so all six tasks share the same inputs, readouts and sensor options
   (see <a href="#quadruped">Environment 5</a> and <a href="#humanoid">Environment 6</a>).
-</p>
-
-<div class="table-wrap">
+</p><div class="table-wrap">
 <table class="env-table">
-  <tr>
+  <tbody><tr>
     <th>Environment (ID)</th>
     <th>Task</th>
-    <th>Observation size<br>privileged / tactile</th>
+    <th>Observation size<br/>privileged / tactile</th>
     <th>Action</th>
     <th>Episode</th>
     <th>Success</th>
   </tr>
   <tr>
-    <td><strong>Edge following</strong><br><code>TacArm-edge</code></td>
+    <td><strong>Edge following</strong><br/><code>TacArm-edge</code></td>
     <td>Start touching the top edge of a randomly rotated block and follow it all the way round</td>
     <td>22 / 435</td>
     <td>3: x, y, z</td>
-    <td>400 steps (8&nbsp;s)</td>
+    <td>400 steps (8 s)</td>
     <td>One full anticlockwise lap</td>
   </tr>
   <tr>
-    <td><strong>Peg</strong><br><code>TacArm-peg</code></td>
+    <td><strong>Peg</strong><br/><code>TacArm-peg</code></td>
     <td>Start touching an upright cylinder and push it into a hole in the platform</td>
     <td>20 / 434</td>
     <td>2: x, y</td>
-    <td>250 steps (5&nbsp;s)</td>
+    <td>250 steps (5 s)</td>
     <td>Cylinder drops into the hole</td>
   </tr>
   <tr>
-    <td><strong>ShapeInsertion</strong><br><code>TacArm-shape</code></td>
+    <td><strong>ShapeInsertion</strong><br/><code>TacArm-shape</code></td>
     <td>Start touching one of four shapes and push it into its own hole</td>
     <td>25 / 434</td>
     <td>2: x, y</td>
-    <td>300 steps (6&nbsp;s)</td>
+    <td>300 steps (6 s)</td>
     <td>Shape goes into the correct hole</td>
   </tr>
   <tr>
-    <td><strong>Incline</strong><br><code>TacArm-hill</code></td>
+    <td><strong>Incline</strong><br/><code>TacArm-hill</code></td>
     <td>Intercept a ball rolling down a ramp, then push it to the top. Ramp friction changes every episode</td>
     <td>23 (24 with friction) / 434</td>
     <td>2: along the slope, sideways</td>
-    <td>300 steps (6&nbsp;s)</td>
-    <td>Ball within 4&nbsp;cm of the top</td>
+    <td>300 steps (6 s)</td>
+    <td>Ball within 4 cm of the top</td>
   </tr>
   <tr>
-    <td><strong>Quadruped walking</strong><br><code>TacQuad-walk</code></td>
+    <td><strong>Quadruped walking</strong><br/><code>TacQuad-walk</code></td>
     <td>Follow a velocity command across ground whose friction, softness, bounce and roughness change from tile to tile</td>
     <td>110 / 1,749</td>
     <td>12: joint targets</td>
-    <td>1000 steps (20&nbsp;s)</td>
+    <td>1000 steps (20 s)</td>
     <td>Stays up for the whole episode</td>
   </tr>
   <tr>
-    <td><strong>Humanoid pick and place</strong><br><code>TacHumanoid-pick</code></td>
+    <td><strong>Humanoid pick and place</strong><br/><code>TacHumanoid-pick</code></td>
     <td>Squeeze-grasp a soft or rigid object between two TacTip palms, carry it to a target on the table and put it down</td>
     <td>61 / 878</td>
     <td>7 (bimanual) or 9 (independent)</td>
-    <td>1000 steps (20&nbsp;s)</td>
+    <td>1000 steps (20 s)</td>
     <td>Object lifted, then resting on the target with both hands off it</td>
   </tr>
-</table>
-</div>
-
-<p>
+</tbody></table>
+</div><p>
   The tactile sizes are for the 71-marker TacTip (426 values per sensor: displacement and change for
   every marker; the quadruped has four sensors and the humanoid two). The humanoid sizes are for the
-  bimanual action layout. Every task runs its policy at 50&nbsp;Hz: each arm step is 20 MuJoCo steps of
-  1&nbsp;ms, and each quadruped and humanoid step is 10 steps of 2&nbsp;ms.
-</p>
-
-<h2 id="observations">Observation Inputs</h2>
-
-<p>
+  bimanual action layout. Every task runs its policy at 50 Hz: each arm step is 20 MuJoCo steps of
+  1 ms, and each quadruped and humanoid step is 10 steps of 2 ms.
+</p><h2 id="observations">Observation Inputs</h2><p>
   Every observation starts with a short <strong>proprioception</strong> block, because a real robot always knows
   its own state. On the arm it is:
-</p>
-
-<ul>
+</p><ul>
   <li>Fingertip position (3)</li>
-  <li>Commanded fingertip position minus measured fingertip position, divided by 1&nbsp;cm (3).
+  <li>Commanded fingertip position minus measured fingertip position, divided by 1 cm (3).
       When the fingertip is pressed against something it lags behind the command, so this acts
       as a rough force sense.</li>
   <li>The smoothed velocity command the arm is currently following (2, or 3 for edge following)</li>
-</ul>
-
-<p>
+</ul><p>
   The quadruped's is its IMU, joints, command and last action, and the humanoid's is its hands, base and target.
   After it come the inputs you select:
-</p>
-
-<div class="table-wrap">
+</p><div class="table-wrap">
 <table class="env-table">
-  <tr>
+  <tbody><tr>
     <th>Input</th>
     <th>Comes from</th>
     <th>Contents</th>
@@ -317,7 +253,7 @@ python -m tactip_mujoco_gym describe TacArm-peg     # a task's inputs, whether e
     <td><strong><code>object</code></strong></td>
     <td>The task (humanoid)</td>
     <td>What a camera-based object tracker would give: position, velocity, orientation, size and shape</td>
-    <td>&ndash; / &ndash; / 29</td>
+    <td>– / – / 29</td>
   </tr>
   <tr>
     <td><strong><code>tactile</code></strong></td>
@@ -332,20 +268,20 @@ python -m tactip_mujoco_gym describe TacArm-peg     # a task's inputs, whether e
     <td>Readout <code>tactip_camera</code></td>
     <td>What the camera inside each TacTip sees: the pins against a dark background, as a real TacTip's
         camera does. With several sensors the images are stacked along the colour channels</td>
-    <td>64&nbsp;&times;&nbsp;64&nbsp;&times;&nbsp;3 / 64&nbsp;&times;&nbsp;64&nbsp;&times;&nbsp;12 / 64&nbsp;&times;&nbsp;64&nbsp;&times;&nbsp;6</td>
+    <td>64 × 64 × 3 / 64 × 64 × 12 / 64 × 64 × 6</td>
   </tr>
   <tr>
     <td><strong><code>vision</code></strong></td>
     <td>Readout <code>camera</code></td>
-    <td>A 64&nbsp;&times;&nbsp;64 colour image from <code>handcam</code>, a camera on the sensor mount (the
+    <td>A 64 × 64 colour image from <code>handcam</code>, a camera on the sensor mount (the
         quadruped and humanoid use <code>headcam</code>). Grey and depth images are also available</td>
-    <td>64&nbsp;&times;&nbsp;64&nbsp;&times;&nbsp;3</td>
+    <td>64 × 64 × 3</td>
   </tr>
   <tr>
     <td><strong><code>events</code></strong></td>
     <td>Readout <code>taxel_events</code></td>
     <td>Event counts from the grids of touch sensors (taxels) on the arm scenes' objects</td>
-    <td>One per taxel / &ndash; / &ndash;</td>
+    <td>One per taxel / – / –</td>
   </tr>
   <tr>
     <td>Your own</td>
@@ -353,150 +289,98 @@ python -m tactip_mujoco_gym describe TacArm-peg     # a task's inputs, whether e
     <td>Anything you add with <code>sensors=</code> (see <a href="#custom">Adding Your Own Sensor</a>)</td>
     <td></td>
   </tr>
-</table>
-</div>
-
-<p>
+</tbody></table>
+</div><p>
   The inputs are chosen when the environment is made, or changed afterwards. Either way the observation
   space is rebuilt from a real observation, so its size can never get out of step with what
   <code>step()</code> returns. <code>python -m tactip_mujoco_gym describe &lt;task&gt;</code> lists the inputs
   a task offers and whether each one is available with the current sensor.
-</p>
-
-<pre><code>env = gym.make("TacArm-peg", obs_modes=["tactile"])                     # touch only
+</p><pre><code>env = gym.make("TacArm-peg", obs_modes=["tactile"])                     # touch only
 env = gym.make("TacArm-peg", obs_modes=["tactile", "vision"],
                obs_format="dict")                                     # each input under its own key
 env = gym.make("TacArm-peg", obs_modes=["tactile_image"], obs_format="dict")   # visual tactile
-env.unwrapped.set_obs_modes(vision=False)                             # switch later; rebuilds the space</code></pre>
-
-<p>
+env.unwrapped.set_obs_modes(vision=False)                             # switch later; rebuilds the space</code></pre><p>
   <code>obs_modes</code> can also be a dictionary (<code>{"tactile": True}</code>, keys left out are off) or a
   string (<code>"tactile+vision"</code>). The default is privileged input only, and the older
   <code>privileged=False</code> argument still works: it means tactile only.
-</p>
-
-<h3>Formats and Fusion</h3>
-
-<p>
+</p><h3>Formats and Fusion</h3><p>
   With the default <code>obs_format="flat"</code>, the selected inputs are joined into one vector, in the order
   proprioception, task inputs, sensor inputs (images are flattened and scaled to 0 to 1). With
   <code>obs_format="dict"</code> each input keeps its own entry, and images stay images, ready for a convolutional
   encoder. Training offers four ways to fuse them:
-</p>
-
-<div class="table-wrap">
+</p><div class="table-wrap">
 <table class="env-table">
-  <tr><th>Setting</th><th>What fuses the inputs</th></tr>
+  <tbody><tr><th>Setting</th><th>What fuses the inputs</th></tr>
   <tr><td><code>obs_format="flat"</code></td><td>One MLP on the whole vector (early fusion)</td></tr>
   <tr><td><code>obs_format="dict"</code></td><td>Stable-Baselines3's <code>MultiInputPolicy</code>: a small CNN on each image input and an MLP on the rest, then joined</td></tr>
   <tr><td><code>encoders="encoders/peg_vt.pt"</code></td><td>Pretrained encoders per input, then an MLP (late fusion; see <a href="#training">Training</a>)</td></tr>
   <tr><td><code>encoders="scratch"</code></td><td>The same networks without pretraining</td></tr>
-</table>
-</div>
-
-<h3>Readouts</h3>
-
-<p>
+</tbody></table>
+</div><h3>Readouts</h3><p>
   Each sensor input is computed by a <strong>readout</strong>: a small class that turns the simulation into an
   observation. The marker and camera readouts work on every robot and on every mounted sensor (the arm's one TacTip,
   the quadruped's four feet, the humanoid's two hands); the taxel readout works wherever a scene has taxels.
   <code>sensors=</code> changes them per environment:
-</p>
-
-<div class="table-wrap">
+</p><div class="table-wrap">
 <table class="env-table">
-  <tr><th>Readout</th><th>Default input</th><th>Arguments (all optional)</th></tr>
+  <tbody><tr><th>Readout</th><th>Default input</th><th>Arguments (all optional)</th></tr>
   <tr><td><code>tactip_markers</code></td><td><code>tactile</code></td><td><code>marker_prefix</code>, <code>frame_site</code>, <code>scale</code> (mm), <code>clip</code> (20), <code>velocity</code> (on)</td></tr>
   <tr><td><code>tactip_camera</code></td><td><code>tactile_image</code></td><td><code>camera</code>, <code>width</code>, <code>height</code> (64), <code>mode</code> (rgb or gray)</td></tr>
   <tr><td><code>camera</code></td><td><code>vision</code></td><td><code>camera</code>, <code>width</code>, <code>height</code> (64), <code>mode</code> (rgb, gray or depth), <code>max_depth</code>, <code>shadows</code>, <code>antialias</code></td></tr>
-  <tr><td><code>taxel_events</code></td><td><code>events</code></td><td><code>prefix</code>, <code>threshold</code> (0.02&nbsp;N), <code>clip</code> (5)</td></tr>
-</table>
-</div>
-
-<pre><code>gym.make("TacArm-peg", sensors={"tactile": {"clip": 10}})               # tweak a default readout
+  <tr><td><code>taxel_events</code></td><td><code>events</code></td><td><code>prefix</code>, <code>threshold</code> (0.02 N), <code>clip</code> (5)</td></tr>
+</tbody></table>
+</div><pre><code>gym.make("TacArm-peg", sensors={"tactile": {"clip": 10}})               # tweak a default readout
 gym.make("TacArm-peg", sensors={"vision": {"width": 96, "mode": "depth"}})
 gym.make("TacArm-peg", sensors={"wrist": {"type": "camera", "camera": "my_cam"}},
          obs_modes=["tactile", "wrist"])                                # a second camera as a new input
 gym.make("TacArm-peg", sensors={"force": "my_package.sensors:WristForce"},
          obs_modes=["force"])                                           # your own readout
-gym.make("TacArm-peg", sensors={"tactile_image": None})                 # remove an input</code></pre>
-
-<p>
+gym.make("TacArm-peg", sensors={"tactile_image": None})                 # remove an input</code></pre><p>
   The marker readout returns every <code>s_c*</code> marker site in each sensor's own frame. The untouched
   marker positions are recorded once when the environment is built, with the sensor in free space, and every
   tactile observation is measured against them. Values are reported in millimetres so they are already of order one.
-</p>
-
-<h3>Taxel Events</h3>
-
-<p>
+</p><h3>Taxel Events</h3><p>
   Any object or plane in the arm scenes can also be covered in a dense grid of touch sensors (taxels). As the
   <code>events</code> input they give one value per taxel: the signed number of events since the previous step,
   where an event fires whenever a taxel's force changes by more than a threshold, like a neuromorphic sensor.
   While events are switched off, MuJoCo's sensor evaluation is disabled entirely, because computing
   thousands of unused touch sensors was a large part of the simulation cost.
-</p>
-
-<pre><code>env = gym.make("TacArm-peg", obs_modes=["tactile", "events"])    # an input like any other
-events = env.unwrapped.get_events()       # raw events: [taxel_index, polarity, time]</code></pre>
-
-<h2 id="hardware">Sensor Hardware</h2>
-
-<p>
+</p><pre><code>env = gym.make("TacArm-peg", obs_modes=["tactile", "events"])    # an input like any other
+events = env.unwrapped.get_events()       # raw events: [taxel_index, polarity, time]</code></pre><h2 id="hardware">Sensor Hardware</h2><p>
   <code>sensor_xml=</code> chooses the sensor mounted on the robot: a registered name (<code>"tactip"</code>, the
   default), or a stand-alone MuJoCo file holding just the sensor. Every element is renamed when it is attached, so
   the same file can be mounted several times:
-</p>
-
-<div class="table-wrap">
+</p><div class="table-wrap">
 <table class="env-table">
-  <tr><th>Robot</th><th>Where the sensor goes</th><th>Mounts</th></tr>
+  <tbody><tr><th>Robot</th><th>Where the sensor goes</th><th>Mounts</th></tr>
   <tr><td>Arm</td><td>The fingertip. The TacTip is written into the scene files, which load exactly as before by default. With another sensor, the built-in TacTip and everything that refers to it are cut out of the scene, and the new sensor is attached so that its tip sits where the TacTip's tip was. The point the controller moves stays where it is</td><td>1: <code>tip</code></td></tr>
   <tr><td>Quadruped</td><td>Every foot, with the tip where the original foot touched the ground</td><td>4: <code>FL</code> <code>FR</code> <code>RL</code> <code>RR</code></td></tr>
   <tr><td>Humanoid</td><td>Each palm, on the side of the wrist, so the two face each other</td><td>2: <code>left</code> <code>right</code></td></tr>
-</table>
-</div>
-
-<pre><code>gym.make("TacArm-peg", sensor_xml="my_sensor.xml", obs_modes=["privileged"])
+</tbody></table>
+</div><pre><code>gym.make("TacArm-peg", sensor_xml="my_sensor.xml", obs_modes=["privileged"])
 gym.make("TacQuad-walk", sensor_xml="my_tactip_variant.xml", obs_modes=["tactile"])
-gym.make("TacArm-peg", sensor_stiffness=3.0, obs_modes=["tactile"])       # the TacTip with a stiffer skin</code></pre>
-
-<p>
+gym.make("TacArm-peg", sensor_stiffness=3.0, obs_modes=["tactile"])       # the TacTip with a stiffer skin</code></pre><p>
   To place a sensor, the gym needs to know where its tip is and which way it faces. A TacTip-style sensor gives
   this through its markers: a sphere is fitted to them. A sensor without markers marks its tip with a site called
   <code>sensor_tip</code>, whose z axis points out of the sensing surface:
-</p>
-
-<pre><code>&lt;site name="sensor_tip" pos="0 0 0.024" zaxis="0 0 1"/&gt;</code></pre>
-
-<p>
+</p><pre><code>&lt;site name="sensor_tip" pos="0 0 0.024" zaxis="0 0 1"/&gt;</code></pre><p>
   Constants that depend on the sensor's shape (such as the push height and the fingertip radius) can be changed with
   <code>overrides</code>, and <code>check_envs.py --sensor-xml my_sensor.xml</code> measures the new sensor and
   checks that the hand-written controller still solves each arm task with it.
   <code>sensor_xml="tactip"</code> rebuilds the arm with the stand-alone TacTip attached in code, which matches the
   built-in one: a good first check that sensor swapping works on your machine.
-</p>
-
-<h2 id="custom">Adding Your Own Sensor</h2>
-
-<p>
+</p><h2 id="custom">Adding Your Own Sensor</h2><p>
   A simulated sensor is two independent parts, and you can supply either or both:
-</p>
-
-<ol>
+</p><ol>
   <li><strong>Hardware:</strong> a stand-alone MuJoCo file with the sensor's bodies (and a <code>sensor_tip</code>
       site if it has no TacTip markers). Mount it with <code>sensor_xml=</code>.</li>
   <li><strong>A readout:</strong> a short class that turns the simulation into an observation. Add it with
       <code>sensors=</code>.</li>
-</ol>
-
-<p>
+</ol><p>
   The repository's <code>examples/custom_sensor/</code> folder does both: <code>rigid_pad.xml</code> is a rigid pad
   with no markers, and <code>pad_contact.py</code> reads the net contact force and contact point on each mounted copy.
   The readout looks like this:
-</p>
-
-<pre><code>import numpy as np
+</p><pre><code>import numpy as np
 from tactip_mujoco_gym.sensors import Sensor, SensorUnavailable, register_sensor, subtree_geoms
 
 @register_sensor("pad_contact")
@@ -517,28 +401,18 @@ class PadContact(Sensor):
 
     def observe(self, env):                      # once per environment step
         ...
-        return np.array(..., dtype=np.float32)</code></pre>
-
-<pre><code>env = gym.make("TacArm-peg", sensor_xml="examples/custom_sensor/rigid_pad.xml",
-               sensors={"contact": PadContact()}, obs_modes=["contact"])</code></pre>
-
-<p>
+        return np.array(..., dtype=np.float32)</code></pre><pre><code>env = gym.make("TacArm-peg", sensor_xml="examples/custom_sensor/rigid_pad.xml",
+               sensors={"contact": PadContact()}, obs_modes=["contact"])</code></pre><p>
   A readout can also hook into the rest of the life cycle: a rest calibration with the sensor untouched, the start
   of each episode, every physics step (for event-style sensors) and every environment step. Everything it needs is
   on the environment: the MuJoCo model and data, the mounted copies of the sensor (each with its name prefix, root
   body and reference frame) and the task constants. Readouts can be named in config files as
   <code>"package.module:ClassName"</code>, and a separate Python package can register them through an entry point,
   so a sensor can be shared without changing the gym.
-</p>
-
-<h2 id="configs">Experiment Configs</h2>
-
-<p>
+</p><h2 id="configs">Experiment Configs</h2><p>
   One YAML file says what is being tested: the task, robot options, sensor hardware, readouts, inputs, fusion and
   training settings. <strong>Variants</strong> turn one file into a set of comparisons, each merged over the base:
-</p>
-
-<pre><code># configs/peg_sensing.yaml (shortened)
+</p><pre><code># configs/peg_sensing.yaml (shortened)
 name: peg
 env: TacArm-peg
 env_kwargs: {start_touching: true}
@@ -548,72 +422,46 @@ variants:
   tactile:       {obs_modes: [tactile]}
   tactile_image: {obs_modes: [tactile_image], obs_format: dict}
   vision:        {obs_modes: [vision], obs_format: dict}
-  visuotactile:  {obs_modes: [tactile, vision], obs_format: dict}</code></pre>
-
-<pre><code>python -m tactip_mujoco_gym train configs/peg_sensing.yaml                 # every variant in turn
+  visuotactile:  {obs_modes: [tactile, vision], obs_format: dict}</code></pre><pre><code>python -m tactip_mujoco_gym train configs/peg_sensing.yaml                 # every variant in turn
 python -m tactip_mujoco_gym train configs/peg_sensing.yaml --variant tactile
 python -m tactip_mujoco_gym train configs/peg_sensing.yaml --dry-run       # print the runs only
-python -m tactip_mujoco_gym evaluate configs/peg_sensing.yaml --episodes 50</code></pre>
-
-<p>
+python -m tactip_mujoco_gym evaluate configs/peg_sensing.yaml --episodes 50</code></pre><p>
   Unknown keys are an error, so a typo fails straight away instead of being silently ignored. The repository comes
   with example configs:
-</p>
-
-<div class="table-wrap">
+</p><div class="table-wrap">
 <table class="env-table">
-  <tr><th>File</th><th>Compares</th></tr>
+  <tbody><tr><th>File</th><th>Compares</th></tr>
   <tr><td><code>peg_sensing.yaml</code></td><td>Every sensing input on the peg task, including frozen pretrained encoders</td></tr>
   <tr><td><code>sensor_hardware.yaml</code></td><td>The built-in TacTip, the same TacTip attached in code, a stiffer skin, and the custom pad</td></tr>
   <tr><td><code>edge_tactile.yaml</code></td><td>A single run with a tweaked readout</td></tr>
   <tr><td><code>quadruped_touch.yaml</code></td><td>Privileged teacher, blind and touch, on proxy and TacTip feet</td></tr>
   <tr><td><code>humanoid_touch.yaml</code></td><td>Object tracker, tracker plus touch, and camera plus touch</td></tr>
-</table>
-</div>
-
-<h2 id="shared">Shared Robot and Controller</h2>
-
-<p>
+</tbody></table>
+</div><h2 id="shared">Shared Robot and Controller</h2><p>
   The robot arm is simulated in MuJoCo. The learning agent controls the movement of the
   fingertip rather than each individual joint. The fingertip is represented by an end-effector
   site called <code>ee_site</code>.
-</p>
-
-<h3>How Does the Agent Ask the Arm to Move?</h3>
-
-<p>
+</p><h3>How Does the Agent Ask the Arm to Move?</h3><p>
   Every action component lies between -1 and 1 and is read as a fingertip <em>velocity</em>.
   Before it is used, it passes through a light low-pass filter:
-</p>
-
-<pre><code>velocity_cmd = 0.6 * velocity_cmd + 0.4 * action
-target      += velocity_cmd * 0.005                # 5 mm per step at full speed (0.25 m/s)</code></pre>
-
-<p>
+</p><pre><code>velocity_cmd = 0.6 * velocity_cmd + 0.4 * action
+target      += velocity_cmd * 0.005                # 5 mm per step at full speed (0.25 m/s)</code></pre><p>
   The filter matters more than it looks. Early in training the agent's actions are mostly
   exploration noise, and unfiltered noise jerks the fingertip back and forth. In the peg task that
   knocks the cylinder over almost every time, so the agent never sees a successful push to learn
   from. With the filter, a roughly correct policy plus the same noise went from 0 to 12 successes
   out of 16 attempts. The filtered velocity is part of the observation, so the agent always knows
   what the arm is currently doing.
-</p>
-
-<p>
+</p><p>
   The action size depends on the task:
-</p>
-
-<ul>
+</p><ul>
   <li><strong>Peg and ShapeInsertion:</strong> 2 dimensions (x and y). The fingertip height is held
-      1.5&nbsp;cm above the platform, low on the object, so it slides rather than tips.</li>
+      1.5 cm above the platform, low on the object, so it slides rather than tips.</li>
   <li><strong>Incline:</strong> 2 dimensions in the ramp's own coordinates: along the slope and sideways.
       The height is set from the ramp surface.</li>
-  <li><strong>Edge following:</strong> 3 dimensions. x and y move at up to 4&nbsp;mm per step; z moves at
-      up to 1.5&nbsp;mm per step, so the contact depth can be controlled finely.</li>
-</ul>
-
-<h3>How Does the Robot Actually Move?</h3>
-
-<ol>
+  <li><strong>Edge following:</strong> 3 dimensions. x and y move at up to 4 mm per step; z moves at
+      up to 1.5 mm per step, so the contact depth can be controlled finely.</li>
+</ul><h3>How Does the Robot Actually Move?</h3><ol>
   <li>
     <strong>The agent produces an action.</strong>
     It is clipped to -1 to 1 and smoothed into a velocity command.
@@ -625,7 +473,7 @@ target      += velocity_cmd * 0.005                # 5 mm per step at full speed
   </li>
   <li>
     <strong>The leash is applied.</strong>
-    The command may not run more than 1&nbsp;cm ahead of the measured fingertip. When the fingertip is
+    The command may not run more than 1 cm ahead of the measured fingertip. When the fingertip is
     blocked (pushing against something heavy, or pressing into a surface) the command stops there
     instead of running away. It is never pulled back towards the measured fingertip, so a slightly
     sagging arm cannot drag it downwards.
@@ -642,62 +490,44 @@ target      += velocity_cmd * 0.005                # 5 mm per step at full speed
   </li>
   <li>
     <strong>MuJoCo advances the simulation.</strong>
-    The joint targets are blended in over 20 physics steps (20&nbsp;ms) and the robot moves.
+    The joint targets are blended in over 20 physics steps (20 ms) and the robot moves.
   </li>
-</ol>
-
-<h4>Inverse Kinematics</h4>
-
-<p>
+</ol><h4>Inverse Kinematics</h4><p>
   Inverse kinematics, or IK, solves the opposite problem to normal robot
   motion calculations. Instead of starting with joint angles and asking
   where the fingertip will be, we start with a desired fingertip position
   and ask which joint positions will place the fingertip there.
-</p>
-
-<p>
+</p><p>
   The solver uses the Jacobian of <code>ee_site</code> and takes damped least-squares steps towards
   the target position, while holding the sensor's orientation fixed:
-</p>
-
-<pre><code>target_orientation = [1.0, 0.0, 0.0, 0.0]
+</p><pre><code>target_orientation = [1.0, 0.0, 0.0, 0.0]
 error  = [target_pos - tip_pos,  0.3 * orientation_error]
-dq     = J.T @ inv(J @ J.T + 0.0005 * I) @ error</code></pre>
-
-<p>
+dq     = J.T @ inv(J @ J.T + 0.0005 * I) @ error</code></pre><p>
   Two details keep the arm smooth. First, the solver runs on a separate copy of the simulation
   data, so it never disturbs the physics. Second, each step starts from the <em>previous joint
   command</em>, not from the measured joint angles. The measured joints sag a little under gravity
   and lag during motion, and starting from them made the solution creep and occasionally jump
   between different arm configurations. Starting from the last command, the arm stays in one
   configuration and the solver usually converges in one or two iterations.
-</p>
-
-<div class="box">
+</p><div class="box">
   <h4>Why the controller works this way</h4>
   <p>
     The first version of the gym passed small fingertip steps to a general-purpose IK solver that
-    started from the measured joints and stopped once it was within 1&nbsp;mm of the target. The steps
+    started from the measured joints and stopped once it was within 1 mm of the target. The steps
     were smaller than that tolerance, so the solver usually returned the current (sagging) joint angles,
     and the commanded position was then reset to wherever the fingertip had sagged to. The result was an
     arm that slowly drifted downwards whatever the agent asked for. Measured on a test arm, the fingertip
-    sank about 4&nbsp;cm in 2 seconds, and asking it to move at full speed gave almost the same motion as
+    sank about 4 cm in 2 seconds, and asking it to move at full speed gave almost the same motion as
     asking it to stay still. No reward design can fix that, so the controller was rebuilt first.
   </p>
   <p>
     The new controller holds the fingertip still with zero drift, moves at exactly the commanded speed,
-    tracks the command to within half a millimetre and keeps the sensor's orientation within about 0.1&nbsp;degrees.
+    tracks the command to within half a millimetre and keeps the sensor's orientation within about 0.1 degrees.
   </p>
-</div>
-
-<h3>The Reset Sequence</h3>
-
-<p>
+</div><h3>The Reset Sequence</h3><p>
   Every reset follows the same order, so the arm never sweeps an object out of place at the start
   of an episode:
-</p>
-
-<ol>
+</p><ol>
   <li>The simulation is reset.</li>
   <li>The task randomises its scene (object position, shape, block rotation, friction and so on) and
       places the objects.</li>
@@ -705,132 +535,77 @@ dq     = J.T @ inv(J @ J.T + 0.0005 * I) @ error</code></pre>
       object, and held still for 100 physics steps to settle. Teleporting avoids swinging the arm
       across the scene.</li>
   <li>For edge following, peg and shape insertion, the fingertip creeps towards the object
-      (about 1&nbsp;mm every 10&nbsp;ms) until the sensor touches it, then stops. If a light object is nudged
+      (about 1 mm every 10 ms) until the sensor touches it, then stops. If a light object is nudged
       away and contact is lost, it tries again with finer steps.</li>
-</ol>
-
-<p>
+</ol><p>
   The result is that these episodes <strong>start with the sensor touching the object</strong>, which
   is essential in tactile mode: without vision, the agent has no other way to find the object. In our
   tests 100% of resets began in contact, with the object at rest and upright.
-</p>
-
-<p>
+</p><p>
   The incline is different by design. The fingertip is placed somewhere on the lower half of the ramp
   and the ball is dropped further up, so the episode begins with the ball rolling down towards the
   fingertip.
-</p>
-
-<h3>How Rewards Are Built</h3>
-
-<p>
+</p><h3>How Rewards Are Built</h3><p>
   All four tasks share the same reward recipe. Each step's reward is roughly between -1 and 1, and is
   mostly made of <strong>progress</strong>: how much closer the task got to being done during that step.
-</p>
-
-<pre><code>progress = clip((previous_distance - current_distance) / 0.005, -1, 1)</code></pre>
-
-<p>
-  Dividing by 5&nbsp;mm (one full-speed step) means progress is 1 when the object moves towards the goal
+</p><pre><code>progress = clip((previous_distance - current_distance) / 0.005, -1, 1)</code></pre><p>
+  Dividing by 5 mm (one full-speed step) means progress is 1 when the object moves towards the goal
   as fast as the arm can push it, and negative when it moves away. Alongside it are a few small
   "closeness" terms that give direction early on, all built from the same smooth function:
-</p>
-
-<pre><code>closeness(d, sigma) = 1 - tanh(|d| / sigma)    # 1 at d = 0, 0.24 at d = sigma, about 0 beyond 3 sigma</code></pre>
-
-<p>
+</p><pre><code>closeness(d, sigma) = 1 - tanh(|d| / sigma)    # 1 at d = 0, 0.24 at d = sigma, about 0 beyond 3 sigma</code></pre><p>
   Finishing and failing are handled at the end of the episode:
-</p>
-
-<ul>
+</p><ul>
   <li><strong>Success:</strong> +100 and the episode ends.</li>
   <li><strong>Unrecoverable failure</strong> (object tipped over, wrong hole, ball off the ramp, edge lost):
       -10 and the episode ends.</li>
-</ul>
-
-<p>
+</ul><p>
   Every term depends only on what the environment can see right now. There are no hidden stage
   counters, so the value function always has the information it needs.
-</p>
-
-<h4>Why progress rather than closeness?</h4>
-
-<p>
+</p><h4>Why progress rather than closeness?</h4><p>
   An earlier version paid mainly for closeness: being near the goal, and having the fingertip behind the
   object. In the peg task, a policy that did nothing at all scored 103 over an episode, because it collected
   that closeness reward for all 250 steps. A noisy attempt at pushing tipped the cylinder over most of the
   time and scored 16 to 56. The agent correctly learned that sitting still was the best thing to do, and its
   success rate stayed at about 5%. Paying for progress fixes this. Doing nothing now earns very little, and
   a successful push is clearly the best outcome.
-</p>
-
-<hr>
-
-<h2 id="edge">Environment 1: Edge Following</h2>
-
-<!-- Old GIF (first version of the gym):
-     https://raw.githubusercontent.com/shepai/tactip-gym/refs/heads/main/assets/gif_rl.gif -->
-<figure class="gif-slot">
+</p><h2 id="edge">Environment 1: Edge Following</h2><!-- Old GIF (first version of the gym):
+     https://raw.githubusercontent.com/shepai/tactip-gym/refs/heads/main/assets/gif_rl.gif --><figure class="gif-slot">
   <!-- TODO: add the GIF src -->
-  <img src="https://raw.githubusercontent.com/shepai/TacTip-gym/refs/heads/main/assets/edge.gif" alt="Trained policy following the top edge of a block">
+  <img alt="Trained policy following the top edge of a block" src="https://raw.githubusercontent.com/shepai/TacTip-gym/refs/heads/main/assets/edge.gif"/>
   <figcaption>Trained PPO policy (privileged observations) following the full edge of a randomly rotated block.</figcaption>
-</figure>
-
-<p>
+</figure><p>
   This was the first task in the gym. The arm starts touching the top edge of a rectangular block and
   has to follow that edge all the way round, anticlockwise when seen from above.
-</p>
-
-<p>
+</p><p>
   The block is randomly rotated at the beginning of each episode, and the starting point is chosen at
-  random on one of the four top edges (at least 1.5&nbsp;cm from a corner). The fingertip is placed above
+  random on one of the four top edges (at least 1.5 cm from a corner). The fingertip is placed above
   that point and lowered until it touches the block. The height at which contact is made is recorded, and
   the agent is rewarded for keeping that contact depth. Because the block is rotated, the robot has to
   learn a general way of following an edge rather than memorising one path.
-</p>
-
-<h3>Measuring Position on the Edge</h3>
-
-<p>
-  The top of the block is treated as a loop of four line segments, 0.6&nbsp;m in total. For any fingertip
+</p><h3>Measuring Position on the Edge</h3><p>
+  The top of the block is treated as a loop of four line segments, 0.6 m in total. For any fingertip
   position the environment finds the closest point on that loop and works out:
-</p>
-
-<ul>
+</p><ul>
   <li><strong>Arc length:</strong> how far round the loop that point is</li>
   <li><strong>Sideways error:</strong> the distance from the edge, positive outside the block and negative inside</li>
   <li><strong>Tangent:</strong> the anticlockwise direction of the edge at that point</li>
-</ul>
-
-<p>
+</ul><p>
   The change in arc length each step is the progress along the edge. It handles the wrap-around at the
   start of the loop, and the running total tells the environment when a full lap is complete.
-</p>
-
-<h3>Observation and Action</h3>
-
-<p>
+</p><h3>Observation and Action</h3><p>
   In privileged mode the observation has <strong>22 dimensions</strong>: proprioception (9) followed by
-</p>
-
-<ul>
+</p><ul>
   <li>Block centre relative to the fingertip (2)</li>
   <li>Sine and cosine of the block's rotation (2)</li>
   <li>Nearest edge point relative to the fingertip (2)</li>
   <li>Edge direction to follow (2)</li>
   <li>Sideways error, height error from the recorded contact depth, distance to the next corner,
       fraction of the lap completed, and whether the sensor is touching (5)</li>
-</ul>
-
-<p>
+</ul><p>
   In tactile mode the agent has to read the edge from the sensor: the markers show where the edge crosses
   the dome and which side of it the block is on. The action has 3 dimensions, so the agent controls
   contact depth as well as direction.
-</p>
-
-<h3>Reward and Termination</h3>
-
-<pre><code>on_edge  = closeness(sideways_error, 0.005)      # 5 mm
+</p><h3>Reward and Termination</h3><pre><code>on_edge  = closeness(sideways_error, 0.005)      # 5 mm
 depth    = closeness(height_error, 0.003)        # 3 mm
 touching = 1 if the sensor touches the block else 0
 progress = clip(arc_length_change / 0.004, -1, 1)
@@ -840,437 +615,255 @@ reward = (
     + 0.05 * touching
     + 0.05 * depth
     + 0.80 * on_edge * touching * progress    # progress only counts on the edge and in contact
-)</code></pre>
-
-<ul>
+)</code></pre><ul>
   <li><strong>Success:</strong> +100 after one full lap.</li>
-  <li><strong>Fail:</strong> -10 if the fingertip ends up more than 2.5&nbsp;cm from the edge, lifts more
-      than 2&nbsp;cm off the block, or slips more than 1.5&nbsp;cm down its side.</li>
-</ul>
-
-<p>
+  <li><strong>Fail:</strong> -10 if the fingertip ends up more than 2.5 cm from the edge, lifts more
+      than 2 cm off the block, or slips more than 1.5 cm down its side.</li>
+</ul><p>
   Going the wrong way round gives negative progress, so the direction is part of the task.
-</p>
-
-<hr>
-
-<h2 id="peg">Environment 2: Peg</h2>
-
-<div class="gif-grid">
+</p><h2 id="peg">Environment 2: Peg</h2><div class="gif-grid">
   <figure class="gif-slot">
     <!-- TODO: add the GIF src -->
-    <img src="" alt="Trained policy pushing a cylinder into a hole using privileged observations">
+    <img alt="Trained policy pushing a cylinder into a hole using privileged observations" src=""/>
     <figcaption>Privileged observations: the policy sees the cylinder and the hole.</figcaption>
   </figure>
   <figure class="gif-slot">
     <!-- TODO: add the GIF src -->
-    <img src="" alt="Trained policy pushing a cylinder into a hole using only tactile observations">
+    <img alt="Trained policy pushing a cylinder into a hole using only tactile observations" src=""/>
     <figcaption>Tactile observations: the policy only feels the cylinder through the TacTip.</figcaption>
   </figure>
-</div>
-
-<h3>The Task</h3>
-
-<p>
+</div><h3>The Task</h3><p>
   An upright cylinder sits on a platform. There is a hole in the platform, and the arm has to
-  push the cylinder across the surface until it drops into the hole. The cylinder is 4&nbsp;cm
-  wide, and the hole is 6&nbsp;cm wide, which leaves 1&nbsp;cm of clearance on each side.
+  push the cylinder across the surface until it drops into the hole. The cylinder is 4 cm
+  wide, and the hole is 6 cm wide, which leaves 1 cm of clearance on each side.
   Making the hole tighter makes the task harder.
-</p>
-
-<p>
-  The cylinder starts at a random position 8 to 12&nbsp;cm from the hole and up to 2&nbsp;cm to either
+</p><p>
+  The cylinder starts at a random position 8 to 12 cm from the hole and up to 2 cm to either
   side of it. The fingertip starts touching the cylinder on the side facing away from the hole, at
-  1.5&nbsp;cm above the platform. Pushing that low keeps the cylinder sliding rather than tipping.
-</p>
-
-<h3>The Scene</h3>
-
-<p>
+  1.5 cm above the platform. Pushing that low keeps the cylinder sliding rather than tipping.
+</p><h3>The Scene</h3><p>
   MuJoCo has no way to cut a hole out of a solid shape, so the platform is built from four box
   slabs arranged around a gap. The cylinder is a free body with its own freejoint, so it can
   slide, roll and tip over as it would in reality.
-</p>
-
-<h3>Observation and Action</h3>
-
-<p>
+</p><h3>Observation and Action</h3><p>
   In privileged mode the observation has <strong>20 dimensions</strong>: proprioception (8) followed by
-</p>
-
-<ul>
+</p><ul>
   <li>The cylinder position (3)</li>
   <li>The horizontal vector from the cylinder to the hole (2)</li>
   <li>The horizontal vector from the cylinder to the fingertip (2)</li>
   <li>How far the cylinder is tilted (2)</li>
   <li>The cylinder's horizontal velocity (2)</li>
   <li>Whether the sensor is touching it (1)</li>
-</ul>
-
-<p>
+</ul><p>
   In tactile mode none of the cylinder values are given. The hole never moves, so the policy can learn
   where it is, but it has to feel where the cylinder is relative to its fingertip.
   The action is a 2-dimensional fingertip movement (x and y).
-</p>
-
-<h3>Reward and Termination</h3>
-
-<pre><code>push_point = cylinder - direction_to_hole * (cylinder_radius + tip_radius)
+</p><h3>Reward and Termination</h3><pre><code>push_point = cylinder - direction_to_hole * (cylinder_radius + tip_radius)
 
 reward = (
     0.1 * closeness(tip - push_point, 0.02)    # fingertip behind the cylinder
     + 0.2 * closeness(goal_dist, 0.08)          # cylinder near the hole
     + 0.7 * progress(goal_dist)                 # cylinder moved towards the hole this step
-)</code></pre>
-
-<ul>
-  <li><strong>Success:</strong> +100 when the cylinder is over the hole and has dropped by 1.5&nbsp;cm.</li>
+)</code></pre><ul>
+  <li><strong>Success:</strong> +100 when the cylinder is over the hole and has dropped by 1.5 cm.</li>
   <li><strong>Fail:</strong> -10 if the cylinder tips more than about 30 degrees, is lying on its side, or
       goes off the platform anywhere other than the hole.</li>
-</ul>
-
-<p>
+</ul><p>
   Tipping is not counted while the cylinder is over the hole, because it tilts as it drops in.
-</p>
-
-<h4>The Push Point</h4>
-
-<p>
+</p><h4>The Push Point</h4><p>
   The closeness term guides the fingertip towards the <em>push point</em>: the spot on the far
   side of the cylinder from the hole. A fingertip placed there and moved towards the hole pushes the
   cylinder straight in. It is recomputed every step, so if the cylinder drifts sideways the push point
   moves with it and the agent learns to correct.
-</p>
-
-<hr>
-
-<h2 id="shape">Environment 3: ShapeInsertion</h2>
-
-<figure class="gif-slot">
+</p><h2 id="shape">Environment 3: ShapeInsertion</h2><figure class="gif-slot">
   <!-- TODO: add the GIF src -->
-  <img src="" alt="Trained policy pushing a shape into its matching hole">
+  <img alt="Trained policy pushing a shape into its matching hole" src=""/>
   <figcaption>Trained PPO policy (privileged observations) pushing each of the four shapes into its own hole.</figcaption>
-</figure>
-
-<h3>The Task</h3>
-
-<p>
+</figure><h3>The Task</h3><p>
   ShapeInsertion extends the peg task. The platform now has four holes (a circle, a square, a
   rectangle and a triangle), and each episode the arm is given <strong>one</strong> of the four
   shapes. It starts touching the shape and must push it to the matching hole. In tactile mode the agent
   is not told which shape it has, so it has to identify the shape by touch before it knows which hole
   to aim for.
-</p>
-
-<h3>Hidden Shapes</h3>
-
-<p>
+</p><h3>Hidden Shapes</h3><p>
   All four shapes exist in the MuJoCo scene, but only one is visible and solid in any given
   episode. The other three are hidden by:
-</p>
-
-<ul>
+</p><ul>
   <li>Making them fully transparent</li>
   <li>Turning their collisions off</li>
   <li>Parking them out of the way and putting them back in place after every step. Setting gravity
       compensation at runtime is not enough: MuJoCo only applies it if the model was built with it.</li>
-</ul>
-
-<p>
+</ul><p>
   This lets the scene be built once and reused. Picking a different shape only changes a few
   model properties at reset time.
-</p>
-
-<h3>Generated Holes</h3>
-
-<p>
+</p><h3>Generated Holes</h3><p>
   The holes need exact geometry, so a short Python script generates the scene XML. A shared
-  configuration file stores the shape sizes, the hole positions and the clearance (4&nbsp;mm per
+  configuration file stores the shape sizes, the hole positions and the clearance (4 mm per
   side), and both the XML generator and the environment read from it, so the numbers cannot
   drift apart. Round and triangular holes are cut from thin strips of box geometry.
-</p>
-
-<h3>Randomisation and Curriculum</h3>
-
-<ul>
+</p><h3>Randomisation and Curriculum</h3><ul>
   <li>Which shape is shown (and therefore which hole is the goal)</li>
   <li>The start position on the platform</li>
   <li>The starting rotation (yaw) of the shape</li>
-</ul>
-
-<p>
+</ul><p>
   Two arguments control how hard the task is:
-</p>
-
-<pre><code>env = gym.make("TacArm-shape",
+</p><pre><code>env = gym.make("TacArm-shape",
                spawn_yaw=0.1,            # starting rotation range, +/- radians
                spawn_toward_hole=0.0)    # 0 = start in the middle, 1 = start in line with the right hole
-env.reset(options={"shape": "square"})   # fix a single shape</code></pre>
-
-<p>
+env.reset(options={"shape": "square"})   # fix a single shape</code></pre><p>
   By default shapes start within 0.1 radians of the hole's orientation, which fits every hole without
   re-orienting. Setting <code>spawn_yaw</code> to pi means the agent has to rotate the shape by pushing it
   off-centre, which is much harder with a single point of contact. <code>spawn_toward_hole</code> moves the
   start position towards the correct hole, turning the task into a straight push. A sensible order is
   straight pushes first, then central starts, then larger starting rotations.
-</p>
-
-<h3>Observation and Action</h3>
-
-<p>
+</p><h3>Observation and Action</h3><p>
   In privileged mode the observation has <strong>25 dimensions</strong>: proprioception (8) followed by
-</p>
-
-<ul>
+</p><ul>
   <li>Shape position (3)</li>
-  <li>Sine and cosine of (symmetry order &times; yaw), and the yaw error (3)</li>
+  <li>Sine and cosine of (symmetry order × yaw), and the yaw error (3)</li>
   <li>Vector from the shape to its target hole (2)</li>
   <li>Vector from the shape to the fingertip (2)</li>
   <li>Shape velocity (2)</li>
   <li>Whether the sensor is touching it (1)</li>
   <li>One-hot shape identity (4)</li>
-</ul>
-
-<p>
+</ul><p>
   The action is a 2-dimensional fingertip movement (x and y).
-</p>
-
-<h3>Symmetry-Aware Orientation</h3>
-
-<p>
+</p><h3>Symmetry-Aware Orientation</h3><p>
   Some shapes already fit through their hole at more than one angle. The yaw error accounts for
   this by wrapping the angle by the shape's rotational symmetry:
-</p>
-
-<pre><code>period = 2 * pi / symmetry_order
-yaw_error = (yaw + period / 2) % period - period / 2</code></pre>
-
-<ul>
+</p><pre><code>period = 2 * pi / symmetry_order
+yaw_error = (yaw + period / 2) % period - period / 2</code></pre><ul>
   <li><strong>Circle:</strong> any rotation fits, so the yaw error is always zero</li>
   <li><strong>Square:</strong> repeats every 90 degrees</li>
   <li><strong>Rectangle:</strong> repeats every 180 degrees</li>
   <li><strong>Triangle:</strong> repeats every 120 degrees</li>
-</ul>
-
-<p>
+</ul><p>
   Without this, the agent would be penalised for rotations that already fit.
-</p>
-
-<h3>Reward and Termination</h3>
-
-<pre><code>near = clip(1 - goal_dist / 0.10, 0, 1)    # 0 more than 10 cm from the hole, 1 at the hole
+</p><h3>Reward and Termination</h3><pre><code>near = clip(1 - goal_dist / 0.10, 0, 1)    # 0 more than 10 cm from the hole, 1 at the hole
 
 reward = (
     0.10 * closeness(tip - push_point, 0.02)
     + 0.15 * closeness(goal_dist, 0.12)
     + 0.60 * progress(goal_dist)
     + 0.15 * near * closeness(yaw_error, 0.15)    # orientation only matters near the hole
-)</code></pre>
-
-<ul>
-  <li><strong>Success:</strong> +100 when part of the shape is at least 8&nbsp;mm below the plate surface
-      within 3&nbsp;cm of the <em>correct</em> hole.</li>
+)</code></pre><ul>
+  <li><strong>Success:</strong> +100 when part of the shape is at least 8 mm below the plate surface
+      within 3 cm of the <em>correct</em> hole.</li>
   <li><strong>Fail:</strong> -10 if it goes into the wrong hole or off the edge, tips over more than
-      5&nbsp;cm from its hole, or ends up lying on the plate.</li>
-</ul>
-
-<p>
-  Success is measured from the shape's lowest point rather than its centre. With a 2&nbsp;cm thick plate
-  and only 4&nbsp;mm of clearance, a pushed shape tips forward as it reaches the hole and wedges in at an
+      5 cm from its hole, or ends up lying on the plate.</li>
+</ul><p>
+  Success is measured from the shape's lowest point rather than its centre. With a 2 cm thick plate
+  and only 4 mm of clearance, a pushed shape tips forward as it reaches the hole and wedges in at an
   angle instead of dropping straight through. Counting only a fully dropped shape made the task almost
   impossible. A shape lying flat on the plate never has any part below the surface, so it cannot be
   mistaken for an insertion.
-</p>
-
-<p>
+</p><p>
   Orientation is still enforced by the physics. A square turned by 45 degrees cannot go into the square
   hole. A circle could go into the square hole, which is why going into any hole other than the target
   counts as a failure.
-</p>
-
-<hr>
-
-<h2 id="incline">Environment 4: Incline</h2>
-
-<figure class="gif-slot">
+</p><h2 id="incline">Environment 4: Incline</h2><figure class="gif-slot">
   <!-- TODO: add the GIF src -->
-  <img src="https://raw.githubusercontent.com/shepai/TacTip-gym/refs/heads/main/assets/incline.gif" alt="Trained policy stopping a rolling ball and pushing it up a ramp">
+  <img alt="Trained policy stopping a rolling ball and pushing it up a ramp" src="https://raw.githubusercontent.com/shepai/TacTip-gym/refs/heads/main/assets/incline.gif"/>
   <figcaption>Trained PPO policy (privileged observations) stopping the ball and pushing it to the top of the ramp.</figcaption>
-</figure>
-
-<h3>The Task</h3>
-
-<p>
+</figure><h3>The Task</h3><p>
   The fingertip starts somewhere on the lower half of a 15 degree ramp, and a ball is dropped further up.
   The ball rolls down towards the fingertip. The agent has to <strong>intercept it</strong> without letting it
   slip past, then <strong>push it back up to the top</strong>. Pushing a ball uphill with a single rounded
   fingertip is unstable, so the agent has to keep correcting sideways to stay directly below the ball.
-</p>
-
-<p>
+</p><p>
   The twist is that <strong>the friction of the ramp changes every episode</strong>. The same
   push produces very different behaviour depending on the surface:
-</p>
-
-<ul>
+</p><ul>
   <li><strong>Low friction:</strong> the ball rolls freely, so it rolls back down as soon as the
       fingertip stops pushing. The agent must keep pushing continuously.</li>
   <li><strong>High friction:</strong> the ball holds its place on the slope, so the agent can push
       in short bursts.</li>
-</ul>
-
-<h3>Randomised Friction</h3>
-
-<p>
+</ul><h3>Randomised Friction</h3><p>
   At the start of each episode a single friction level <code>f</code> between 0 and 1 is picked and mapped to
   both friction coefficients of the ramp:
-</p>
-
-<pre><code>sliding = 0.05 * (1.0 / 0.05) ** f      # log-interpolated, 0.05 to 1.0
-rolling = 0.008 * f                      # linear, 0 to 0.008</code></pre>
-
-<ul>
+</p><pre><code>sliding = 0.05 * (1.0 / 0.05) ** f      # log-interpolated, 0.05 to 1.0
+rolling = 0.008 * f                      # linear, 0 to 0.008</code></pre><ul>
   <li><strong>Sliding friction</strong> from 0.05 to 1.0, interpolated on a log scale</li>
   <li><strong>Rolling friction</strong> from 0 to 0.008, interpolated linearly</li>
-</ul>
-
-<p>
+</ul><p>
   Rolling friction is what makes a ball's behaviour on a slope depend on the surface. With
   sliding friction alone, the ball would roll back down at nearly the same rate whatever the
   surface. The ramp and ball therefore use MuJoCo's 6-dimensional contact model, which includes
   rolling friction. The ball itself has very low friction, because MuJoCo uses the larger of the
   two touching surfaces' values, so the ramp's friction dominates. The ramp's colour also gets
   darker as friction rises (visual only).
-</p>
-
-<h3>The Ramp Frame</h3>
-
-<p>
+</p><h3>The Ramp Frame</h3><p>
   The environment reads the ramp's position and tilt from the model. It works out the up-slope
   direction and the surface normal itself, so changing the ramp angle in the XML does not break
   the Python code.
-</p>
-
-<h3>Observation and Action</h3>
-
-<p>
+</p><h3>Observation and Action</h3><p>
   The action is <strong>2-dimensional</strong>: movement along the slope, and movement sideways, both in the
   ramp's own coordinates. After the same smoothing as the other tasks, each component moves a commanded
   fingertip position in slope coordinates:
-</p>
-
-<pre><code>cmd_s = clip(cmd_s + velocity_cmd[0] * 0.005, -0.06, L - 0.03)   # along the slope
-cmd_y = clip(cmd_y + velocity_cmd[1] * 0.005, -0.06, 0.06)       # sideways</code></pre>
-
-<p>
+</p><pre><code>cmd_s = clip(cmd_s + velocity_cmd[0] * 0.005, -0.06, L - 0.03)   # along the slope
+cmd_y = clip(cmd_y + velocity_cmd[1] * 0.005, -0.06, 0.06)       # sideways</code></pre><p>
   The fingertip height is computed from the ramp surface so it stays level with the ball's
   centre, which stops it pushing over the top of the ball.
-</p>
-
-<p>
+</p><p>
   In privileged mode the observation has <strong>23 dimensions</strong>: proprioception (8) followed by
-</p>
-
-<ul>
+</p><ul>
   <li>Fingertip position in slope coordinates: distance up the slope (as a fraction of its length), sideways, height (3)</li>
   <li>Ball position in slope coordinates (3)</li>
   <li>Fingertip offset from the ball, along the slope and sideways (2)</li>
   <li>Ball velocity in slope coordinates (3)</li>
   <li>Ball spin, multiplied by its radius (3)</li>
   <li>Whether the sensor is touching the ball (1)</li>
-</ul>
-
-<p>
+</ul><p>
   An optional extra value gives the policy the true friction level, making the observation
   <strong>24 dimensions</strong>. It is off by default:
-</p>
-
-<pre><code>env = gym.make("TacArm-hill", observe_friction=True)</code></pre>
-
-<h3>Hidden Friction</h3>
-
-<p>
+</p><pre><code>env = gym.make("TacArm-hill", observe_friction=True)</code></pre><h3>Hidden Friction</h3><p>
   With friction hidden, the policy has to work it out from how the ball responds to being pushed. In
   privileged mode the ball's velocity and spin make this possible, and in our tests the policy learned the
   task without frame stacking. In tactile mode the ball is only felt once it touches the sensor, so frame
   stacking or a recurrent policy may help there.
-</p>
-
-<h3>Reward and Termination</h3>
-
-<pre><code>reward = (
+</p><h3>Reward and Termination</h3><pre><code>reward = (
     0.15 * closeness(tip - point_just_below_ball, 0.03)   # stay behind the ball
     + 0.25 * ball_height                                  # distance up the ramp, 0 to 1
     + 0.60 * progress(ball_height)                        # + pushing it up, - letting it roll down
-)</code></pre>
-
-<p>
+)</code></pre><p>
   At the start of the episode the ball is rolling downhill, so the progress term is negative until it is
   stopped. This pushes the agent to move up and meet the ball early, rather than waiting for it at the bottom.
-</p>
-
-<ul>
-  <li><strong>Success:</strong> +100 when the ball gets within 4&nbsp;cm of the top.</li>
-  <li><strong>Fail:</strong> -10 if the ball rolls off the bottom, goes more than 10&nbsp;cm sideways, or pops off the surface.</li>
-</ul>
-
-<h3>Evaluation</h3>
-
-<p>
+</p><ul>
+  <li><strong>Success:</strong> +100 when the ball gets within 4 cm of the top.</li>
+  <li><strong>Fail:</strong> -10 if the ball rolls off the bottom, goes more than 10 cm sideways, or pops off the surface.</li>
+</ul><h3>Evaluation</h3><p>
   The friction can be fixed for evaluation, so a trained policy can be tested at each end of the range:
-</p>
-
-<pre><code>env.reset(options={"friction": 0.0})   # slippery
-env.reset(options={"friction": 1.0})   # grippy</code></pre>
-
-<hr>
-
-<h2 id="quadruped">Environment 5: Quadruped with TacTip Feet</h2>
-
-<div class="gif-grid">
+</p><pre><code>env.reset(options={"friction": 0.0})   # slippery
+env.reset(options={"friction": 1.0})   # grippy</code></pre><h2 id="quadruped">Environment 5: Quadruped with TacTip Feet</h2><div class="gif-grid">
   <figure class="gif-slot">
     <!-- TODO: add the GIF src -->
-    <img src="" alt="Blind quadruped policy walking across tiles of changing ground">
+    <img alt="Blind quadruped policy walking across tiles of changing ground" src=""/>
     <figcaption>Blind policy (joints and IMU only) walking over tiles of changing friction and softness.</figcaption>
   </figure>
   <figure class="gif-slot">
     <!-- TODO: add the GIF src -->
-    <img src="https://raw.githubusercontent.com/shepai/TacTip-gym/refs/heads/main/assets/quad.gif" alt="Quadruped policy with tactile feet walking across tiles of changing ground">
+    <img alt="Quadruped policy with tactile feet walking across tiles of changing ground" src="https://raw.githubusercontent.com/shepai/TacTip-gym/refs/heads/main/assets/quad.gif"/>
     <figcaption>Tactile policy: the same robot, also feeling the ground through four TacTip feet.</figcaption>
   </figure>
-</div>
-
-<h3>The Task</h3>
-
-<p>
+</div><h3>The Task</h3><p>
   <code>TacQuad-walk</code> moves the TacTip from a fingertip to the feet. A Unitree Go2 quadruped has its
   four feet replaced by TacTips and has to follow a velocity command (forward, sideways and turning) across a
-  field of 2&nbsp;m tiles. Every tile has its own friction, softness and bounce, and some are rough, so the
+  field of 2 m tiles. Every tile has its own friction, softness and bounce, and some are rough, so the
   feel of the ground keeps changing mid-stride. The goal is a walk that stays steady <em>whatever the ground
   feels like</em>, and the question the environment is built to answer is whether feeling the ground helps.
-</p>
-
-<pre><code>env = gym.make("TacQuad-walk", obs_modes=["tactile"])
-obs, info = env.reset(options={"feel": {"friction": 0.15}})   # optionally: every tile icy</code></pre>
-
-<h3>One Sensor File, Four Sensors</h3>
-
-<p>
+</p><pre><code>env = gym.make("TacQuad-walk", obs_modes=["tactile"])
+obs, info = env.reset(options={"feel": {"friction": 0.15}})   # optionally: every tile icy</code></pre><h3>One Sensor File, Four Sensors</h3><p>
   Putting four copies of the same sensor on one robot sounds simple, but MuJoCo's <code>&lt;include&gt;</code>
   pastes XML text, so including the sensor four times gives four bodies called <code>core</code>, four joints
   called <code>pin0_slide</code> and so on, and MuJoCo refuses the duplicates. Copying the sensor file to
   <code>sensor1</code>, <code>sensor2</code> and <code>sensor3</code> by hand works, but then every weld, tendon
   and contact exclusion has to be renamed to match.
-</p>
-
-<p>
+</p><p>
   MuJoCo's model editing API (<code>MjSpec</code>, MuJoCo 3.2 or later) does this properly. A body can be
   attached with a <strong>prefix</strong>, and every body, joint, geom, site, equality constraint and tendon in
   the copy is renamed, along with the references between them (<code>FL_core</code>, <code>FL_pin0_slide</code>,
   <code>FL_s_c0</code>, ...). The gym's <code>sensor_tools</code> module uses this in two steps:
-</p>
-
-<ol>
+</p><ol>
   <li>
     <strong>Extract the sensor once.</strong> The sensor is found from its marker sites, not from a body name.
     Everything attached to the arm link that carries the markers is kept: the mount, the skin, the pins, and the
@@ -1291,113 +884,73 @@ for leg in ("FL", "FR", "RL", "RR"):
                   tip_at=foot_point, axis_to=down)
 model = spec.compile()</code></pre>
   </li>
-</ol>
-
-<p>
+</ol><p>
   The quadruped environment does all of this itself every time it is built, so <code>go2.xml</code> is never edited.
   The same two steps put the TacTip on the humanoid's hands and, with <code>sensor_xml=</code>, any other sensor on
   any of the three robots. Attaching also gives the sensor the robot's simulation settings (time step, integrator),
   which MuJoCo would keep anyway. To look at the result, or to use it elsewhere:
-</p>
-
-<pre><code>python -m tactip_mujoco_gym.envs.tactip_quadruped --view       # MuJoCo viewer, standing pose
+</p><pre><code>python -m tactip_mujoco_gym.envs.tactip_quadruped --view       # MuJoCo viewer, standing pose
 python -m tactip_mujoco_gym.envs.tactip_quadruped --save go2_tactip.xml
-python -m tactip_mujoco_gym.envs.tactip_quadruped --snippet    # the &lt;attach&gt; XML, to edit go2.xml by hand instead</code></pre>
-
-<h3>The Robot</h3>
-
-<ul>
+python -m tactip_mujoco_gym.envs.tactip_quadruped --snippet    # the &lt;attach&gt; XML, to edit go2.xml by hand instead</code></pre><h3>The Robot</h3><ul>
   <li><strong>Model:</strong> the Go2 from MuJoCo Menagerie or Unitree's own <code>unitree_mujoco</code> repository
-      (15.4&nbsp;kg, 12 joints), placed anywhere under the package's <code>assets/</code> folder.</li>
+      (15.4 kg, 12 joints), placed anywhere under the package's <code>assets/</code> folder.</li>
   <li><strong>Feet:</strong> each foot sphere is replaced by a TacTip. The tip points straight down when the robot
       stands, and sits exactly where the old foot touched the ground, so the standing height does not change. The
       shins slope by about 50 degrees, so the sensor sits at an angle on them.</li>
   <li><strong>Control:</strong> the action is 12 joint targets around the standing pose. The joints are
-      position-controlled inside MuJoCo (stiffness 30&nbsp;Nm/rad, damping 0.8), which is implicit and therefore
-      stable at the 2&nbsp;ms time step.</li>
-  <li><strong>Time step:</strong> 2&nbsp;ms, set by the TacTip's pin springs rather than the robot.</li>
-</ul>
-
-<h3>The Ground</h3>
-
-<p>
-  The arena is 8&nbsp;&times;&nbsp;8 tiles of 2&nbsp;m. At every reset each tile draws its own feel:
-</p>
-
-<div class="table-wrap">
+      position-controlled inside MuJoCo (stiffness 30 Nm/rad, damping 0.8), which is implicit and therefore
+      stable at the 2 ms time step.</li>
+  <li><strong>Time step:</strong> 2 ms, set by the TacTip's pin springs rather than the robot.</li>
+</ul><h3>The Ground</h3><p>
+  The arena is 8 × 8 tiles of 2 m. At every reset each tile draws its own feel:
+</p><div class="table-wrap">
 <table class="env-table">
-  <tr><th>Property</th><th>Easiest (level 0)</th><th>Hardest (level 1)</th><th>What the robot feels</th></tr>
+  <tbody><tr><th>Property</th><th>Easiest (level 0)</th><th>Hardest (level 1)</th><th>What the robot feels</th></tr>
   <tr><td>Friction</td><td>0.6 to 1.2</td><td>0.15 (ice) to 1.3</td><td>Feet slip, so the skin shears</td></tr>
-  <tr><td>Softness</td><td>Hard</td><td>Up to foam the feet sink about 2.5&nbsp;cm into</td><td>Sinking, with less skin deformation</td></tr>
+  <tr><td>Softness</td><td>Hard</td><td>Up to foam the feet sink about 2.5 cm into</td><td>Sinking, with less skin deformation</td></tr>
   <tr><td>Bounce</td><td>Damping ratio 0.8 to 1.2</td><td>0.3 (springy) to 1.5 (dead)</td><td>Rebound at touchdown</td></tr>
-  <tr><td>Roughness</td><td>All flat</td><td>Up to 60% of tiles rough: 5&nbsp;cm bumps and 10&nbsp;cm mounds and dips</td><td>Point loads on the dome</td></tr>
-</table>
-</div>
-
-<p>
+  <tr><td>Roughness</td><td>All flat</td><td>Up to 60% of tiles rough: 5 cm bumps and 10 cm mounds and dips</td><td>Point loads on the dome</td></tr>
+</tbody></table>
+</div><p>
   The difficulty follows a <strong>curriculum</strong>. Each environment starts at level 0, goes up by 0.05
   after an episode where the robot stays up and tracks its command well, and comes down by 0.05 after a fall.
   Tiles near the start are always flat, and the tile colour shows its feel: blue is slippery, red-brown is
   grippy, and paler is softer.
-</p>
-
-<p>
+</p><p>
   Two details keep the simulation honest and fast. Flat tiles are boxes and rough tiles are heightfields, because
   the TacTip's pins collide with a box several times faster. Rough tiles are also kept fairly hard: in a heightfield
-  made of 5&nbsp;cm cells, a foot that sinks too deep can be pushed out sideways through a cell wall instead of up.
-</p>
-
-<h3>Feet: TacTip, Proxy or Rigid</h3>
-
-<p>
+  made of 5 cm cells, a foot that sinks too deep can be pushed out sideways through a cell wall instead of up.
+</p><h3>Feet: TacTip, Proxy or Rigid</h3><p>
   Four TacTips add about 150 bodies to the simulation, so the environment offers two cheaper feet with the same
   legs:
-</p>
-
-<div class="table-wrap">
+</p><div class="table-wrap">
 <table class="env-table">
-  <tr><th><code>feet=</code></th><th>What it is</th><th>Tactile input</th><th>Speed (one core)</th></tr>
+  <tbody><tr><th><code>feet=</code></th><th>What it is</th><th>Tactile input</th><th>Speed (one core)</th></tr>
   <tr><td><code>"tactip"</code></td><td>Four full TacTips</td><td>Yes</td><td>About 150 steps/s</td></tr>
   <tr><td><code>"proxy"</code></td><td>One sphere per foot with the TacTip's size, reach and mass</td><td>No</td><td>About 900 steps/s</td></tr>
   <tr><td><code>"rigid"</code></td><td>The Go2's own feet</td><td>No</td><td>About 1,000 steps/s</td></tr>
-</table>
-</div>
-
-<p>
+</tbody></table>
+</div><p>
   The speeds were measured with the 37-marker stand-in TacTip; the full sensor will be slower. Proxy feet are the
   fast way to tune the reward and training settings, and to train a privileged teacher.
-</p>
-
-<h3>Observation and Action</h3>
-
-<p>
+</p><h3>Observation and Action</h3><p>
   The inputs work exactly as for the arm: proprioception is always included, and <code>obs_modes</code> adds the rest.
-</p>
-
-<div class="table-wrap">
+</p><div class="table-wrap">
 <table class="env-table">
-  <tr><th>Input</th><th>Size</th><th>Contents</th></tr>
+  <tbody><tr><th>Input</th><th>Size</th><th>Contents</th></tr>
   <tr><td>Proprioception</td><td>45</td><td>Trunk angular velocity, gravity direction in the trunk's frame, the velocity command, joint angles relative to standing, joint velocities, previous action</td></tr>
-  <tr><td><code>privileged</code></td><td>65</td><td>Trunk velocity and height, the force on each foot, the friction and softness under each foot, foot heights, and a 9&nbsp;&times;&nbsp;5 grid of ground heights around the robot</td></tr>
-  <tr><td><code>tactile</code></td><td>1,704</td><td>Every marker of all four TacTips, in each foot's own frame: displacement from rest and change since the last step, in mm (4 feet &times; 71 markers &times; 6)</td></tr>
-  <tr><td><code>tactile_image</code></td><td>64&nbsp;&times;&nbsp;64&nbsp;&times;&nbsp;12</td><td>The cameras inside the four TacTips, stacked along the colour channels</td></tr>
-  <tr><td><code>vision</code></td><td>64&nbsp;&times;&nbsp;64&nbsp;&times;&nbsp;3</td><td><code>headcam</code>, on the front of the trunk, looking ahead and 30 degrees down</td></tr>
-</table>
-</div>
-
-<p>
-  The command is a forward speed between -0.5 and 1.0&nbsp;m/s, a sideways speed of up to 0.4&nbsp;m/s and a turn rate
-  of up to 1&nbsp;rad/s. A new one is drawn every 4 to 8 seconds, and one command in ten is "stand still".
-</p>
-
-<h3>Reward and Termination</h3>
-
-<p>
+  <tr><td><code>privileged</code></td><td>65</td><td>Trunk velocity and height, the force on each foot, the friction and softness under each foot, foot heights, and a 9 × 5 grid of ground heights around the robot</td></tr>
+  <tr><td><code>tactile</code></td><td>1,704</td><td>Every marker of all four TacTips, in each foot's own frame: displacement from rest and change since the last step, in mm (4 feet × 71 markers × 6)</td></tr>
+  <tr><td><code>tactile_image</code></td><td>64 × 64 × 12</td><td>The cameras inside the four TacTips, stacked along the colour channels</td></tr>
+  <tr><td><code>vision</code></td><td>64 × 64 × 3</td><td><code>headcam</code>, on the front of the trunk, looking ahead and 30 degrees down</td></tr>
+</tbody></table>
+</div><p>
+  The command is a forward speed between -0.5 and 1.0 m/s, a sideways speed of up to 0.4 m/s and a turn rate
+  of up to 1 rad/s. A new one is drawn every 4 to 8 seconds, and one command in ten is "stand still".
+</p><h3>Reward and Termination</h3><p>
   The reward follows legged_gym, the standard recipe for learned quadruped walking. Every term is scaled by the
-  0.02&nbsp;s step, and each step's total is clipped at zero:
-</p>
-
-<pre><code>reward = 0.02 * (
+  0.02 s step, and each step's total is clipped at zero:
+</p><pre><code>reward = 0.02 * (
     1.0  * exp(-|v_cmd - v|^2 / 0.25)            # follow the commanded velocity
   + 0.5  * exp(-(turn_cmd - turn)^2 / 0.25)      # and turn rate
   + 1.0  * feet_air_time                          # take proper steps (0.25 s swings)
@@ -1407,230 +960,150 @@ python -m tactip_mujoco_gym.envs.tactip_quadruped --snippet    # the &lt;attach&
   - 1.0  * shin_contacts - 10 * joint_limit_overshoot
   - 0.05 * foot_slip - 0.5 * fidgeting_when_told_to_stand
 )
-reward = max(reward, 0)</code></pre>
-
-<ul>
-  <li><strong>Success:</strong> staying up for the whole 20&nbsp;s episode.</li>
+reward = max(reward, 0)</code></pre><ul>
+  <li><strong>Success:</strong> staying up for the whole 20 s episode.</li>
   <li><strong>Fail:</strong> the trunk touches the ground, or the robot tilts more than 60 degrees.</li>
-</ul>
-
-<p>
+</ul><p>
   The stability terms (tilt, rocking, bouncing, slip) are what "a steady walk" means in numbers. A walk that
   tracks the command well earns up to about 30 per episode, while standing still earns about 4.
-</p>
-
-<h3>Fitting the Sensor to the Robot</h3>
-
-<p>
-  A TacTip skin tuned for the gentle pressure of a fingertip simply bottoms out under a 15&nbsp;kg robot.
+</p><h3>Fitting the Sensor to the Robot</h3><p>
+  A TacTip skin tuned for the gentle pressure of a fingertip simply bottoms out under a 15 kg robot.
   <code>sensor_stiffness</code> (default 10) multiplies the skin's stiffness, damping and inertia together. That lets
   it carry more load while keeping the same damping and the same smallest time step. <code>check_quadruped.py</code>
   shows whether the setting is right:
-</p>
-
-<ul>
-  <li>whether the robot stands for 3&nbsp;s on hard, icy, soft, bouncy and rough ground, and how far it sinks</li>
+</p><ul>
+  <li>whether the robot stands for 3 s on hard, icy, soft, bouncy and rough ground, and how far it sinks</li>
   <li>how far the markers move while standing, and how many loaded pins are at the end of their travel</li>
   <li>a simple open-loop trot, to show the legs can step and that the marker signal follows the foot force</li>
-</ul>
-
-<p>
+</ul><p>
   <code>examples/demos/quadruped_demo.py</code> runs the environment live in the viewer (R resets, P changes the gait,
   L changes the ground level), can play back a trained policy, and can record a video instead.
-</p>
-
-<h3>Does Touch Help? The Experiment</h3>
-
-<p>
+</p><h3>Does Touch Help? The Experiment</h3><p>
   <code>quadruped_walk.py</code> trains with PPO settings suited to walking: 16 environments, 1024 steps each per update,
   minibatches of 4096, 5 epochs, 512-256-128 ELU networks and a little entropy. Afterwards it tests the policy on hard,
   icy, soft, bouncy and rough ground. The four runs that answer the question are:
-</p>
-
-<div class="table-wrap">
+</p><div class="table-wrap">
 <table class="env-table">
-  <tr><th>Feet</th><th>Inputs</th><th>Role</th></tr>
+  <tbody><tr><th>Feet</th><th>Inputs</th><th>Role</th></tr>
   <tr><td>Proxy</td><td>Privileged</td><td>Upper bound: the policy is told what the ground is</td></tr>
   <tr><td>Proxy</td><td>Proprioception only</td><td>Blind walking, fast to train</td></tr>
   <tr><td>TacTip</td><td>Proprioception only</td><td>Blind, on the same soft feet as the tactile policy</td></tr>
   <tr><td>TacTip</td><td>Tactile</td><td>Feeling the ground</td></tr>
-</table>
-</div>
-
-<p>
+</tbody></table>
+</div><p>
   The last two share the same body and physics, so the gap between them is what the tactile input is worth.
-</p>
-
-<div class="box">
+</p><div class="box">
   <h4>Status</h4>
   <p>
     The environment has been checked with a stand-in TacTip. The robot stands on every kind of ground. With a
     simple open-loop trot, the TacTip marker signal tracks the force on the foot (correlation about 0.9): almost
-    nothing in the air, about 1.8&nbsp;mm in stance. A short training run on proxy feet raised the episode return
+    nothing in the air, about 1.8 mm in stance. A short training run on proxy feet raised the episode return
     from 2.7 to 6.4 in 400k steps, above what standing still earns. Full training runs, and the comparison above,
     are next.
   </p>
-</div>
-
-<hr>
-
-<h2 id="humanoid">Environment 6: Humanoid with TacTip Hands</h2>
-
-<div class="gif-grid">
+</div><h2 id="humanoid">Environment 6: Humanoid with TacTip Hands</h2><div class="gif-grid">
   <figure class="gif-slot">
     <!-- TODO: add the GIF src -->
-    <img src="" alt="Scripted humanoid squeezing a soft object between its TacTip hands and carrying it to the target">
+    <img alt="Scripted humanoid squeezing a soft object between its TacTip hands and carrying it to the target" src=""/>
     <figcaption>The scripted picker: squeeze, lift, carry and put down.</figcaption>
   </figure>
   <figure class="gif-slot">
     <!-- TODO: add the GIF src -->
-    <img src="https://raw.githubusercontent.com/shepai/TacTip-gym/refs/heads/main/assets/humanoid.gif" alt="Trained humanoid policy picking up an object using touch">
+    <img alt="Trained humanoid policy picking up an object using touch" src="https://raw.githubusercontent.com/shepai/TacTip-gym/refs/heads/main/assets/humanoid.gif"/>
     <figcaption>Trained policy: sees where the object is and feels the grip through two TacTips.</figcaption>
   </figure>
-</div>
-
-<h3>The Task</h3>
-
-<p>
+</div><h3>The Task</h3><p>
 
   <code>TacHumanoid-pick</code> puts two TacTips on a wheeled humanoid, the Rainbow Robotics RB-Y1 from MuJoCo
   Menagerie. Each sensor is mounted like a palm, on the side of the wrist, so the forearms come down from above with
   the two sensors facing each other. The robot picks up an object by <strong>squeezing it between the two
   sensors</strong>, carries it to a target on the table and puts it down. How hard to squeeze is the hard part:
   too lightly and a heavy or slippery object slides out, too hard and a soft one is crushed.
-</p>
-
-<pre><code>env = gym.make("TacHumanoid-pick", obs_modes=["object", "tactile"])
-obs, info = env.reset(options={"object": "soft_ball", "level": 0.5})   # optionally fix the object and difficulty</code></pre>
-
-<h3>The Objects</h3>
-
-<p>
+</p><pre><code>env = gym.make("TacHumanoid-pick", obs_modes=["object", "tactile"])
+obs, info = env.reset(options={"object": "soft_ball", "level": 0.5})   # optionally fix the object and difficulty</code></pre><h3>The Objects</h3><p>
   Each episode uses one of ten objects. Five are <strong>soft</strong> (a cube, a brick, a ball, an egg and a
   cylinder): a light core covered in spring-loaded pads that each slide inwards along the surface, so pressing a
   TacTip into the object dents it where it is pressed. Five are <strong>rigid</strong> (a box, a cylinder, a
   sphere, a capsule and a prism). Every episode also randomises the object's properties, over a range set by the
   difficulty level:
-</p>
-
-<div class="table-wrap">
+</p><div class="table-wrap">
 <table class="env-table">
-  <tr><th>Property</th><th>Easiest (level 0)</th><th>Hardest (level 1)</th></tr>
-  <tr><td>Mass</td><td>0.05 to 0.3&nbsp;kg</td><td>0.05 to 1.0&nbsp;kg</td></tr>
+  <tbody><tr><th>Property</th><th>Easiest (level 0)</th><th>Hardest (level 1)</th></tr>
+  <tr><td>Mass</td><td>0.05 to 0.3 kg</td><td>0.05 to 1.0 kg</td></tr>
   <tr><td>Surface friction</td><td>0.7 to 1.2</td><td>0.25 to 1.2</td></tr>
-  <tr><td>Stiffness (soft objects)</td><td>800 to 4,000&nbsp;N/m per pad</td><td>200 (foam) to 4,000&nbsp;N/m per pad</td></tr>
-  <tr><td>Rotation from square to the hands</td><td>&plusmn;0.3&nbsp;rad</td><td>&plusmn;0.8&nbsp;rad</td></tr>
-  <tr><td>Target</td><td>0.10 to 0.18&nbsp;m away, within 0.15&nbsp;rad of straight ahead</td><td>0.12 to 0.60&nbsp;m away, up to 0.75&nbsp;rad to the side (the base has to turn)</td></tr>
-</table>
-</div>
-
-<p>
+  <tr><td>Stiffness (soft objects)</td><td>800 to 4,000 N/m per pad</td><td>200 (foam) to 4,000 N/m per pad</td></tr>
+  <tr><td>Rotation from square to the hands</td><td>±0.3 rad</td><td>±0.8 rad</td></tr>
+  <tr><td>Target</td><td>0.10 to 0.18 m away, within 0.15 rad of straight ahead</td><td>0.12 to 0.60 m away, up to 0.75 rad to the side (the base has to turn)</td></tr>
+</tbody></table>
+</div><p>
   Soft objects are always stiff enough for their weight and friction that a grip firm enough to hold them does not
   have to squash them flat. Without a fixed <code>level</code>, a curriculum starts each environment at 0 and raises
   it by 0.02 after a success and lowers it by 0.04 after a miss.
-</p>
-
-<h3>The Robot and Actions</h3>
-
-<p>
+</p><h3>The Robot and Actions</h3><p>
   The base drives like a differential-drive platform (forward speed and turn rate). The torso and head hold a fixed
   pose leaning over the table, and each fingertip is moved in Cartesian space by inverse kinematics, as on the arm.
   Two action layouts are available:
-</p>
-
-<ul>
+</p><ul>
   <li><strong><code>"bimanual"</code></strong> (default, 7): base speed and turn rate, the grasp centre (x, y, z),
       the grasp width (negative closes the hands) and the grasp yaw.</li>
   <li><strong><code>"independent"</code></strong> (9): base speed and turn rate, each hand's x, y, z, and the grasp yaw.</li>
-</ul>
-
-<h3>Observation Inputs</h3>
-
-<div class="table-wrap">
+</ul><h3>Observation Inputs</h3><div class="table-wrap">
 <table class="env-table">
-  <tr><th>Input</th><th>Size</th><th>Contents</th></tr>
+  <tbody><tr><th>Input</th><th>Size</th><th>Contents</th></tr>
   <tr><td>Proprioception</td><td>26 (28 independent)</td><td>Both fingertips in the robot's frame, how far each lags its command, the smoothed action, base speed and turn rate, the target relative to the robot, and whether the object has been lifted yet</td></tr>
   <tr><td><code>object</code></td><td>29</td><td>What a camera-based object tracker would give: the object's position relative to the hands and the target, velocity, orientation, size, shape and height</td></tr>
   <tr><td><code>privileged</code></td><td>6 (plus <code>object</code>)</td><td>What touch has to work out: stiffness, mass, friction, how squashed it is, and the grip force on each hand</td></tr>
   <tr><td><code>tactile</code></td><td>852</td><td>Both TacTips' markers: displacement from rest and change since the last step, in mm</td></tr>
-  <tr><td><code>tactile_image</code></td><td>64&nbsp;&times;&nbsp;64&nbsp;&times;&nbsp;6</td><td>The cameras inside the two TacTips</td></tr>
-  <tr><td><code>vision</code></td><td>64&nbsp;&times;&nbsp;64&nbsp;&times;&nbsp;3</td><td><code>headcam</code>, on the head, looking down at the table</td></tr>
-</table>
-</div>
-
-<h3>Reward and Termination</h3>
-
-<p>
+  <tr><td><code>tactile_image</code></td><td>64 × 64 × 6</td><td>The cameras inside the two TacTips</td></tr>
+  <tr><td><code>vision</code></td><td>64 × 64 × 3</td><td><code>headcam</code>, on the head, looking down at the table</td></tr>
+</tbody></table>
+</div><h3>Reward and Termination</h3><p>
   The reward pays for progress through the stages of the task, measured by a single score:
-</p>
-
-<pre><code>score = 0.10 * reach + 0.15 * grip + 0.25 * lift + 0.35 * carry + 0.15 * place
+</p><pre><code>score = 0.10 * reach + 0.15 * grip + 0.25 * lift + 0.35 * carry + 0.15 * place
 
 reward = (
     20 * (score - previous_score)     # progress through reach, grip, lift, carry, place
     + 0.02 * score
     - crushing - slipping in the grip - pressing on the table - bumping the table
     - 0.01 * |action_change|^2
-)</code></pre>
-
-<ul>
-  <li><strong>Success:</strong> +100 when the object, after being lifted, rests within 5&nbsp;cm of the target with both
-      hands off it for 0.2&nbsp;s.</li>
+)</code></pre><ul>
+  <li><strong>Success:</strong> +100 when the object, after being lifted, rests within 5 cm of the target with both
+      hands off it for 0.2 s.</li>
   <li><strong>Fail:</strong> -10 if it falls off the table, or a soft object is squashed flat (a pad pushed in all the
-      way) for 0.06&nbsp;s.</li>
-</ul>
-
-<h3>Warm Start and the Experiment</h3>
-
-<p>
+      way) for 0.06 s.</li>
+</ul><h3>Warm Start and the Experiment</h3><p>
   Pick-and-place is a long sequence (reach, squeeze, lift, carry, put down, let go), which plain PPO rarely finds from
   scratch. <code>ScriptedPicker</code> solves the task by hand from the simulator's state, and
   <code>humanoid_pick.py</code> uses it as a warm start: it records 600 scripted episodes before training, fits the
   policy and value function to them, and then keeps a fading behaviour-cloning term during PPO so the warm start is
   not worn away. The demos are cached, so later runs load them. The comparison it is built for:
-</p>
-
-<div class="table-wrap">
+</p><div class="table-wrap">
 <table class="env-table">
-  <tr><th>Inputs</th><th>What it tells you</th></tr>
+  <tbody><tr><th>Inputs</th><th>What it tells you</th></tr>
   <tr><td><code>privileged</code></td><td>Teacher: knows each object's mass, friction and stiffness, and the grip force</td></tr>
   <tr><td><code>object</code></td><td>Sees where the object is but feels nothing: grips blind</td></tr>
   <tr><td><code>object</code> + <code>tactile</code></td><td>Sees and feels: does touch let it grip each object firmly enough without crushing it?</td></tr>
   <tr><td><code>vision</code> + <code>tactile</code></td><td>Head camera and touch, no state at all (the hardest)</td></tr>
-</table>
-</div>
-
-<p>
+</tbody></table>
+</div><p>
   The gap between the second and third rows is what touch is worth. <code>examples/demos/demo_humanoid.py</code> shows
   the scripted picker or a trained policy in the viewer (R resets, P changes the policy, O the object, L the level),
   and <code>check_humanoid.py</code> checks the environment before training.
-</p>
-
-<hr>
-
-<h2 id="training">Training</h2>
-
-<p>
+</p><h2 id="training">Training</h2><p>
   The package's <code>RL_BASE.py</code> wraps Stable-Baselines3. The experiment configs above use it, and so does
   the short script for each task in <code>examples/RL tasks/</code>:
-</p>
-
-<pre><code>from tactip_mujoco_gym.RL_BASE import run, evaluate, visualise
+</p><pre><code>from tactip_mujoco_gym.RL_BASE import run, evaluate, visualise
 
 if __name__ == "__main__":          # required: each environment runs in its own process
     run("TacArm-peg", "peg_v3", "peg_v3", 3_000_000, obs_modes=["tactile"])   # or ["privileged"]
     evaluate("TacArm-peg", "peg_v3", n_episodes=50)                      # success rate, no viewer
-    visualise("TacArm-peg", "peg_v3")                                    # MuJoCo viewer</code></pre>
-
-<p>
+    visualise("TacArm-peg", "peg_v3")                                    # MuJoCo viewer</code></pre><p>
   Any environment argument goes in <code>env_kwargs</code>, including the sensor:
   <code>run(..., env_kwargs={"sensor_xml": "my_sensor.xml", "sensors": {"tactile": {"clip": 10}}})</code>.
   <code>run()</code> creates one environment per process, normalises observations and rewards with
   <code>VecNormalize</code>, logs to <code>logs/&lt;name&gt;/progress.csv</code>, saves a checkpoint every
   500,000 steps and records a short video every 5% of training. At the end it saves three files:
-</p>
-
-<ul>
+</p><ul>
   <li><code>&lt;name&gt;.zip</code>: the policy</li>
   <li><code>&lt;name&gt;_vecnormalize.pkl</code>: the observation statistics. The policy was trained on
       normalised observations and behaves almost randomly without them, so these are saved
@@ -1638,11 +1111,9 @@ if __name__ == "__main__":          # required: each environment runs in its own
   <li><code>&lt;name&gt;.json</code>: the environment name, its arguments (including the sensor hardware and
       readouts) and the algorithm, so the same environment is rebuilt for evaluation. It is checked before training
       starts, so an argument that cannot be saved fails straight away rather than after hours of training.</li>
-</ul>
-
-<div class="table-wrap">
+</ul><div class="table-wrap">
 <table class="env-table">
-  <tr><th>PPO setting</th><th>Value</th></tr>
+  <tbody><tr><th>PPO setting</th><th>Value</th></tr>
   <tr><td>Parallel environments</td><td>8</td></tr>
   <tr><td>Steps per environment per update</td><td>1024 (8192 per update)</td></tr>
   <tr><td>Minibatch size / epochs</td><td>512 / 10</td></tr>
@@ -1651,24 +1122,16 @@ if __name__ == "__main__":          # required: each environment runs in its own
   <tr><td>Clip range / target KL</td><td>0.2 / 0.03</td></tr>
   <tr><td>Networks</td><td>Separate policy and value networks, 256 x 256, tanh</td></tr>
   <tr><td>Initial action noise</td><td>Standard deviation 0.6</td></tr>
-</table>
-</div>
-
-<p>
+</tbody></table>
+</div><p>
   SAC is also available with <code>run(..., algo="SAC")</code>. It usually needs fewer environment steps,
   which helps when the simulation is slow. The quadruped and humanoid scripts use their own PPO settings, suited to
   long whole-body tasks.
-</p>
-
-<h3>Visuo-Tactile Pipeline</h3>
-
-<p>
+</p><h3>Visuo-Tactile Pipeline</h3><p>
   Learning from camera images and tactile markers with RL alone is slow: on the peg task, the tactile-only policy
   needed several times more steps than the privileged one. The pipeline in <code>examples/RL tasks/</code> uses the
   simulator's privileged state as free labels to pretrain the encoders first:
-</p>
-
-<ol>
+</p><ol>
   <li><code>collect_dataset.py</code> runs the tasks with every input switched on, driven by the hand-written
       controller or a trained privileged policy, and saves the observations with the privileged state.</li>
   <li><code>train_encoders.py</code> trains a tactile encoder (an MLP on the markers) and a vision encoder (a small
@@ -1677,38 +1140,24 @@ if __name__ == "__main__":          # required: each environment runs in its own
       results. The encoders can be frozen, fine-tuned, or replaced with untrained copies
       (<code>encoders="scratch"</code>) for comparison, and any other input whose readout asks for an encoder gets
       one trained from scratch.</li>
-</ol>
-
-<h3>Checking an Environment Before Training</h3>
-
-<p>
+</ol><h3>Checking an Environment Before Training</h3><p>
   <code>check_envs.py</code> runs a quick set of checks on each arm task in a few minutes: whether the arm drifts
   or lags, whether resets start in contact, and whether a simple hand-written controller using the privileged
   state can solve the task. If the hand-written controller cannot solve a task, a learned policy will not either,
   so this is worth running after any change to the scene or the sensor:
-</p>
-
-<pre><code>python -m tactip_mujoco_gym.check_envs TacArm-peg
+</p><pre><code>python -m tactip_mujoco_gym.check_envs TacArm-peg
 python -m tactip_mujoco_gym.check_envs TacArm-peg --sensor-xml my_sensor.xml   # with your sensor
 python -m tactip_mujoco_gym.check_quadruped
-python -m tactip_mujoco_gym.check_humanoid</code></pre>
-
-<p>
+python -m tactip_mujoco_gym.check_humanoid</code></pre><p>
   The package also has a <code>pytest</code> suite. It checks each readout and the sensor mounting on small models
   built in the test, that the arm scenes stay valid with their TacTip cut out, that a TacTip attached in code sits
   exactly where the built-in one does, that every task builds and steps (the arm also with a custom sensor), that
   no MuJoCo attach warnings are printed, and that the example configs resolve.
-</p>
-
-<h3 id="results">Results</h3>
-
-<p>
+</p><h3 id="results">Results</h3><p>
   Success rate over the last 100 training episodes, with PPO:
-</p>
-
-<div class="table-wrap">
+</p><div class="table-wrap">
 <table class="env-table">
-  <tr>
+  <tbody><tr>
     <th>Task</th>
     <th>Observations</th>
     <th>Success rate</th>
@@ -1718,104 +1167,48 @@ python -m tactip_mujoco_gym.check_humanoid</code></pre>
   <tr><td>Incline</td><td>Privileged, friction hidden</td><td>54% after 70k steps, 87% after 135k, 94% after 164k</td></tr>
   <tr><td>Peg</td><td>Tactile only</td><td>57% after 70k steps, 82% after 400k (still improving)</td></tr>
   <tr><td>ShapeInsertion (central start)</td><td>Privileged</td><td>27% after 100k steps, 53% after 500k (still improving)</td></tr>
-</table>
-</div>
-
-<p>
+</tbody></table>
+</div><p>
   For comparison, the first version of the incline task stayed at 3 to 5% success over a million steps of
   training. These runs used a stand-in arm (a Unitree Z1 with a simplified 37-marker TacTip) and a minimal PPO
   implementation with the same normalisation and loss, so exact numbers on the full TacTip model will differ.
-</p>
-
-<hr>
-
-<h2 id="using">Using the Environments</h2>
-
-<p>
+</p><h2 id="using">Using the Environments</h2><p>
   Each environment can be trained with any algorithm that supports Gymnasium. The tasks are designed to be
   tackled in roughly this order of difficulty:
-</p>
-
-<ol>
+</p><ol>
   <li><strong>Edge following:</strong> learn to stay in contact with a surface using touch.</li>
   <li><strong>Peg:</strong> learn to push an object to a goal without tipping it.</li>
   <li><strong>Incline:</strong> stop a moving object, then push against gravity with a hidden friction level.</li>
   <li><strong>ShapeInsertion:</strong> a changing goal, tight clearances and optional re-orientation.</li>
   <li><strong>Quadruped walking:</strong> a whole-body task, where touch has to be used on the move, on ground that keeps changing.</li>
   <li><strong>Humanoid pick and place:</strong> two hands, a mobile base and a long sequence, where touch decides how hard to grip.</li>
-</ol>
-
-<p>
+</ol><p>
   Each task can then be repeated with the other inputs (touch alone, the TacTip's camera image, vision, or vision
   and touch together) and with other sensors, keeping the task, reward and training budget the same so that only
   the sensing changes.
-</p>
-
-<h3>Adding Your Own Task</h3>
-
-<p>
+</p><h3>Adding Your Own Task</h3><p>
   A new arm task needs a MuJoCo scene file and a class that inherits from <code>RobotArmEnv</code>. The base class
   handles the controller, the sensor mounting and readouts, the observation inputs and formats, success and failure
   bonuses, and episode length. The task fills in a few hooks:
-</p>
-
-<ul>
+</p><ul>
   <li><code>_setup_task()</code>: look up the bodies and joints it needs, once</li>
   <li><code>_reset_task(options)</code>: place the objects and the arm (helpers place the arm by IK and creep into contact)</li>
   <li><code>_privileged_obs()</code>: the task state for privileged mode</li>
   <li><code>_reward()</code>: the per-step reward</li>
   <li><code>_status()</code>: return <code>"success"</code>, <code>"fail"</code> or <code>None</code></li>
-</ul>
-
-<p>
+</ul><p>
   Tasks with a different action layout, such as the incline's slope coordinates, can also override
   <code>_apply_action()</code>. The observation space is sized automatically, so there is no observation
   dimension to keep in sync by hand. Adding the task to the catalogue in <code>envs/__init__.py</code> registers
   it with Gymnasium and lists it in <code>python -m tactip_mujoco_gym list</code>.
-</p>
-
-<p>
+</p><p>
   A new robot builds on <code>TactileGymEnv</code> the way the quadruped and humanoid do: it attaches the sensor at
   each mount and tells the base class where those mounts are. Every readout, including your own, then works on it
   unchanged.
-</p>
+</p></div>
 
-<br><br>
-<div align="center"><a href="https://github.com/shepai/TacTip-gym" target="_blank" style="text-decoration: none;">
-  <button style="
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    padding: 10px 16px;
-    background-color: #24292e;
-    color: white;
-    border: none;
-    border-radius: 6px;
-    font-size: 14px;
-    font-weight: 500;
-    cursor: pointer;
-  ">
-    <!-- GitHub SVG Logo -->
-    <svg height="20" width="20" viewBox="0 0 16 16" fill="white" xmlns="http://www.w3.org/2000/svg">
-      <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38
-      0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13
-      -.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87
-      2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95
-      0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21
-      2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04
-      2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82
-      1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54
-      1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013
-      8.013 0 0016 8c0-4.42-3.58-8-8-8z"/>
-    </svg>
-
-    See Repo
-  </button>
-</a></div>
-	</div>
-</body>
  <script src="../code/JS_Package.js">
 
  </script>
 
-</html>
+</body></html>

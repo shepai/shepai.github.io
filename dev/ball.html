@@ -1,13 +1,12 @@
 <!DOCTYPE html>
-<html>
-<head>
-	<meta charset="utf-8">
-	<title>Tactile ball environment | Dexter Shepherd</title>
-	<link rel="stylesheet" type="text/css" href="../style.css">
-	<meta name="viewport" content="width=device-width, initial-scale=1">
-	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
-	<link rel="shortcut icon" href="https://shepai.github.io/assets/test1.ico" type="favicon/ico">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
+<html><head>
+	<meta charset="utf-8"/>
+	<title>Tactile Ball Robot | Dexter Shepherd</title>
+	<link href="../style.css" rel="stylesheet" type="text/css"/>
+	<meta content="width=device-width, initial-scale=1" name="viewport"/>
+	<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css" rel="stylesheet"/>
+	<link href="https://shepai.github.io/assets/test1.ico" rel="shortcut icon" type="favicon/ico"/>
+  <link href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css" rel="stylesheet"/>
   <script src="https://cdn.plot.ly/plotly-latest.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/papaparse"></script>
   <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
@@ -28,66 +27,47 @@ window.addEventListener("load", () => {
 <div class="topnav">
 <p class="title">Dexter Shepherd</p>
 <div class="topnav-bar">
-	<a class="topnavlogo" href="../index.html"><img src="../assets/eyeT.png" width="50" height="50" alt="Home"></a>
-	<nav class="topnav-links" aria-label="Main">
+	<a class="topnavlogo" href="../index.html"><img alt="Home" height="50" src="../assets/eyeT.png" width="50"/></a>
+	<nav aria-label="Main" class="topnav-links">
 		<a href="../index.html">Home</a>
 		<a href="../index.html#about">About</a>
 		<a href="../publications.html">Publications</a>
 		<a href="../contact.html">Contact</a>
 	</nav>
 	<div class="topnav-social">
-		<a href="https://www.linkedin.com/in/dexter-shepherd-1a4a991b8/" class="fa fa-linkedin" aria-label="LinkedIn"></a>
-		<a href="https://scholar.google.com/citations?hl=en&amp;user=hJSy6CYAAAAJ" class="ai ai-google-scholar" aria-label="Google Scholar"></a>
-		<a href="https://github.com/shepai" class="fa fa-github" aria-label="GitHub"></a>
+		<a aria-label="LinkedIn" class="fa fa-linkedin" href="https://www.linkedin.com/in/dexter-shepherd-1a4a991b8/"></a>
+		<a aria-label="Google Scholar" class="ai ai-google-scholar" href="https://scholar.google.com/citations?hl=en&amp;user=hJSy6CYAAAAJ"></a>
+		<a aria-label="GitHub" class="fa fa-github" href="https://github.com/shepai"></a>
 	</div>
 </div>
 </div>
-<script src="https://shepai.github.io/search.js">
 
-</script>
 	<!-- the main content -->
-	<div class="main">
-        <h1 class="headerText">Tactile ball environment</h1>
-        <section id="about">
-    <h1>Tactile Ball Robot</h1>
-    <div style="text-align: center;">
-          <img src="https://raw.githubusercontent.com/shepai/tactile-ball-robot/refs/heads/main/assets/roll.gif" width="100%"></div>
-    <p>
+	<div class="main page-text"><h1>Tactile Ball Robot</h1><section id="about"><figure class="fig"><img src="https://raw.githubusercontent.com/shepai/tactile-ball-robot/refs/heads/main/assets/roll.gif" width="100%"/></figure><p>
         The <strong>Tactile Ball Robot</strong> is an open-source robotics platform designed to
         investigate tactile perception, adaptive locomotion, and embodied artificial intelligence
         using a spherical robotic body. Unlike conventional wheeled or legged robots, the platform
         explores how physical interaction with the environment can be used for both perception and
         control through tactile sensing.
-    </p>
-
-    <p>
+    </p><p>
         Combining mechanical design, embedded electronics, and machine learning, the project
         provides an affordable and modular research platform suitable for researchers, students,
         and hobbyists interested in robotics, AI, and autonomous systems.
-    </p>
-    <div id="table-of-contents">
+    </p><p class="button-row"><a class="link-button" href="https://github.com/shepai/tactile-ball-robot" target="_blank"><i aria-hidden="true" class="fa fa-github"></i> Code on GitHub</a>
+</p><div id="table-of-contents">
     <h2>Contents</h2>
-</div>
-    <h3>Motivation</h3>
-
-    <p>
+</div><h3>Motivation</h3><p>
         Most mobile robots depend heavily on cameras or distance sensors to understand their
         surroundings. This project investigates an alternative approach by using touch as the
         primary sensing modality. Through direct interaction with the environment, the robot can
         collect tactile information to identify terrain, detect obstacles, and eventually adapt
         its movement.
-    </p>
-
-    <p>
+    </p><p>
         The spherical design introduces a unique locomotion challenge, requiring coordinated
         internal actuation rather than conventional wheel or leg control. This makes the platform
         well suited for studying embodied intelligence, where a robot's physical structure
         contributes directly to its behaviour.
-    </p>
-
-    <h3>Features</h3>
-
-    <ul>
+    </p><h3>Features</h3><ul>
         <li>Open-source mechanical design with 3D printable components.</li>
         <li>Low-cost embedded electronics and microcontroller-based control.</li>
         <li>Modular architecture for rapid experimentation.</li>
@@ -95,42 +75,22 @@ window.addEventListener("load", () => {
         <li>Support for machine learning and reinforcement learning experiments.</li>
         <li>Expandable hardware and software framework.</li>
         <li>Designed for both research and education.</li>
-    </ul>
-
-    <h3>Research Applications</h3>
-
-    <ul>
+    </ul><h3>Research Applications</h3><ul>
         <li>Tactile perception and terrain classification.</li>
         <li>Adaptive locomotion across different surfaces.</li>
         <li>Reinforcement learning for autonomous control.</li>
         <li>Sensor fusion using tactile, inertial, and visual data.</li>
         <li>Embodied intelligence and morphology-driven behaviour.</li>
         <li>Generation of tactile datasets for machine learning.</li>
-    </ul>
-
-    <h2>Simulation gym environment</h2>
-    The gym environment found on the GitHub provides several terrain types for the ball to be placed in. The ball takes in two input images from cameras either side, this shows optical markers like a TacTip would have but on a rotating base. The outside is made of a soft approximation of tendons. There is a generation script under the generation folder where you can change the stiffness and damping, which should be calibrated to the silicone. 
+    </ul><h2>Simulation gym environment</h2><p>The gym environment found on the GitHub provides several terrain types for the ball to be placed in. The ball takes in two input images from cameras either side, this shows optical markers like a TacTip would have but on a rotating base. The outside is made of a soft approximation of tendons. There is a generation script under the generation folder where you can change the stiffness and damping, which should be calibrated to the silicone. 
 You will notice that the ball has a skeletal outside, and yet the images it renders have a black background. To begin with we rendered the skin, but this increased the time of processing and only added an aesthetic value. We can still render the markers without needing a skin backdrop. 
           
-<br><br>
-<div style="text-align: center;">
-<img align="center" src="https://raw.githubusercontent.com/shepai/shepai.github.io/refs/heads/master/assets/development/robot/technical.png" width="60%"></div>
-<br><br>
-We have a keyboard tutorial for controlling the robot in real time. Space for jump, WASD keys for direction. The keyboard code can be found under the examples on the GitHub. You can change the gym environment within the keyboard example using the <code>gym.make("name of environment")</code>
-    <br><br>
-    <div style="text-align: center;">
-    <img align="center" src="https://raw.githubusercontent.com/shepai/tactile-ball-robot/refs/heads/main/assets/jump.gif" width="60%"></div>
-<br><br>
-Check out an example of the marker data from one sensor. 
-<div style="width:300px;margin: auto;" class="plot-container" id="plot" ></div>
-<button class="buttonF" style="margin: auto;" onclick="nextExample()">See Other Examples</button>
-
-<h3>Image to marker modelling</h3>
-We can grab the markers using the <code>env.unwrapped.get_markers()</code> which will return an array of N markers by 3 coordinates. Of course, for simplicity we could use this in the processing instead of using the image, but in reality we will have an iamge rather than 3D array. 
+</p><figure class="fig"><img src="https://raw.githubusercontent.com/shepai/shepai.github.io/refs/heads/master/assets/development/robot/technical.png" width="60%"/></figure><p>We have a keyboard tutorial for controlling the robot in real time. Space for jump, WASD keys for direction. The keyboard code can be found under the examples on the GitHub. You can change the gym environment within the keyboard example using the <code>gym.make("name of environment")</code></p><figure class="fig"><img src="https://raw.githubusercontent.com/shepai/tactile-ball-robot/refs/heads/main/assets/jump.gif" width="60%"/></figure><p>Check out an example of the marker data from one sensor. 
+</p><div class="plot-container" id="plot" style="width:300px;margin: auto;"></div><button class="buttonF" onclick="nextExample()" style="margin: auto;">See Other Examples</button><h3>Image to marker modelling</h3><p>We can grab the markers using the <code>env.unwrapped.get_markers()</code> which will return an array of N markers by 3 coordinates. Of course, for simplicity we could use this in the processing instead of using the image, but in reality we will have an iamge rather than 3D array. 
 We will need a model that takes in the input image, resize it for processing reasons and then map it to the 3D coordinates. The label data has been automatically gathered by presssing the soft sensor across the <a href="https://arxiv.org/abs/2606.25886">3D texture dataset</a>. The target pose defines the position and orientation of the object relative to the tactile sensor. The first three parameters correspond to the object's Cartesian position (x,y,z), while the remaining three parameters represent rotations about the x-, y-, and z-axes 
 (θx​,θy,θz​). Lowering the z-coordinate increases the indentation of the sensor into the object, while varying the rotational components changes the local orientation of the contacted surface. The object pose was systematically varied to generate a diverse set of tactile observations. The initial object position was defined as (x,y,z)=(0.3,0.3,0.22) m. The object was translated along the x- and y-axes, while the z-axis position was varied between 0.18 m and 0.22 m to simulate different contact depths and levels of sensor indentation. The orientation of the object was independently rotated around each axis, with roll, pitch, and yaw angles sampled between −π/2 and π/2 radians, covering a range of possible surface orientations. Additionally, multiple surface textures were evaluated, and the contact speed was varied between 0 and 0.3 m/s.
 AS rotations varied, we standardized the rotations to the same origin using the following rotation. This converts the global coordinate system to a local one, so the model can be invariant of angular position. 
-<p>
+</p><p>
 \[
 \mathbf{p}_{i}^{local}
 =
@@ -141,25 +101,20 @@ R(\theta_x,\theta_y,\theta_z)^{T}
 \mathbf{t}
 \right)
 \]
-</p>
-<br><br>
-<div style="text-align: center;">
-<img align="center" src="https://raw.githubusercontent.com/shepai/shepai.github.io/refs/heads/master/assets/development/ball_proj/regression.png" width="80%"></div>
-<br><br>
-We tested various regression models with 20 trials each, the dataset randomised with a different seed eachtime. 
+</p><figure class="fig"><img src="https://raw.githubusercontent.com/shepai/shepai.github.io/refs/heads/master/assets/development/ball_proj/regression.png" width="80%"/></figure><p>We tested various regression models with 20 trials each, the dataset randomised with a different seed eachtime. 
 We used a Ridge regression model with alpha as 1, Linear regression model, Random forest regression, <span class="tooltip"><u>multi-layer perceptron</u> <span class="tooltip-text">
   The multi-layer perceptron used layer sizes 4096, 512, 447 (149 markers with a 3D coordinate per marker). We imported the class from SciKit learn for simplicity. The model used ReLU activation, 100 epochs and a batch size of 64. 
-  <div style="text-align: center;">
-<img src="https://raw.githubusercontent.com/shepai/shepai.github.io/refs/heads/master/assets/development/ball_proj/MLP.png" width="250px"></div>
-  </span>
-</span> and <span class="tooltip"><u>CNN</u><span class="tooltip-text"><div style="text-align: center;">
+  </span></span></p><div style="text-align: center;">
+<img src="https://raw.githubusercontent.com/shepai/shepai.github.io/refs/heads/master/assets/development/ball_proj/MLP.png" width="250px"/></div>
+  
+ and <span class="tooltip"><u>CNN</u><span class="tooltip-text"><div style="text-align: center;">
   The CNN architecture consists of three convolutional layers followed by fully connected regression layers. The input tactile images (64×64×3) are processed using convolutional filters of size 3×3 with increasing feature depth (32, 64, and 128 filters), interleaved with max-pooling layers to reduce spatial dimensionality. The extracted feature maps are flattened and passed through a 256-neuron dense layer before the final regression layer outputs the predicted 3D positions of 149 markers (447 values). The model is trained using mean squared error loss and the Adam optimiser.
 
-<img src="https://raw.githubusercontent.com/shepai/shepai.github.io/refs/heads/master/assets/development/ball_proj/CNN.png" width="250px"></div>
+<img src="https://raw.githubusercontent.com/shepai/shepai.github.io/refs/heads/master/assets/development/ball_proj/CNN.png" width="250px"/></div>
   </span></span> . These were chosen as popular models of different methods. 
 
 The averages of train and test accuracy are displayed in the table below. 
-<div class="table-scroll"><table style="margin: 0 auto;overflow-x:auto;" border="1" cellspacing="0" cellpadding="6">
+<p></p><div class="table-scroll"><table border="1" cellpadding="6" cellspacing="0" style="margin: 0 auto;overflow-x:auto;">
     <thead>
         <tr>
             <th>Model</th>
@@ -240,107 +195,47 @@ The averages of train and test accuracy are displayed in the table below.
             <td>71.931 </td>
         </tr>
     </tbody>
-</table></div>
-
-Examples of the truth value (blue) and prediction value (red) from the CNN:
-<div style="width:300px;margin: auto;" class="plot-container" id="plot_cnn" ></div>
-<button class="buttonF" style="margin: auto;" onclick="nextExample_cnn()">See Other Examples</button>
-
-     <h2>Physical construction</h2>
-  <h3>CAD design to 3D printing</h3>
-  We designed the parts using SketctUp. The ball is made up of a central body that houses N20 geared motors, space for batteries in the bottom (to also weight it down), camera and controller. The N20 notors rotate the wheel using a gear printed into the wheel.  
+</table></div><p>Examples of the truth value (blue) and prediction value (red) from the CNN:
+</p><div class="plot-container" id="plot_cnn" style="width:300px;margin: auto;"></div><button class="buttonF" onclick="nextExample_cnn()" style="margin: auto;">See Other Examples</button><h2>Physical construction</h2><h3>CAD design to 3D printing</h3><p>We designed the parts using SketctUp. The ball is made up of a central body that houses N20 geared motors, space for batteries in the bottom (to also weight it down), camera and controller. The N20 notors rotate the wheel using a gear printed into the wheel.  
 The parts are found on the <a href="https://github.com/shepai/tactile-ball-robot/tree/main/physical%20robot/3D%20print">Github</a> and can be 3D printed. I recommend using stronger filaments like PETG or resin. The soft body is designed to be glued around the outer hull of the wheel, overlapping slightly with the main body. 
 We adapted this design to support larger motors for more power, and a larger battery. 
-<h4>Silicone molding</h4>
-  <div style="text-align: center;">
-<img src="https://raw.githubusercontent.com/shepai/tactile-ball-robot/refs/heads/main/assets/body_design.png" width="40%">
-<img src="https://raw.githubusercontent.com/shepai/tactile-ball-robot/refs/heads/main/assets/body_design2.png" width="40%">
-</div>
+</p><h4>Silicone molding</h4><figure class="fig"><div class="image-row"><img src="https://raw.githubusercontent.com/shepai/tactile-ball-robot/refs/heads/main/assets/body_design.png" width="40%"/><img src="https://raw.githubusercontent.com/shepai/tactile-ball-robot/refs/heads/main/assets/body_design2.png" width="40%"/></div></figure><p>The mold for the soft skin was also 3D pritned and the files can be found on the Github. We undertook two designs for the molds. The first was a mold that was smooth, and the second had 5mm extrusions acting as grips. Our design was centred around off-road terrain. 
 
-The mold for the soft skin was also 3D pritned and the files can be found on the Github. We undertook two designs for the molds. The first was a mold that was smooth, and the second had 5mm extrusions acting as grips. Our design was centred around off-road terrain. 
-
-<div class="stl-grid">
+</p><div class="stl-grid">
 				<div id="stl1">Loading...</div>
 				<div id="stl2">Loading...</div>
-			</div>
-
-Thee process of making the skin and the flesh requires two different molds. The first mold uses a larger dome shape - which is placed in the centre, overhanging with 5mm gap between the main mold and this new part. Silicone is poured inside the hole and set. Once the optical marker layer is added. The next mold with a smaller dome is added, which provides another 5mm gap. We pour in more silicone to provide greater strength to the skin, and hold in place the optical markers. 
-<div class="stl-grid">
+			</div><p>Thee process of making the skin and the flesh requires two different molds. The first mold uses a larger dome shape - which is placed in the centre, overhanging with 5mm gap between the main mold and this new part. Silicone is poured inside the hole and set. Once the optical marker layer is added. The next mold with a smaller dome is added, which provides another 5mm gap. We pour in more silicone to provide greater strength to the skin, and hold in place the optical markers. 
+</p><div class="stl-grid">
 				<div id="stl3">Loading...</div>
 				<div id="stl4">Loading...</div>
-			</div>
-
-The final parts for printing included the wheels, and the main body. The main body is designed to hold two DC gear motors, a springloaded actuator, camera, controller and 
-<div class="stl-grid">
+			</div><p>The final parts for printing included the wheels, and the main body. The main body is designed to hold two DC gear motors, a springloaded actuator, camera, controller and 
+</p><div class="stl-grid">
 				<div id="stl5">Loading...</div>
 				<div id="stl6">Loading...</div>
-			</div>
-
-
-   <div style="text-align: center;">
-<img src="https://raw.githubusercontent.com/shepai/shepai.github.io/refs/heads/master/assets/development/ball_proj/print.jpg" width="40%">
-</div>
-  The bottom part of the mold was printed with standard PLA 10% infill at 100% speed on the Creality Ender-3 v3 SE. We used a sprayable polyfiller to give the outside a smooth coat, before sanding it down. This is to make sure the mold is fluid-tight, and to smoothen the print as much as possbile. The top part had to be much stronger, therfore we printed it with an 80% infill. When printing with a lower infill, although we save filament - when we took apart the mold the dome snapped and stayed witht he casted skin.
+			</div><figure class="fig"><img src="https://raw.githubusercontent.com/shepai/shepai.github.io/refs/heads/master/assets/development/ball_proj/print.jpg" width="40%"/></figure><p>The bottom part of the mold was printed with standard PLA 10% infill at 100% speed on the Creality Ender-3 v3 SE. We used a sprayable polyfiller to give the outside a smooth coat, before sanding it down. This is to make sure the mold is fluid-tight, and to smoothen the print as much as possbile. The top part had to be much stronger, therfore we printed it with an 80% infill. When printing with a lower infill, although we save filament - when we took apart the mold the dome snapped and stayed witht he casted skin.
    Once printed, we would spray with polyfiller, and sand down. This was repeasted until the lines from the print have faded and there were no visible cracks across the print. The order was spray, set, C40, C80, C120, C180 sandpapers. It is important to wear appropriate PPE to prevent breathing in the polyfiller spray, or any plastic particles from the sanding.
    Once the prints are smooth, you can begin making the silicone. It is recommended to put the balck dye in with part A and mix, then pour in part B. We want the skins as dark as possible. Place the silicone in a vaccuum container to get out all the airbubbles. Different sources recommend different timings. We tend to leave it for 10-20 minutes. Once done, spray the mold with silicone release, pour gently into the mold and move the silicone around to make sure it has got into all the groves. Place the top part of the mold over the bottom, so it hodls the silicone in place to set as a hemisphere. Note that you will need to weigh down the top mold with elastic bands, or a weighted object on top, to keep it in place as the silicone settles.
- <br><br>
-   <div style="text-align: center;">
-<img src="https://raw.githubusercontent.com/shepai/shepai.github.io/refs/heads/master/assets/development/ball_proj/ppe.jpg" width="40%">
-<img src="https://raw.githubusercontent.com/shepai/shepai.github.io/refs/heads/master/assets/development/ball_proj/pour.jpg" width="40%">
-</div>
-<br><br>
-Once set be very gentle taking the mold off, this can take a while trying to slowly leverage the sides of the mold. Eventually it will unstick without harming your 3D printed molding apparatus. 
-<br><br>
- <div style="text-align: center;">
-<img src="https://raw.githubusercontent.com/shepai/shepai.github.io/refs/heads/master/assets/development/ball_proj/molded.jpg" width="40%">
-</div>
-<br><br>
-The first casting may need a clean down as excess polyfiller got into the mold. We found this washes well wit nail polish remover, then rinse under a tap. 
+ </p><figure class="fig"><div class="image-row"><img src="https://raw.githubusercontent.com/shepai/shepai.github.io/refs/heads/master/assets/development/ball_proj/ppe.jpg" width="40%"/><img src="https://raw.githubusercontent.com/shepai/shepai.github.io/refs/heads/master/assets/development/ball_proj/pour.jpg" width="40%"/></div></figure><p>Once set be very gentle taking the mold off, this can take a while trying to slowly leverage the sides of the mold. Eventually it will unstick without harming your 3D printed molding apparatus. 
+</p><figure class="fig"><img src="https://raw.githubusercontent.com/shepai/shepai.github.io/refs/heads/master/assets/development/ball_proj/molded.jpg" width="40%"/></figure><p>The first casting may need a clean down as excess polyfiller got into the mold. We found this washes well wit nail polish remover, then rinse under a tap. 
 
- <h5>Full ball wheel</h5>
- An alternative design to the ball robot is adding ball wheels. The entire wheel is a ball, rather than making two hemispheres. THis might be a better fit for an existing robot. 
+ </p><h4>Full ball wheel</h4><p>An alternative design to the ball robot is adding ball wheels. The entire wheel is a ball, rather than making two hemispheres. THis might be a better fit for an existing robot. 
  We designed extended molds to go on top of the track-mold, along with an inner ball
- <div class="stl-grid">
+ </p><div class="stl-grid">
 				<div id="stl7">Loading...</div>
 				<div id="stl8">Loading...</div>
-			</div>
-The resultant ball is displayed in the image below. 
-<br><br>
- <div style="text-align: center;">
-<img src="https://raw.githubusercontent.com/shepai/shepai.github.io/refs/heads/master/assets/development/ball_proj/ball.jpg" width="40%">
-</div>
-<br><br>
-<h4>Rigid Parts</h4>
-The rigid parts were 3D printed, using PETG for the wheels and main body as it is stronger than standard PLA. 
+			</div><p>The resultant ball is displayed in the image below. 
+</p><figure class="fig"><img src="https://raw.githubusercontent.com/shepai/shepai.github.io/refs/heads/master/assets/development/ball_proj/ball.jpg" width="40%"/></figure><h4>Rigid Parts</h4><p>The rigid parts were 3D printed, using PETG for the wheels and main body as it is stronger than standard PLA. 
 Around the exterior of the wheels are 3D printed holes. Using screw threads we can push M3 threads in slowly with a soldering iron, melting and fusing the metal to the plastic. These screw joints are used to screw through the molded skin. Make small holes in the exterior rim of the skin, and place screws throughto hold the skin onto the plastic wheel. 
 We do this instead of glueing as it gives more freedom to change tyres should there be damage. 
 
-<br><br>
- <div style="text-align: center;">
-<img src="https://raw.githubusercontent.com/shepai/shepai.github.io/refs/heads/master/assets/development/ball_proj/wheel.jpeg" width="40%">
-</div>
-<br><br>
-The initial wheel was designed with a slip ring, but an alternative design for a non-rotating camera that fits through the axel of the wheel. This would bypasss the need for a slip ring entirely. 
+</p><figure class="fig"><img src="https://raw.githubusercontent.com/shepai/shepai.github.io/refs/heads/master/assets/development/ball_proj/wheel.jpeg" width="40%"/></figure><p>The initial wheel was designed with a slip ring, but an alternative design for a non-rotating camera that fits through the axel of the wheel. This would bypasss the need for a slip ring entirely. 
 
-<h4>Camera Embedded PCB</h4>
-A PCB was designed to embedd machine learning models and an OV5640 camera on the same device. It converts the image stream to an array of coordinates that it transmits via USB. 
+</p><h4>Camera Embedded PCB</h4><p>A PCB was designed to embedd machine learning models and an OV5640 camera on the same device. It converts the image stream to an array of coordinates that it transmits via USB. 
 
- <div style="text-align: center;">
-<img src="https://raw.githubusercontent.com/shepai/shepai.github.io/refs/heads/master/assets/development/ball_proj/schem.PNG" width="100%">
-</div>
-The PCB is designed for the ESP32-WROOM-32. The two LEDs are connected to a GPIO pin so toggle on and off is possible. Instead of surface mount, it was decided that the pins will be left as through-holes so that we can easily change the colour of the LEDS. This will be a further experiment into which colours work best for minimizing glare. 
+ </p><figure class="fig"><img src="https://raw.githubusercontent.com/shepai/shepai.github.io/refs/heads/master/assets/development/ball_proj/schem.PNG" width="100%"/></figure><p>The PCB is designed for the ESP32-WROOM-32. The two LEDs are connected to a GPIO pin so toggle on and off is possible. Instead of surface mount, it was decided that the pins will be left as through-holes so that we can easily change the colour of the LEDS. This will be a further experiment into which colours work best for minimizing glare. 
 
 
- <div style="text-align: center;">
-<img src="https://raw.githubusercontent.com/shepai/shepai.github.io/refs/heads/master/assets/development/ball_proj/Camera.png" width="40%">
-<img src="https://raw.githubusercontent.com/shepai/shepai.github.io/refs/heads/master/assets/development/ball_proj/Camera_back.png" width="40%">
-</div>
-The compact design makes the PCB fit directly onto the wheel. The fabircation outputs can be found on the <a href="https://github.com/shepai/tactile-ball-robot/tree/main/physical%20robot/PCB/Camera/production">Github</a>
-
-<h5>Bill of Materials</h5>
-
-
-<details class="bom-accordion">
+ </p><figure class="fig"><div class="image-row"><img src="https://raw.githubusercontent.com/shepai/shepai.github.io/refs/heads/master/assets/development/ball_proj/Camera.png" width="40%"/><img src="https://raw.githubusercontent.com/shepai/shepai.github.io/refs/heads/master/assets/development/ball_proj/Camera_back.png" width="40%"/></div></figure><p>The compact design makes the PCB fit directly onto the wheel. The fabircation outputs can be found on the <a href="https://github.com/shepai/tactile-ball-robot/tree/main/physical%20robot/PCB/Camera/production">Github</a></p><h4>Bill of Materials</h4><details class="bom-accordion">
   <summary>
     <table class="bom-table">
       <thead>
@@ -613,64 +508,18 @@ The compact design makes the PCB fit directly onto the wheel. The fabircation ou
       </tr>
     </tbody>
   </table>
-</details>
-
-<h4>Testing Rig and Dataset Gathering</h4>
-To investigate the difference between slip ring vs static camera for marker prediction, we constructed a testing rig with an x and y axis. The wheel is attached to a magnetic encoded DC motor. 
+</details><h4>Testing Rig and Dataset Gathering</h4><p>To investigate the difference between slip ring vs static camera for marker prediction, we constructed a testing rig with an x and y axis. The wheel is attached to a magnetic encoded DC motor. 
 The rig was constructed from aluminium profiles and stepper motors, along with 3D printed parts to hold the wheels on the platform. 
 The rig was controlled via an Arduino connected to the Adafruit motor driver. All powered via a repurposed mains power supply unit, with a voltage regulator between the output and stepper motor controller. 
 
 The rig code can be found under the <a href="https://github.com/shepai/tactile-ball-robot/tree/main/physical%20robot/Rig">repo</a>.
 
- <div style="text-align: center;">
-<img src="https://raw.githubusercontent.com/shepai/shepai.github.io/refs/heads/master/assets/development/ball_proj/76017.jpg" width="40%">
-</div>
-<br><br>
+ </p><figure class="fig"><img src="https://raw.githubusercontent.com/shepai/shepai.github.io/refs/heads/master/assets/development/ball_proj/76017.jpg" width="40%"/></figure><p>For initial dataset gathering, we used a RGBD D405 stereoscopic camera, measuring deformation. 
 
-For initial dataset gathering, we used a RGBD D405 stereoscopic camera, measuring deformation. 
-
- <div style="text-align: center;">
-<img src="
+ </p><figure class="fig"><img src="
 https://raw.githubusercontent.com/shepai/tactile-ball-robot/refs/heads/main/assets/rig.gif
-" width="70%">
-</div>
-<br><br>
+" width="70%"/></figure></section></div>
 
-
-</section>
-<br><br>
-<div align="center"><a href="https://github.com/shepai/tactile-ball-robot" target="_blank" style="text-decoration: none;">
-  <button style="
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    padding: 10px 16px;
-    background-color: #24292e;
-    color: white;
-    border: none;
-    border-radius: 6px;
-    font-size: 14px;
-    font-weight: 500;
-    cursor: pointer;
-  ">
-    <!-- GitHub SVG Logo -->
-    <svg height="20" width="20" viewBox="0 0 16 16" fill="white" xmlns="http://www.w3.org/2000/svg">
-      <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38
-      0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13
-      -.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87
-      2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95
-      0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21
-      2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04
-      2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82
-      1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54
-      1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013
-      8.013 0 0016 8c0-4.42-3.58-8-8-8z"/>
-    </svg>
-    See Repo
-  </button>
-</a></div>
-	</div>
-</body>
  <script src="../code/JS_Package.js">
 
  </script><!--"https://shepai.github.io/code/JS_Package.js">
@@ -767,4 +616,5 @@ const containers = [
 load_3d();
 </script>
 
-</html>
+
+</body></html>

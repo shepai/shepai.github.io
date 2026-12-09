@@ -1,44 +1,34 @@
 <!DOCTYPE html>
-<html>
-<head>
-	<meta charset="utf-8">
+<html><head>
+	<meta charset="utf-8"/>
 	<title>Exploring uneven planetary terrain | Dexter Shepherd</title>
-	<link rel="stylesheet" type="text/css" href="https://shepai.github.io/style.css">
-	<meta name="viewport" content="width=device-width, initial-scale=1">
-	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
-	<link rel="shortcut icon" href="https://shepai.github.io/assets/test1.ico" type="favicon/ico">
-	<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
+	<link href="https://shepai.github.io/style.css" rel="stylesheet" type="text/css"/>
+	<meta content="width=device-width, initial-scale=1" name="viewport"/>
+	<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css" rel="stylesheet"/>
+	<link href="https://shepai.github.io/assets/test1.ico" rel="shortcut icon" type="favicon/ico"/>
+	<link href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css" rel="stylesheet"/>
 </head>
 <body class="backgroundC">
 <div class="topnav">
 <p class="title">Dexter Shepherd</p>
 <div class="topnav-bar">
-	<a class="topnavlogo" href="../index.html"><img src="../assets/eyeT.png" width="50" height="50" alt="Home"></a>
-	<nav class="topnav-links" aria-label="Main">
+	<a class="topnavlogo" href="../index.html"><img alt="Home" height="50" src="../assets/eyeT.png" width="50"/></a>
+	<nav aria-label="Main" class="topnav-links">
 		<a href="../index.html">Home</a>
 		<a href="../index.html#about">About</a>
 		<a href="../publications.html">Publications</a>
 		<a href="../contact.html">Contact</a>
 	</nav>
 	<div class="topnav-social">
-		<a href="https://www.linkedin.com/in/dexter-shepherd-1a4a991b8/" class="fa fa-linkedin" aria-label="LinkedIn"></a>
-		<a href="https://scholar.google.com/citations?hl=en&amp;user=hJSy6CYAAAAJ" class="ai ai-google-scholar" aria-label="Google Scholar"></a>
-		<a href="https://github.com/shepai" class="fa fa-github" aria-label="GitHub"></a>
+		<a aria-label="LinkedIn" class="fa fa-linkedin" href="https://www.linkedin.com/in/dexter-shepherd-1a4a991b8/"></a>
+		<a aria-label="Google Scholar" class="ai ai-google-scholar" href="https://scholar.google.com/citations?hl=en&amp;user=hJSy6CYAAAAJ"></a>
+		<a aria-label="GitHub" class="fa fa-github" href="https://github.com/shepai"></a>
 	</div>
 </div>
 </div>
-<script src="https://shepai.github.io/search.js">
 
-</script>
 	<!-- the main content -->
-	<div class="main">
-		<div align="center" class="iconPage">
-				<img class="imageCircle" src="https://shepai.github.io/assets/whegged.JPG">
-			</div>
-		<h1 class="headerText">Exploring uneven planetary terrain </h1>
-			<hr class="break">
-			<div class="contentText">
-		This project started off with developing wireless control over robots which can navigate
+	<div class="main page-text"><figure class="fig"><img class="imageCircle" src="https://shepai.github.io/assets/whegged.JPG"/></figure><h1>Exploring uneven planetary terrain </h1><p>This project started off with developing wireless control over robots which can navigate
 		terrain.
 		Nearly all organisms are limited at some point when it comes to movement.
 		An octopus can fit through holes that are no smaller than its own beak.
@@ -52,22 +42,14 @@ It takes over 2 minutes for a signal to get from Earth to Mars. Real-time contro
 is unrealistic.
 
 We developed several models to make terrain navigation cheaper and easier for robots.
-</div>
-<h2 class="headerText">Model one - tracked rover </h2>
-<img class="imageCircle2 headerText" src="https://shepai.github.io/assets/robotTracks.PNG"></th>
-<div class="contentText">
-This project was ontrolled with an Xbox remote, then later from another computer over TCP network communication.
+</p><h2>Model one - tracked rover </h2><figure class="fig"><img class="imageCircle2 headerText" src="https://shepai.github.io/assets/robotTracks.PNG"/></figure><p>This project was ontrolled with an Xbox remote, then later from another computer over TCP network communication.
 
 Quite a lot of problems we faced was due to battery life. At the beginning of a charge, the robot was able to overcome uneven terrain well. It was top heavy so would only be suited for flatter ground.
 
 This side project was themed around space exploration. The end goal of this robot was to give it arms and ability to interact. This chassis would only be suited to certain flat areas, so would not be ideal for a wide range of tasks that a planetary exploration probe would need.
 
 Further study would be to try out a whegged chassis, or potentially biped chassis for better terrain adaptation.
-</div>
-<h2 class="headerText">Model two - Wheg version one </h2>
-<img class="imageCircle2 headerText" src="https://shepai.github.io/assets/whegV1.PNG"></th>
-<div class="contentText">
-Our whegged chassis, using the Adafruit servo controller and Raspberrypi. It is remote controlled via an #xbox controller.
+</p><h2>Model two - Wheg version one </h2><figure class="fig"><img class="imageCircle2 headerText" src="https://shepai.github.io/assets/whegV1.PNG"/></figure><p>Our whegged chassis, using the Adafruit servo controller and Raspberrypi. It is remote controlled via an #xbox controller.
 
 The wheg is a mix between a leg and wheel, where it provides better terrain adaptation, without using the energy that a biped leg would. This simple, yet effective design is the next step in our planetary exploration project.
 
@@ -75,34 +57,25 @@ The whegs were 3D printed, then we drilled holes to mount the servo brackets bef
 
  Criticisms of this model was its limitations when going over rough terrain. We wanted to increase climb
  by using a back actuator. Inspired off of corckroaches.
-</div>
-<h2 class="headerText">Model three - Wheg version two </h2>
-<img class="imageCircle2 headerText" src="https://shepai.github.io/assets/whegV2.PNG"></th>
-<div class="contentText">
-Wheg chassis V2 applies suspension to the wheg robot project. In addition to this, we have implemented a back servo to bend the spine. This comes with many teething problems and there is still plenty of work to do.
+</p><h2>Model three - Wheg version two </h2><figure class="fig"><img class="imageCircle2 headerText" src="https://shepai.github.io/assets/whegV2.PNG"/></figure><p>Wheg chassis V2 applies suspension to the wheg robot project. In addition to this, we have implemented a back servo to bend the spine. This comes with many teething problems and there is still plenty of work to do.
 
 So far the original wheg chassis (v1) outperformed v2, but this is due to the suspension not being correctly calibrated.
 
 For power we are using a solar recharge duel battery cell. We are experimenting with solar recharging to learn what works and what doesn't with robotics on this scale. So far the battery has worked well and held plenty of charge, meanwhile providing the current and voltage needed for the robot.
-</div>
-<h2 class="headerText">Model four - Wheg version three </h2>
-<img class="imageCircle2 headerText" src="https://shepai.github.io/assets/whegV3.PNG"></th>
-<div class="contentText">
-Wheg robot v3 is now finished. We added a better rotating system for turning, improved the back balancing with a support servo, redistributed the weight and redesigned the wheg itself.
+</p><h2>Model four - Wheg version three </h2><figure class="fig"><img class="imageCircle2 headerText" src="https://shepai.github.io/assets/whegV3.PNG"/></figure><p>Wheg robot v3 is now finished. We added a better rotating system for turning, improved the back balancing with a support servo, redistributed the weight and redesigned the wheg itself.
 
 The new wheg can rotate either way, compared to the previous which would sometimes get caught on objects when reversing.
 
 The back now works better as it helps redistribute weight to the back or front, depending on what is needed when climbing obstacles.
 
 It will be interesting to apply reinforcement learning to see how the robot works out obstacle climbing itself.
-</div>
+</p></div>
 
-	</div>
 
-</body>
 <script>
 
 
 </script>
 
-</html>
+
+</body></html>

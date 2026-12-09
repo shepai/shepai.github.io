@@ -1,165 +1,100 @@
 <!DOCTYPE html>
-<html>
-<head>
-	<meta charset="utf-8">
+<html><head>
+	<meta charset="utf-8"/>
 	<title>Quadruped Sim | Dexter Shepherd</title>
-	<link rel="stylesheet" type="text/css" href="https://shepai.github.io/style.css">
-	<meta name="viewport" content="width=device-width, initial-scale=1">
-	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
-	<link rel="shortcut icon" href="https://shepai.github.io/assets/test1.ico" type="favicon/ico">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
+	<link href="https://shepai.github.io/style.css" rel="stylesheet" type="text/css"/>
+	<meta content="width=device-width, initial-scale=1" name="viewport"/>
+	<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css" rel="stylesheet"/>
+	<link href="https://shepai.github.io/assets/test1.ico" rel="shortcut icon" type="favicon/ico"/>
+    <link href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css" rel="stylesheet"/>
 </head>
 <body class="backgroundC">
 <div class="topnav">
 <p class="title">Dexter Shepherd</p>
 <div class="topnav-bar">
-	<a class="topnavlogo" href="../index.html"><img src="../assets/eyeT.png" width="50" height="50" alt="Home"></a>
-	<nav class="topnav-links" aria-label="Main">
+	<a class="topnavlogo" href="../index.html"><img alt="Home" height="50" src="../assets/eyeT.png" width="50"/></a>
+	<nav aria-label="Main" class="topnav-links">
 		<a href="../index.html">Home</a>
 		<a href="../index.html#about">About</a>
 		<a href="../publications.html">Publications</a>
 		<a href="../contact.html">Contact</a>
 	</nav>
 	<div class="topnav-social">
-		<a href="https://www.linkedin.com/in/dexter-shepherd-1a4a991b8/" class="fa fa-linkedin" aria-label="LinkedIn"></a>
-		<a href="https://scholar.google.com/citations?hl=en&amp;user=hJSy6CYAAAAJ" class="ai ai-google-scholar" aria-label="Google Scholar"></a>
-		<a href="https://github.com/shepai" class="fa fa-github" aria-label="GitHub"></a>
+		<a aria-label="LinkedIn" class="fa fa-linkedin" href="https://www.linkedin.com/in/dexter-shepherd-1a4a991b8/"></a>
+		<a aria-label="Google Scholar" class="ai ai-google-scholar" href="https://scholar.google.com/citations?hl=en&amp;user=hJSy6CYAAAAJ"></a>
+		<a aria-label="GitHub" class="fa fa-github" href="https://github.com/shepai"></a>
 	</div>
 </div>
 </div>
-<script src="https://shepai.github.io/search.js"></script>
+
 <script src="https://shepai.github.io//tex-mml-chtml.js"></script>
 	<!-- the main content -->
-	<div class="main">
-        <h1 class="headerText">Quadruped Sim</h1>
-        Much of this work is published in my PhD thesis. 
-        <div id="table-of-contents">
+	<div class="main page-text"><h1>Quadruped Sim</h1><p class="lead">Much of this work is published in my PhD thesis. 
+        </p><p class="button-row"><a class="link-button" href="https://github.com/shepai/Quadruped" target="_blank"><i aria-hidden="true" class="fa fa-github"></i> Code on GitHub</a>
+</p><div id="table-of-contents">
     <h2>Contents</h2>
-</div>
-        <br>
-        I designed in SolidWorks with parts that could be fabricated to real robots. The feet attachments were modified to be the shape of the physical sensors. The Solidworks file could be transferred over to URDF format which works with applications such as ROS and PyBullet. 
-        <br>
-        <div align="center"align="center">
-            <img class="imageCircle2" width="100px" height="100px" src="https://raw.githubusercontent.com/shepai/shepai.github.io/refs/heads/master/assets/development/robot/solidworks.png">
-        </div>
-        <br>
-        Following previous successful work with CTRNNs (Continuous time recurrent neural networks), we use 6 fully connected neurons where two neurons are outputs to control the hip and knee motors for the quadruped, with the ankle motor constrained to simplify gait evolution. The ankle was positioned to face down 180 - knee_pos. This forced the robot to always be standing upright and reduced the necessary motor outputs to 2.  For the Biped the two neurons control the ankle and hip.
+</div><p>I designed in SolidWorks with parts that could be fabricated to real robots. The feet attachments were modified to be the shape of the physical sensors. The Solidworks file could be transferred over to URDF format which works with applications such as ROS and PyBullet. 
+        </p><figure class="fig"><img class="imageCircle2" height="100px" src="https://raw.githubusercontent.com/shepai/shepai.github.io/refs/heads/master/assets/development/robot/solidworks.png" width="100px"/></figure><p>Following previous successful work with CTRNNs (Continuous time recurrent neural networks), we use 6 fully connected neurons where two neurons are outputs to control the hip and knee motors for the quadruped, with the ankle motor constrained to simplify gait evolution. The ankle was positioned to face down 180 - knee_pos. This forced the robot to always be standing upright and reduced the necessary motor outputs to 2.  For the Biped the two neurons control the ankle and hip.
 
 The CTRNN took a while to evolve oscillations, before even evolving gaits, therefore we introduced a sine output to enforce oscillations all the time. As debugging progressed, the CTRNN became an evolvable filter for the potential of sensory input. It would evolve output nodes that become parameters of the sine wave alongside a genotype encoded shift of phase, allowing legs to move in rhythmic sequences. Though this is not the conventional use of a CTRNN for gait evolution, our development of this model sped up the gait evolution and produced good gaits. 
-	<h2 class="headerText">Environment conditions</h2>
-    To set different environments for the robots to adapt to, we first varied the frictional properties of the terrain. PyBullet allows changes in the lateral friction by setting a parameter so the frictions were set as follows (from low to high): 0.05, 0.10, 0.15, 0.20, 0.25, 0.30, 0.35, 0.40, 0.45, 0.50, 0.55, 0.60, 0.65, 0.70, 0.75, 0.80, 0.85, 0.90, and 0.95. These frictions were implemented on a flat surface, to single out the impact of friction on the gaits. 
+	</p><h2>Environment conditions</h2><p>To set different environments for the robots to adapt to, we first varied the frictional properties of the terrain. PyBullet allows changes in the lateral friction by setting a parameter so the frictions were set as follows (from low to high): 0.05, 0.10, 0.15, 0.20, 0.25, 0.30, 0.35, 0.40, 0.45, 0.50, 0.55, 0.60, 0.65, 0.70, 0.75, 0.80, 0.85, 0.90, and 0.95. These frictions were implemented on a flat surface, to single out the impact of friction on the gaits. 
     However, we also wanted to test the effect of non-flat terrain. For this, we procedurally generated terrain with waves on the x- and y-axes and how curved or flat this wave is.  The exact methods are outlined in <a href="https://github.com/shepai/3D-textures">this repository</a>  which is focussed on printable textures. Characteristics were chosen so they would be suitable for the experiments in the later chapter. 
 
-	<h2 class="headerText">Genetic Algorithm</h2>
-    We used various algorithms to optimize the gait controller which all use the same representation. All the  algorithms optimised the parameters of the network plus the phase shifts 
-    <p>
+	</p><h2>Genetic Algorithm</h2><p>We used various algorithms to optimize the gait controller which all use the same representation. All the  algorithms optimised the parameters of the network plus the phase shifts 
+    </p><p>
         \( x \sim \mathcal{U}(0, \text{num\_legs}) \)
-      </p>
-  Each gene is a float value, initially generated randomly from a Gaussian distribution of mean 0 and standard deviation 4, as well as with different maximum and minimum limits: -4 to 4 for the weights, -16 to 16 for the biases, and -1 and 1 for the oscillation offset $\omega$. $\tau$ is also included in the genotype and is enforced to be larger than $dt$. These values were taken from previous work on evolved CTRNNs (jakobi,1998). For a CTRNN of 6 neurons, we have 36 weights, 6 biases, 12 oscillation offsets and tau per neuron. Making the genotype contain 66 genes. Our randomly generated Gaussian values use a mean of 0 and standard deviation of 4 picked arbitrarily. 
+      </p><p>Each gene is a float value, initially generated randomly from a Gaussian distribution of mean 0 and standard deviation 4, as well as with different maximum and minimum limits: -4 to 4 for the weights, -16 to 16 for the biases, and -1 and 1 for the oscillation offset $\omega$. $\tau$ is also included in the genotype and is enforced to be larger than $dt$. These values were taken from previous work on evolved CTRNNs (jakobi,1998). For a CTRNN of 6 neurons, we have 36 weights, 6 biases, 12 oscillation offsets and tau per neuron. Making the genotype contain 66 genes. Our randomly generated Gaussian values use a mean of 0 and standard deviation of 4 picked arbitrarily. 
   Fitness functions for gait adaptation has taken many forms which greatly depend on the task. Key features of gait adaptation include deviation from target, stability and energy consumption. As well as the underlining aspect of a robot falling over being hugely penalised.
   Assessing the success of a gait can be fairly simply achieved. If the goal is to get as far as possible then we can have an accumulative distance, but if the line being straight is important then we must consider other factors. We explore a few different equations that take into consideration different aspects of the environment. Overall we care about distance and straightness of the line, but the way in which we enforce this can be over time, involving speeds and taking into consideration deviation of orientation. 
-  <p>
+  </p><p>
     The simulation is 3D, thus has an x, y and z axis. The z-axis represents the height of the robot; if it has fallen,
     the z-axis will be much lower than the start position. The x and y axes represent various directions the robot can move.
     We can use the x, y, and z positions of the robot over time to calculate how well it is performing.
-    </p>
-    
-    <p>
+    </p><p>
     Initial fitness (denoted as function \( \xi \)) was calculated by the total distance on the x-axis, with deviations in the
     y and z axes subtracted. Start coordinates of the agent are denoted by variable \( S \) and \( E \) represents the end
     coordinates. This was designed to enforce walking in a straight line. The y and z reductions are given a weighting \( w \)
     of 10 to decrease their importance relative to the x-axis.
-    </p>
-    
-    <p style="text-align: center;">
+    </p><p style="text-align: center;">
     \[
     \xi(S,E) = \left| S_x - E_x \right| - \frac{\sum_{A \in \{y,z\}} \left( \left| S_A - E_A \right| \right)}{w}
     \]
-    </p>
-    
-    <p>
+    </p><p>
     This fitness function is only concerned with ending up somewhere on the direct path rather than enforcing a straight-line
     trajectory throughout. It can lead to workable gaits but may be too simple to generate elegant solutions.
-    </p>
-    
-    <p>
+    </p><p>
     The next fitness function, denoted by \( \varrho \), calculates distance over time in an attempt to enforce behaviour that
     sticks to a straight line. The issue with \( \xi \) is that a robot can deviate during movement as long as it finishes in
     the correct position. The term \( \left| X_T - X_0 \right| \) calculates the overall distance gained by the agent with
     weighting \( \theta \) controlling its importance. Penalisation is applied for movement in the Y and Z directions.
     The key addition is the inclusion of velocity changes over time, encouraging smooth and consistent motion.
-    </p>
-    
-    <p style="text-align: center;">
+    </p><p style="text-align: center;">
     \[
     \varrho (X,Y,Z,V) =
     \frac{\left| X_T - X_0 \right|}{\theta}
     - \frac{\sum_{t=0}^{T}(Y_t^2 + Z_t^2)}{w}
     - \frac{\sum_{t=1}^{T}\left| V_t - V_{t-1} \right|}{\gamma}
     \]
-    </p>
-    
-    <p>
+    </p><p>
     Another issue observed across various fitness functions is the robot spinning while remaining on the same axis.
     Orientation is therefore important for maintaining straight-line locomotion. Orientation penalisation is shown below,
     where orientation is denoted by \( \phi \) and its magnitude is calculated over all axes.
-    </p>
-    
-    <p style="text-align: center;">
+    </p><p style="text-align: center;">
     \[
     \varpi (X,\phi) =
     \sum_{t=1}^{T} \left| X_T - X_{t-1} \right|
     + \frac{\sum_{t=1}^{T} \left( \sqrt{\phi_x^2 + \phi_y^2 + \phi_z^2} \right)}{w}
     \]
-    </p>
-    
-	<h2 class="headerText">Results Summary</h2>
-
-    <div align="center"align="center">
-        <img class="imageCircle2" width="100px" height="100px" src="https://github.com/shepai/Quadruped/blob/main/assets/videos/example.gif?raw=true">
-    </div>
-    We demonstrated that evolved gaits, while effective under the specific conditions they were optimised for, fail to generalise across changes in terrain friction. Using PyBullet, we simulated gait transfer across surfaces with varying lateral friction, and in both the biped and quadruped robots, we observed significant deviations in walking trajectories when friction coefficients changed. This confirms that open-loop gaits without environmental feedback, even if optimised via CTRNNs and evolutionary algorithms, lack the robustness required for real-world locomotion where terrain properties fluctuate. This failure was across both the biped and quadruped robot, showing that the issue is more generalisable than an issue to one particular platform. Indeed, our use of three evolutionary approaches shows us that the specific algorithm also does not impact the generalisability. This overall result was not dependent on the particularities of the algorithm used to generate the results.
+    </p><h2>Results Summary</h2><figure class="fig"><img class="imageCircle2" height="100px" src="https://github.com/shepai/Quadruped/blob/main/assets/videos/example.gif?raw=true" width="100px"/></figure><p>We demonstrated that evolved gaits, while effective under the specific conditions they were optimised for, fail to generalise across changes in terrain friction. Using PyBullet, we simulated gait transfer across surfaces with varying lateral friction, and in both the biped and quadruped robots, we observed significant deviations in walking trajectories when friction coefficients changed. This confirms that open-loop gaits without environmental feedback, even if optimised via CTRNNs and evolutionary algorithms, lack the robustness required for real-world locomotion where terrain properties fluctuate. This failure was across both the biped and quadruped robot, showing that the issue is more generalisable than an issue to one particular platform. Indeed, our use of three evolutionary approaches shows us that the specific algorithm also does not impact the generalisability. This overall result was not dependent on the particularities of the algorithm used to generate the results.
 
 The failure modes we observed were diverse: slipping, veering, and in some cases, complete rotation or collapse. Even in cases where the agent remained upright and progressed forward, the gait quality and stability degraded noticeably. Crucially, these outcomes were the result of applying the same motor command sequence across multiple environmental conditions, thus isolating friction as the variable of influence.
     
 
-<br><br>
-<div align="center"><a href="https://github.com/shepai/Quadruped" target="_blank" style="text-decoration: none;">
-    <button style="
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 10px 16px;
-      background-color: #24292e;
-      color: white;
-      border: none;
-      border-radius: 6px;
-      font-size: 14px;
-      font-weight: 500;
-      cursor: pointer;
-    ">
-      <!-- GitHub SVG Logo -->
-      <svg height="20" width="20" viewBox="0 0 16 16" fill="white" xmlns="http://www.w3.org/2000/svg">
-        <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38
-        0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13
-        -.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87
-        2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95
-        0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21
-        2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04
-        2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82
-        1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54
-        1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013
-        8.013 0 0016 8c0-4.42-3.58-8-8-8z"/>
-      </svg>
-  
-      See Repo
-    </button>
-  </a></div>
+</p></div>
 
-</div>
-</body>
  <script src="../code/JS_Package.js">
 
  </script>
 
-</html>
+
+</body></html>

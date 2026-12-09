@@ -1,57 +1,47 @@
 <!DOCTYPE html>
-<html>
-<head>
-	<meta charset="utf-8">
+<html><head>
+	<meta charset="utf-8"/>
 	<title>Texture classification | Dexter Shepherd</title>
-	<link rel="stylesheet" type="text/css" href="https://shepai.github.io/style.css">
-	<meta name="viewport" content="width=device-width, initial-scale=1">
-	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
-	<link rel="shortcut icon" href="https://shepai.github.io/assets/test1.ico" type="favicon/ico">
-	<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
+	<link href="https://shepai.github.io/style.css" rel="stylesheet" type="text/css"/>
+	<meta content="width=device-width, initial-scale=1" name="viewport"/>
+	<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css" rel="stylesheet"/>
+	<link href="https://shepai.github.io/assets/test1.ico" rel="shortcut icon" type="favicon/ico"/>
+	<link href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css" rel="stylesheet"/>
 </head>
 <body class="backgroundC">
 <div class="topnav">
 <p class="title">Dexter Shepherd</p>
 <div class="topnav-bar">
-	<a class="topnavlogo" href="../index.html"><img src="../assets/eyeT.png" width="50" height="50" alt="Home"></a>
-	<nav class="topnav-links" aria-label="Main">
+	<a class="topnavlogo" href="../index.html"><img alt="Home" height="50" src="../assets/eyeT.png" width="50"/></a>
+	<nav aria-label="Main" class="topnav-links">
 		<a href="../index.html">Home</a>
 		<a href="../index.html#about">About</a>
 		<a href="../publications.html">Publications</a>
 		<a href="../contact.html">Contact</a>
 	</nav>
 	<div class="topnav-social">
-		<a href="https://www.linkedin.com/in/dexter-shepherd-1a4a991b8/" class="fa fa-linkedin" aria-label="LinkedIn"></a>
-		<a href="https://scholar.google.com/citations?hl=en&amp;user=hJSy6CYAAAAJ" class="ai ai-google-scholar" aria-label="Google Scholar"></a>
-		<a href="https://github.com/shepai" class="fa fa-github" aria-label="GitHub"></a>
+		<a aria-label="LinkedIn" class="fa fa-linkedin" href="https://www.linkedin.com/in/dexter-shepherd-1a4a991b8/"></a>
+		<a aria-label="Google Scholar" class="ai ai-google-scholar" href="https://scholar.google.com/citations?hl=en&amp;user=hJSy6CYAAAAJ"></a>
+		<a aria-label="GitHub" class="fa fa-github" href="https://github.com/shepai"></a>
 	</div>
 </div>
 </div>
-<script src="https://shepai.github.io/search.js">
 
-</script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128/examples/js/loaders/STLLoader.js"></script>
 <script src="https://shepai.github.io//tex-mml-chtml.js"></script>
 	<!-- the main content -->
-	<div class="main">
-		<h1 class="headerText">Texture classification</h1>
-		Much of this work is published in <a href="https://doi.org/10.3390/s25164971">this paper</a> and my PhD thesis.
-		<div id="table-of-contents">
+	<div class="main page-text"><h1>Texture classification</h1><p class="lead">Much of this work is published in <a href="https://doi.org/10.3390/s25164971">this paper</a> and my PhD thesis.
+		</p><p class="button-row"><a class="link-button" href="https://github.com/shepai/Rig-controller" target="_blank"><i aria-hidden="true" class="fa fa-github"></i> Rig-controller code</a>
+<a class="link-button" href="https://github.com/shepai/TacTip-gym" target="_blank"><i aria-hidden="true" class="fa fa-github"></i> TacTip-gym code</a>
+<a class="link-button" href="https://www.kaggle.com/datasets/dextershepherd/texture-tactip" target="_blank"><i aria-hidden="true" class="fa fa-database"></i> TacTip texture dataset</a>
+<a class="link-button" href="https://www.kaggle.com/datasets/dextershepherd/electrical-tactile-sensor" target="_blank"><i aria-hidden="true" class="fa fa-database"></i> Electrical tactile dataset</a>
+<a class="link-button" href="https://github.com/shepai/RoboSkin" target="_blank"><i aria-hidden="true" class="fa fa-github"></i> RoboSkin code</a>
+</p><div id="table-of-contents">
     <h2>Contents</h2>
-</div>
-		<h2 class="headerText">Rig Construction</h2>
-		To gather tactile data that is repeatable and well labelled, we built a Cartesian test rig that moves a sensor over a sample in a controlled way. The same rig drives every sensor in this work, so differences between datasets come from the sensors and textures rather than from how they were touched. The rig occupies roughly 300 mm by 300 mm by 150 mm and has three linear axes plus a tilt axis.
-		<br>
-        <div align="center"align="center">
-            <img class="imageCircle2" width="100px" height="100px" src="https://raw.githubusercontent.com/shepai/shepai.github.io/refs/heads/master/assets/development/rig.png">
-        </div>
-        <br>
-
-		<h3 class="headerText">Hardware</h3>
-		Each axis is driven by a stepper motor:
-		<br><br>
-		<div align="center">
+</div><h2>Rig Construction</h2><p>To gather tactile data that is repeatable and well labelled, we built a Cartesian test rig that moves a sensor over a sample in a controlled way. The same rig drives every sensor in this work, so differences between datasets come from the sensors and textures rather than from how they were touched. The rig occupies roughly 300 mm by 300 mm by 150 mm and has three linear axes plus a tilt axis.
+		</p><figure class="fig"><img class="imageCircle2" height="100px" src="https://raw.githubusercontent.com/shepai/shepai.github.io/refs/heads/master/assets/development/rig.png" width="100px"/></figure><h3>Hardware</h3><p>Each axis is driven by a stepper motor:
+		</p><div class="center">
 		<div class="table-scroll"><table border="1" style="border-collapse: collapse; text-align: center;">
 		  <caption><strong>Table:</strong> The rig's axes.</caption>
 		  <thead>
@@ -64,57 +54,17 @@
 			<tr><td>a (tilt)</td><td>the angle of the plate</td></tr>
 		  </tbody>
 		</table></div>
-		</div>
-		<br>
-		A Raspberry Pi Pico runs the motors through two Adafruit stepper motor boards on an I2C bus. Limit switches on the axes let the rig home itself: each axis is driven until its switch is pressed, giving a fixed reference position to count steps from. This also clears any steps a motor may have missed. A force-sensing pad from our <a href="https://github.com/shepai/TactileSensor">tactile sensor work</a> can sit on top of the plate, recording the force on the sample as an extra label gathered automatically during each recording.
+		</div><p>A Raspberry Pi Pico runs the motors through two Adafruit stepper motor boards on an I2C bus. Limit switches on the axes let the rig home itself: each axis is driven until its switch is pressed, giving a fixed reference position to count steps from. This also clears any steps a motor may have missed. A force-sensing pad from our <a href="https://github.com/shepai/TactileSensor">tactile sensor work</a> can sit on top of the plate, recording the force on the sample as an extra label gathered automatically during each recording.
 
-		<h3 class="headerText">Control software</h3>
-		The Pico runs a small listener program (in MicroPython or CircuitPython; an Arduino version also exists) that waits for commands from a PC over a serial connection. On the PC, a Python library sends moves in motor steps, reads the limit switches and reads the force pad. Experiments are short Python scripts: move to a point, lower the sensor, stroke, lift and record. Because each move is an exact number of steps from home, a script can be re-run and the sensor follows the same path again. The code is open so others can build the rig and gather their own datasets.
+		</p><h3>Control software</h3><p>The Pico runs a small listener program (in MicroPython or CircuitPython; an Arduino version also exists) that waits for commands from a PC over a serial connection. On the PC, a Python library sends moves in motor steps, reads the limit switches and reads the force pad. Experiments are short Python scripts: move to a point, lower the sensor, stroke, lift and record. Because each move is an exact number of steps from home, a script can be re-run and the sensor follows the same path again. The code is open so others can build the rig and gather their own datasets.
 
-		<h3 class="headerText">Data collection</h3>
-		This rig was used to gather texture data by stroking the sensor along 1.5mm straight lines in 100 different directions along evenly spaced radii of a semicircle centred on the original touching point. The sensor moved across fixed-down samples from the texture set. Recordings were gathered at various contact forces, using touching point forces of 0.0785 – 0.0824N, 1.9031 – 1.9228N, 3.0039 – 3.0235N and 4.336 – 4.367N. The dataset consists of 3000 items gathered over 15 textures. Each dataset item contains multiple sensor readings concatenated over the time that the sensor is in contact with the surface (approximately 10 seconds).
-		<br><br>
-		Moving the sensor across varying vectors shows the sensor's ability to classify the different textures with linear stroking movements, this is the most common way of gathering textural datasets. We also investigated how the sensor-classifier pairs performed on sensations they were not trained on. To do this, we collected a non-linear movement dataset by moving the sensor in circular movements of increasing radii (1cm, 1.75cm, 2.5cm) while increasing the contact force by approximately 17 grams on each iteration. We refer to this as the non-linear dataset. 
+		</p><h3>Data collection</h3><p>This rig was used to gather texture data by stroking the sensor along 1.5mm straight lines in 100 different directions along evenly spaced radii of a semicircle centred on the original touching point. The sensor moved across fixed-down samples from the texture set. Recordings were gathered at various contact forces, using touching point forces of 0.0785 – 0.0824N, 1.9031 – 1.9228N, 3.0039 – 3.0235N and 4.336 – 4.367N. The dataset consists of 3000 items gathered over 15 textures. Each dataset item contains multiple sensor readings concatenated over the time that the sensor is in contact with the surface (approximately 10 seconds).
+		</p><p>Moving the sensor across varying vectors shows the sensor's ability to classify the different textures with linear stroking movements, this is the most common way of gathering textural datasets. We also investigated how the sensor-classifier pairs performed on sensations they were not trained on. To do this, we collected a non-linear movement dataset by moving the sensor in circular movements of increasing radii (1cm, 1.75cm, 2.5cm) while increasing the contact force by approximately 17 grams on each iteration. We refer to this as the non-linear dataset. 
 
-<br><br>
-<div align="center"><a href="https://github.com/shepai/Rig-controller" target="_blank" style="text-decoration: none;">
-    <button style="
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 10px 16px;
-      background-color: #24292e;
-      color: white;
-      border: none;
-      border-radius: 6px;
-      font-size: 14px;
-      font-weight: 500;
-      cursor: pointer;
-    ">
-      <!-- GitHub SVG Logo -->
-      <svg height="20" width="20" viewBox="0 0 16 16" fill="white" xmlns="http://www.w3.org/2000/svg">
-        <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38
-        0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13
-        -.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87
-        2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95
-        0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21
-        2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04
-        2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82
-        1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54
-        1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013
-        8.013 0 0016 8c0-4.42-3.58-8-8-8z"/>
-      </svg>
-  
-      See Repo
-    </button>
-  </a></div>
+</p><h2>Simulation and sim-to-real (ongoing work)</h2><p>The rig now has a simulated twin in <a href="https://github.com/shepai/TacTip-gym">TacTip-gym</a>, our MuJoCo simulator of a soft-bodied TacTip. The aim is to learn how what the real TacTip senses relates to what the simulated one senses, in both directions. Then models trained in simulation can be given what the real sensor would see, and real readings can be turned into simulated ones so a policy trained in simulation can run on the real sensor.
 
-		<h2 class="headerText">Simulation and sim-to-real (ongoing work)</h2>
-		The rig now has a simulated twin in <a href="https://github.com/shepai/TacTip-gym">TacTip-gym</a>, our MuJoCo simulator of a soft-bodied TacTip. The aim is to learn how what the real TacTip senses relates to what the simulated one senses, in both directions. Then models trained in simulation can be given what the real sensor would see, and real readings can be turned into simulated ones so a policy trained in simulation can run on the real sensor.
-
-		<h3 class="headerText">The simulated rig</h3>
-		The simulated TacTip is a soft skin made of linked nodes with markers on its inside, mounted on the same three axes as the real rig, above the same 3D-printed texture blocks (29.3 × 30 × 7 mm). The simulator gives several readings of the sensor, any of which can be chosen as an input in the gym:
-		<div class="table-scroll"><table border="1" style="border-collapse: collapse; text-align: center;">
+		</p><h3>The simulated rig</h3><p>The simulated TacTip is a soft skin made of linked nodes with markers on its inside, mounted on the same three axes as the real rig, above the same 3D-printed texture blocks (29.3 × 30 × 7 mm). The simulator gives several readings of the sensor, any of which can be chosen as an input in the gym:
+		</p><div class="table-scroll"><table border="1" style="border-collapse: collapse; text-align: center;">
 		  <caption><strong>Table:</strong> Readings of the simulated TacTip.</caption>
 		  <thead><tr><th>Reading</th><th>What it is</th></tr></thead>
 		  <tbody>
@@ -123,149 +73,55 @@
 			<tr><td>Depth image</td><td>How far the inside of the skin is from a camera in the tip, as the real depth camera measures it</td></tr>
 			<tr><td>Real TacTip (learned)</td><td>The simulated reading passed through a learned mapping, giving what the real sensor would show</td></tr>
 		  </tbody>
-		</table></div>
-		<br>
+		</table></div><h3>Calibrating the real rig to the simulated one</h3><p>Both rigs start from a reset position: the simulated sensor hovers 10 mm above the centre of the block, and the real rig homes on its limit switches. Each real axis's steps per millimetre is measured by driving it a known number of steps from its limit switch and measuring how far it went. We then drive both rigs with the keyboard, side by side, to matching poses over the block. From these pairs the software works out where the block sits in motor steps, and flags any pose that disagrees with the others. Once calibrated, moving the sensor in the simulator moves the real sensor to the same place.
 
-		<h3 class="headerText">Calibrating the real rig to the simulated one</h3>
-		Both rigs start from a reset position: the simulated sensor hovers 10 mm above the centre of the block, and the real rig homes on its limit switches. Each real axis's steps per millimetre is measured by driving it a known number of steps from its limit switch and measuring how far it went. We then drive both rigs with the keyboard, side by side, to matching poses over the block. From these pairs the software works out where the block sits in motor steps, and flags any pose that disagrees with the others. Once calibrated, moving the sensor in the simulator moves the real sensor to the same place.
+		</p><h3>Paired datasets</h3><p>With the rigs matched, the same motion runs on both, so every real sample has a simulated twin. The motions are presses, taps, straight and depth-changing strokes, circles, spirals, figure-of-eights, zigzags and smooth random paths. Each is cut into points half a millimetre apart; at each point both rigs move there, settle, and record. The real sensor is a TacTip with an Intel RealSense D405 inside it: its colour stream is the TacTip image and its depth stream measures the skin. The session used below has 18,320 paired samples over 320 trajectories and 16 textures. Each sample holds the simulated markers and camera image, the real TacTip image, and the real depth image.
 
-		<h3 class="headerText">Paired datasets</h3>
-		With the rigs matched, the same motion runs on both, so every real sample has a simulated twin. The motions are presses, taps, straight and depth-changing strokes, circles, spirals, figure-of-eights, zigzags and smooth random paths. Each is cut into points half a millimetre apart; at each point both rigs move there, settle, and record. The real sensor is a TacTip with an Intel RealSense D405 inside it: its colour stream is the TacTip image and its depth stream measures the skin. The session used below has 18,320 paired samples over 320 trajectories and 16 textures. Each sample holds the simulated markers and camera image, the real TacTip image, and the real depth image.
-
-		<div align="center" style="margin:14px 0;"><img src="https://raw.githubusercontent.com/shepai/shepai.github.io/refs/heads/master/assets/sim2real/sample_images.png" style="max-width:100%;width:900px;" alt="One press, before contact (top) and at its deepest (bottom)"><br><span style="font-size:0.9em;"><strong>Figure:</strong> One press, before contact (top) and at its deepest (bottom). Left: the simulated TacTip's camera image. Middle: the real TacTip's camera image; the pins fill only the dark disc in the middle. Right: the real depth image; blank areas have no reading, because the camera sits closer to the skin than it can measure.</span></div>
-
-		<h3 class="headerText">Learning the mapping</h3>
-		<div align="center">
-		<svg viewBox="0 0 640 150" width="100%" style="max-width:640px" font-family="sans-serif" font-size="12">
-		  <rect x="5" y="20" width="120" height="40" rx="6" fill="#dbe9f6" stroke="#4a78a8"/><text x="65" y="45" text-anchor="middle">simulated TacTip</text>
-		  <rect x="165" y="20" width="100" height="40" rx="6" fill="#eee" stroke="#777"/><text x="215" y="45" text-anchor="middle">encode</text>
-		  <rect x="300" y="20" width="60" height="40" rx="6" fill="#fff3cd" stroke="#b08900"/><text x="330" y="45" text-anchor="middle">code</text>
-		  <rect x="300" y="90" width="60" height="40" rx="6" fill="#fff3cd" stroke="#b08900"/><text x="330" y="115" text-anchor="middle">code</text>
-		  <rect x="165" y="90" width="100" height="40" rx="6" fill="#eee" stroke="#777"/><text x="215" y="115" text-anchor="middle">encode</text>
-		  <rect x="5" y="90" width="120" height="40" rx="6" fill="#f6dbdb" stroke="#a84a4a"/><text x="65" y="115" text-anchor="middle">real TacTip</text>
-		  <rect x="400" y="55" width="110" height="40" rx="6" fill="#e2f0d9" stroke="#4a8a3a"/><text x="455" y="80" text-anchor="middle">learned map</text>
-		  <line x1="125" y1="40" x2="165" y2="40" stroke="#333"/><line x1="265" y1="40" x2="300" y2="40" stroke="#333"/>
-		  <line x1="125" y1="110" x2="165" y2="110" stroke="#333"/><line x1="265" y1="110" x2="300" y2="110" stroke="#333"/>
-		  <line x1="360" y1="40" x2="400" y2="70" stroke="#333"/><line x1="360" y1="110" x2="400" y2="80" stroke="#333"/>
-		  <text x="520" y="70">sim &#8596; real,</text><text x="520" y="86">both ways</text>
+		</p><figure class="fig"><img alt="One press, before contact (top) and at its deepest (bottom)" src="https://raw.githubusercontent.com/shepai/shepai.github.io/refs/heads/master/assets/sim2real/sample_images.png" style="max-width:100%; width:900px"/></figure><p><span style="font-size:0.9em;"><strong>Figure:</strong> One press, before contact (top) and at its deepest (bottom). Left: the simulated TacTip's camera image. Middle: the real TacTip's camera image; the pins fill only the dark disc in the middle. Right: the real depth image; blank areas have no reading, because the camera sits closer to the skin than it can measure.</span></p><h3>Learning the mapping</h3><div class="center">
+		<svg font-family="sans-serif" font-size="12" style="max-width:640px" viewBox="0 0 640 150" width="100%">
+		  <rect fill="#dbe9f6" height="40" rx="6" stroke="#4a78a8" width="120" x="5" y="20"></rect><text text-anchor="middle" x="65" y="45">simulated TacTip</text>
+		  <rect fill="#eee" height="40" rx="6" stroke="#777" width="100" x="165" y="20"></rect><text text-anchor="middle" x="215" y="45">encode</text>
+		  <rect fill="#fff3cd" height="40" rx="6" stroke="#b08900" width="60" x="300" y="20"></rect><text text-anchor="middle" x="330" y="45">code</text>
+		  <rect fill="#fff3cd" height="40" rx="6" stroke="#b08900" width="60" x="300" y="90"></rect><text text-anchor="middle" x="330" y="115">code</text>
+		  <rect fill="#eee" height="40" rx="6" stroke="#777" width="100" x="165" y="90"></rect><text text-anchor="middle" x="215" y="115">encode</text>
+		  <rect fill="#f6dbdb" height="40" rx="6" stroke="#a84a4a" width="120" x="5" y="90"></rect><text text-anchor="middle" x="65" y="115">real TacTip</text>
+		  <rect fill="#e2f0d9" height="40" rx="6" stroke="#4a8a3a" width="110" x="400" y="55"></rect><text text-anchor="middle" x="455" y="80">learned map</text>
+		  <line stroke="#333" x1="125" x2="165" y1="40" y2="40"></line><line stroke="#333" x1="265" x2="300" y1="40" y2="40"></line>
+		  <line stroke="#333" x1="125" x2="165" y1="110" y2="110"></line><line stroke="#333" x1="265" x2="300" y1="110" y2="110"></line>
+		  <line stroke="#333" x1="360" x2="400" y1="40" y2="70"></line><line stroke="#333" x1="360" x2="400" y1="110" y2="80"></line>
+		  <text x="520" y="70">sim ↔ real,</text><text x="520" y="86">both ways</text>
 		</svg>
-		</div>
-		<strong>Whole images.</strong> Our first approach mapped whole images. One autoencoder compresses the simulated image to a short code, another compresses the real image, and small networks translate between the codes. The simulated autoencoder reproduced its images well (error 0.10, where 1 is no better than always predicting the average image and 0 is perfect). The translation learned nothing: 1.00 from simulated to real, 0.85 back. One reason is that the real camera drifts. Its brightness wanders by several grey levels between trajectories while nothing touches the sensor, and the simulator cannot predict that.
+		</div><p><strong>Whole images.</strong> Our first approach mapped whole images. One autoencoder compresses the simulated image to a short code, another compresses the real image, and small networks translate between the codes. The simulated autoencoder reproduced its images well (error 0.10, where 1 is no better than always predicting the average image and 0 is perfect). The translation learned nothing: 1.00 from simulated to real, 0.85 back. One reason is that the real camera drifts. Its brightness wanders by several grey levels between trajectories while nothing touches the sensor, and the simulator cannot predict that.
 
-		<div align="center" style="margin:14px 0;"><img src="https://raw.githubusercontent.com/shepai/shepai.github.io/refs/heads/master/assets/sim2real/brightness_drift.png" style="max-width:100%;width:620px;" alt="Mean brightness of the real image before contact, for every fourth trajectory"><br><span style="font-size:0.9em;"><strong>Figure:</strong> Mean brightness of the real image before contact, for every fourth trajectory. It varies between about 125 and 136 grey levels (standard deviation 2.5) with nothing touching the sensor.</span></div>
+		</p><figure class="fig"><img alt="Mean brightness of the real image before contact, for every fourth trajectory" src="https://raw.githubusercontent.com/shepai/shepai.github.io/refs/heads/master/assets/sim2real/brightness_drift.png" style="max-width:100%; width:620px"/><figcaption><span style="font-size:0.9em;"><strong>Figure:</strong> Mean brightness of the real image before contact, for every fourth trajectory. It varies between about 125 and 136 grey levels (standard deviation 2.5) with nothing touching the sensor.</span></figcaption></figure><p><strong>Do the real images follow the simulated ones?</strong> To catch problems like this before training, a pairing check measures, sample by sample, how much the real image has changed since before contact, and how much the simulated one has. If both rigs made the same contact, the two should rise and fall together. In the raw images they barely did (correlation 0.31), and contact changed the real image by only 1.4 times the camera's own noise. Comparing every real image with the same trajectory's frames from before contact removes the drift. Converting images to their edges with a Sobel filter, as in our texture classification work, nearly doubled the correlation, to 0.58.
 
-		<strong>Do the real images follow the simulated ones?</strong> To catch problems like this before training, a pairing check measures, sample by sample, how much the real image has changed since before contact, and how much the simulated one has. If both rigs made the same contact, the two should rise and fall together. In the raw images they barely did (correlation 0.31), and contact changed the real image by only 1.4 times the camera's own noise. Comparing every real image with the same trajectory's frames from before contact removes the drift. Converting images to their edges with a Sobel filter, as in our texture classification work, nearly doubled the correlation, to 0.58.
+		</p><figure class="fig"><img alt="How much each image changes from before contact (Sobel edges), along four trajectories" src="https://raw.githubusercontent.com/shepai/shepai.github.io/refs/heads/master/assets/sim2real/pairing_signals.png" style="max-width:100%; width:1000px"/></figure><p><span style="font-size:0.9em;"><strong>Figure:</strong> How much each image changes from before contact (Sobel edges), along four trajectories. Orange is the real image, blue is the simulated one, and dashed is the commanded depth (right axis). The real image changes strongly while the simulated one barely moves: the simulated sensor was hardly touching.</span></p><p><strong>Pins instead of pixels.</strong> Our current approach works with the markers. The software finds the 132 white pins in every real frame and follows each one through its trajectory. It finds them about 97% of the time. Each pin's position comes from the colour image. Its depth comes from the depth image where there is a reading, about half the time. Movement is measured from the trajectory's frames before contact, so the drift drops out.
 
-		<div align="center" style="margin:14px 0;"><img src="https://raw.githubusercontent.com/shepai/shepai.github.io/refs/heads/master/assets/sim2real/pairing_signals.png" style="max-width:100%;width:1000px;" alt="How much each image changes from before contact (Sobel edges), along four trajectories"><br><span style="font-size:0.9em;"><strong>Figure:</strong> How much each image changes from before contact (Sobel edges), along four trajectories. Orange is the real image, blue is the simulated one, and dashed is the commanded depth (right axis). The real image changes strongly while the simulated one barely moves: the simulated sensor was hardly touching.</span></div>
+		</p><figure class="fig"><img alt="Left: the 132 pins found in the real image at the deepest point of a press" src="https://raw.githubusercontent.com/shepai/shepai.github.io/refs/heads/master/assets/sim2real/pins_found.png" style="max-width:100%; width:950px"/><figcaption><span style="font-size:0.9em;"><strong>Figure:</strong> Left: the 132 pins found in the real image at the deepest point of a press. Right: how far each pin moved from before contact (arrows, enlarged); colour is how far it moved towards the camera, in mm, where the depth image has a reading.</span></figcaption></figure><figure class="fig"><img alt="Along one press: the real pins' mean sideways shift (px) and push towards the camera (mm), against the simulated markers' shift (mm) in the original recording" src="https://raw.githubusercontent.com/shepai/shepai.github.io/refs/heads/master/assets/sim2real/pins_along_press.png" style="max-width:100%; width:560px"/><figcaption><span style="font-size:0.9em;"><strong>Figure:</strong> Along one press: the real pins' mean sideways shift (px) and push towards the camera (mm), against the simulated markers' shift (mm) in the original recording. The real pins move clearly; the simulated markers hardly move at all.</span></figcaption></figure><p><strong>Correcting the height.</strong> The plots above show that, as recorded, the simulated sensor was pressing much less than the real one. So we re-ran every recorded trajectory in simulation, with the same texture, path and points, pressing the simulated sensor deeper by a range of offsets. For each offset we compared the depth at which the simulated markers start moving with the depth at which the real image starts changing. The two line up at a 2.5 mm offset, and the pairs correlate best at 1.5 mm. Either way, the calibrated height was out by 1.5 to 2.5 mm. The re-simulated session uses 2.5 mm.
 
-		<strong>Pins instead of pixels.</strong> Our current approach works with the markers. The software finds the 132 white pins in every real frame and follows each one through its trajectory. It finds them about 97% of the time. Each pin's position comes from the colour image. Its depth comes from the depth image where there is a reading, about half the time. Movement is measured from the trajectory's frames before contact, so the drift drops out.
-
-		<div align="center" style="margin:14px 0;"><img src="https://raw.githubusercontent.com/shepai/shepai.github.io/refs/heads/master/assets/sim2real/pins_found.png" style="max-width:100%;width:950px;" alt="Left: the 132 pins found in the real image at the deepest point of a press"><br><span style="font-size:0.9em;"><strong>Figure:</strong> Left: the 132 pins found in the real image at the deepest point of a press. Right: how far each pin moved from before contact (arrows, enlarged); colour is how far it moved towards the camera, in mm, where the depth image has a reading.</span></div>
-
-		<div align="center" style="margin:14px 0;"><img src="https://raw.githubusercontent.com/shepai/shepai.github.io/refs/heads/master/assets/sim2real/pins_along_press.png" style="max-width:100%;width:560px;" alt="Along one press: the real pins' mean sideways shift (px) and push towards the camera (mm), against the simulated markers' shift (mm) in the original recording"><br><span style="font-size:0.9em;"><strong>Figure:</strong> Along one press: the real pins' mean sideways shift (px) and push towards the camera (mm), against the simulated markers' shift (mm) in the original recording. The real pins move clearly; the simulated markers hardly move at all.</span></div>
-
-		<strong>Correcting the height.</strong> The plots above show that, as recorded, the simulated sensor was pressing much less than the real one. So we re-ran every recorded trajectory in simulation, with the same texture, path and points, pressing the simulated sensor deeper by a range of offsets. For each offset we compared the depth at which the simulated markers start moving with the depth at which the real image starts changing. The two line up at a 2.5 mm offset, and the pairs correlate best at 1.5 mm. Either way, the calibrated height was out by 1.5 to 2.5 mm. The re-simulated session uses 2.5 mm.
-
-		<div align="center" style="margin:14px 0;"><img src="https://raw.githubusercontent.com/shepai/shepai.github.io/refs/heads/master/assets/sim2real/z_offset_fit.png" style="max-width:100%;width:820px;" alt="Choosing how much deeper the simulated sensor should press"><br><span style="font-size:0.9em;"><strong>Figure:</strong> Choosing how much deeper the simulated sensor should press. Left: the depth at which the real image starts changing, minus the depth at which the simulated markers start moving (0 = they touch at the same depth). Right: how closely the two change together.</span></div>
-
-		<strong>The marker map.</strong> On the re-simulated session, a small network maps the 71 simulated markers' movement to the 132 real pins' movement, and back. It was tested on whole motions held out from training.
-		<br><br>
-		<div class="table-scroll"><table border="1" style="border-collapse: collapse; text-align: center;">
+		</p><figure class="fig"><img alt="Choosing how much deeper the simulated sensor should press" src="https://raw.githubusercontent.com/shepai/shepai.github.io/refs/heads/master/assets/sim2real/z_offset_fit.png" style="max-width:100%; width:820px"/></figure><p><span style="font-size:0.9em;"><strong>Figure:</strong> Choosing how much deeper the simulated sensor should press. Left: the depth at which the real image starts changing, minus the depth at which the simulated markers start moving (0 = they touch at the same depth). Right: how closely the two change together.</span></p><p><strong>The marker map.</strong> On the re-simulated session, a small network maps the 71 simulated markers' movement to the 132 real pins' movement, and back. It was tested on whole motions held out from training.
+		</p><div class="table-scroll"><table border="1" style="border-collapse: collapse; text-align: center;">
 		  <caption><strong>Table:</strong> Results on motions held out from training. The score is the error relative to always guessing the average: 1 is no better than guessing, 0 is perfect.</caption>
-		  <thead><tr><th>Approach</th><th>Sim &#8594; real</th><th>Real &#8594; sim</th><th>Notes</th></tr></thead>
+		  <thead><tr><th>Approach</th><th>Sim → real</th><th>Real → sim</th><th>Notes</th></tr></thead>
 		  <tbody>
 			<tr><td>Whole images</td><td>1.00</td><td>0.85</td><td>Learned the camera drift, not contact</td></tr>
 			<tr><td>Markers, linear map</td><td>0.48</td><td>0.77</td><td>Pins off by 0.66 px and 0.30 mm in depth</td></tr>
 			<tr><td>Markers, small network</td><td><b>0.42</b></td><td>0.74</td><td>Pins off by 0.62 px (pins are 12.5 px apart) and 0.29 mm in depth</td></tr>
-			<tr><td>Contact depth images (below)</td><td>0.67</td><td><b>0.42</b></td><td>Real image (Sobel edges) &#8596; Tactile Gym 2.0-style contact depth</td></tr>
+			<tr><td>Contact depth images (below)</td><td>0.67</td><td><b>0.42</b></td><td>Real image (Sobel edges) ↔ Tactile Gym 2.0-style contact depth</td></tr>
 		  </tbody>
-		</table></div>
-		<br>
+		</table></div><figure class="fig"><img alt="A held-out press" src="https://raw.githubusercontent.com/shepai/shepai.github.io/refs/heads/master/assets/sim2real/pins_measured_vs_predicted.png" style="max-width:100%; width:900px"/><figcaption><span style="font-size:0.9em;"><strong>Figure:</strong> A held-out press. Left: how the real pins actually moved. Right: how the marker map predicted they would move, from the simulated sensor alone.</span></figcaption></figure><figure class="fig"><img alt="Every held-out sample: the real pins' mean shift as measured, against the marker map's prediction" src="https://raw.githubusercontent.com/shepai/shepai.github.io/refs/heads/master/assets/sim2real/held_out_scatter.png" style="max-width:100%; width:420px"/><figcaption><span style="font-size:0.9em;"><strong>Figure:</strong> Every held-out sample: the real pins' mean shift as measured, against the marker map's prediction. Points on the dashed line are exact.</span></figcaption></figure><p><strong>Contact depth images, as in Tactile Gym 2.0.</strong> The soft skin is the hardest part to simulate faithfully. So we also re-ran every trial with a different simulated sensor: a rigid dome that renders how far the block pushes into it, as a depth image. This is how Tactile Gym 2.0 simulates the TacTip. The image depends only on the geometry: there are no skin dynamics, pins or camera drift to get wrong. The task becomes the one Tactile Gym 2.0 solves: turn a real TacTip image into the depth image a policy trained in simulation would see.
 
-		<div align="center" style="margin:14px 0;"><img src="https://raw.githubusercontent.com/shepai/shepai.github.io/refs/heads/master/assets/sim2real/pins_measured_vs_predicted.png" style="max-width:100%;width:900px;" alt="A held-out press"><br><span style="font-size:0.9em;"><strong>Figure:</strong> A held-out press. Left: how the real pins actually moved. Right: how the marker map predicted they would move, from the simulated sensor alone.</span></div>
+		</p><figure class="fig"><img alt="The same press before contact (top) and at its deepest (bottom)" src="https://raw.githubusercontent.com/shepai/shepai.github.io/refs/heads/master/assets/sim2real/contact_images.png" style="max-width:100%; width:820px"/></figure><p><span style="font-size:0.9em;"><strong>Figure:</strong> The same press before contact (top) and at its deepest (bottom). Left: the real TacTip image. Middle: the soft-skin simulation as originally recorded, which barely changes. Right: the re-simulated contact depth image (brighter = deeper), with the 2.5 mm height correction.</span></p><p>Fitting the height again with this sensor gave the same answer independently: the real and simulated sensors start touching at the same depth with an offset of about 2.5 mm, as with the soft skin. And the real images follow the contact depth far more closely than they follow the soft skin. On the same re-simulated trials, with the same Sobel-edge images, the pairing correlation is 0.91 for contact depth against 0.71 for the soft-skin markers.
 
-		<div align="center" style="margin:14px 0;"><img src="https://raw.githubusercontent.com/shepai/shepai.github.io/refs/heads/master/assets/sim2real/held_out_scatter.png" style="max-width:100%;width:420px;" alt="Every held-out sample: the real pins' mean shift as measured, against the marker map's prediction"><br><span style="font-size:0.9em;"><strong>Figure:</strong> Every held-out sample: the real pins' mean shift as measured, against the marker map's prediction. Points on the dashed line are exact.</span></div>
+		</p><figure class="fig"><img alt="Fitting the height offset with both simulated sensors" src="https://raw.githubusercontent.com/shepai/shepai.github.io/refs/heads/master/assets/sim2real/contact_z_fit.png" style="max-width:100%; width:820px"/><figcaption><span style="font-size:0.9em;"><strong>Figure:</strong> Fitting the height offset with both simulated sensors. Left: both put the touch depths level at about 2.5 mm. Right: the real images correlate far better with contact depth (orange) than with the soft skin (blue) at every offset.</span></figcaption></figure><p>We trained the same two-autoencoder mapping between the real images (Sobel edges, 128 px) and the contact depth images. On held-out motions, real to simulated scores 0.42, against 0.74 for the best marker map: it explains about 58% of the variation in the contact depth, against about a quarter. That makes it the best real-to-simulated mapping so far. It recovers where the contact is and how large and deep it is. It does not recover the texture's fine pattern inside the contact patch, and those patches come out blurred. Simulated to real (0.67) is weaker: its predicted images stay close to the average real image.
 
-		<strong>Contact depth images, as in Tactile Gym 2.0.</strong> The soft skin is the hardest part to simulate faithfully. So we also re-ran every trial with a different simulated sensor: a rigid dome that renders how far the block pushes into it, as a depth image. This is how Tactile Gym 2.0 simulates the TacTip. The image depends only on the geometry: there are no skin dynamics, pins or camera drift to get wrong. The task becomes the one Tactile Gym 2.0 solves: turn a real TacTip image into the depth image a policy trained in simulation would see.
-
-		<div align="center" style="margin:14px 0;"><img src="https://raw.githubusercontent.com/shepai/shepai.github.io/refs/heads/master/assets/sim2real/contact_images.png" style="max-width:100%;width:820px;" alt="The same press before contact (top) and at its deepest (bottom)"><br><span style="font-size:0.9em;"><strong>Figure:</strong> The same press before contact (top) and at its deepest (bottom). Left: the real TacTip image. Middle: the soft-skin simulation as originally recorded, which barely changes. Right: the re-simulated contact depth image (brighter = deeper), with the 2.5 mm height correction.</span></div>
-
-		Fitting the height again with this sensor gave the same answer independently: the real and simulated sensors start touching at the same depth with an offset of about 2.5 mm, as with the soft skin. And the real images follow the contact depth far more closely than they follow the soft skin. On the same re-simulated trials, with the same Sobel-edge images, the pairing correlation is 0.91 for contact depth against 0.71 for the soft-skin markers.
-
-		<div align="center" style="margin:14px 0;"><img src="https://raw.githubusercontent.com/shepai/shepai.github.io/refs/heads/master/assets/sim2real/contact_z_fit.png" style="max-width:100%;width:820px;" alt="Fitting the height offset with both simulated sensors"><br><span style="font-size:0.9em;"><strong>Figure:</strong> Fitting the height offset with both simulated sensors. Left: both put the touch depths level at about 2.5 mm. Right: the real images correlate far better with contact depth (orange) than with the soft skin (blue) at every offset.</span></div>
-
-		We trained the same two-autoencoder mapping between the real images (Sobel edges, 128 px) and the contact depth images. On held-out motions, real to simulated scores 0.42, against 0.74 for the best marker map: it explains about 58% of the variation in the contact depth, against about a quarter. That makes it the best real-to-simulated mapping so far. It recovers where the contact is and how large and deep it is. It does not recover the texture's fine pattern inside the contact patch, and those patches come out blurred. Simulated to real (0.67) is weaker: its predicted images stay close to the average real image.
-
-		<div align="center" style="margin:14px 0;"><img src="https://raw.githubusercontent.com/shepai/shepai.github.io/refs/heads/master/assets/sim2real/contact_mapping.png" style="max-width:100%;width:700px;" alt="Held-out samples, one per row"><br><span style="font-size:0.9em;"><strong>Figure:</strong> Held-out samples, one per row. Columns: simulated contact depth; the real image (Sobel edges); real predicted from simulated; the real autoencoder's own copy; and contact depth predicted from the real image, the Tactile Gym 2.0 direction. The predicted contact patches have the right place and size, but are blurred.</span></div>
-
-		<strong>Where this leaves us.</strong> There are now two working halves. For simulated to real, the marker map predicts the real pins' movement (score 0.42). For real to simulated, contact depth images work best (0.42), turning real TacTip images into the clean depth images a policy trained in simulation can use. The two independent height fits agree that the calibration was out by about 2.5 mm, so the next recording should correct it in the calibration rather than after the fact. Two further checks: the simulated depth dome is 35 mm in radius, so the real TacTip's dome should be measured to confirm it matches, and recovering the texture pattern inside the contact patch will likely need sharper real images (a tighter crop around the pins) and more data. The final test is texture classification: train on simulated contact depth, then classify real textures through the real-to-simulated mapping. In TacTip-gym, both maps are available as inputs.
-<br><br>
-<div align="center"><a href="https://github.com/shepai/TacTip-gym" target="_blank" style="text-decoration: none;">
-    <button style="display: inline-flex; align-items: center; gap: 8px; padding: 10px 16px; background-color: #24292e; color: white; border: none; border-radius: 6px; font-size: 14px; font-weight: 500; cursor: pointer;">
-      See TacTip-gym
-    </button>
-  </a></div>
-		<h2 class="headerText">Dataset</h2>
-Perhaps understandably, most papers on tactile sensing for texture classification have used textured materials that are easily accessible, and to date no standard texture set has been created. Past texture sets are often of different sizes which hampers comparability because, as shown in section, some texture classifiers perform well when distinguishing between small numbers of textures but degrade sharply as the number of classes increase. As established current datasets tend to use items that appear in the labs of the researchers. Often these include some form of carpet, hard materials and fabrics. Our texture dataset was designed to try and include commonalities between previous sets and to represent a range of material properties that a walking robot may come into contact with, such as indoors or flat outdoors surfaces. These included soft/hard bodies, coarse/smooth surfaces and surfaces with raised aspects. 
-<br>
-<div align="center"align="center">
-	<img width="60%" src="https://raw.githubusercontent.com/shepai/shepai.github.io/refs/heads/master/assets/development/textures.png">
-</div>
-<br>
-<div align="center"><a href="https://www.kaggle.com/datasets/dextershepherd/texture-tactip" target="_blank" style="text-decoration: none;">
-    <button style="
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 10px 16px;
-      background-color: #034485;
-      color: white;
-      border: none;
-      border-radius: 6px;
-      font-size: 14px;
-      font-weight: 500;
-      cursor: pointer;
-    ">
-      <!-- GitHub SVG Logo -->
-      <svg height="20" width="20" viewBox="0 0 32 32" fill="white" xmlns="http://www.w3.org/2000/svg">
-		<path d="M15.9 3.3h4.2v25.4h-4.2V17.9l-6.7 10.8H4.5l8.1-12.9L4.9 3.3h4.9l6.1 9.9V3.3z"/>
-	  </svg>
-  
-      See Optical Dataset
-    </button>
-  </a></div>
-  <br>
-<div align="center"><a href="https://www.kaggle.com/datasets/dextershepherd/electrical-tactile-sensor" target="_blank" style="text-decoration: none;">
-    <button style="
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 10px 16px;
-      background-color: #034485;
-      color: white;
-      border: none;
-      border-radius: 6px;
-      font-size: 14px;
-      font-weight: 500;
-      cursor: pointer;
-    ">
-      <!-- GitHub SVG Logo -->
-      <svg height="20" width="20" viewBox="0 0 32 32" fill="white" xmlns="http://www.w3.org/2000/svg">
-		<path d="M15.9 3.3h4.2v25.4h-4.2V17.9l-6.7 10.8H4.5l8.1-12.9L4.9 3.3h4.9l6.1 9.9V3.3z"/>
-	  </svg>
-  
-      See Electrical Dataset
-    </button>
-  </a></div>
-<h2 class="headerText">Classification</h2>
-<p>
+		</p><figure class="fig"><img alt="Held-out samples, one per row" src="https://raw.githubusercontent.com/shepai/shepai.github.io/refs/heads/master/assets/sim2real/contact_mapping.png" style="max-width:100%; width:700px"/></figure><p><span style="font-size:0.9em;"><strong>Figure:</strong> Held-out samples, one per row. Columns: simulated contact depth; the real image (Sobel edges); real predicted from simulated; the real autoencoder's own copy; and contact depth predicted from the real image, the Tactile Gym 2.0 direction. The predicted contact patches have the right place and size, but are blurred.</span></p><p><strong>Where this leaves us.</strong> There are now two working halves. For simulated to real, the marker map predicts the real pins' movement (score 0.42). For real to simulated, contact depth images work best (0.42), turning real TacTip images into the clean depth images a policy trained in simulation can use. The two independent height fits agree that the calibration was out by about 2.5 mm, so the next recording should correct it in the calibration rather than after the fact. Two further checks: the simulated depth dome is 35 mm in radius, so the real TacTip's dome should be measured to confirm it matches, and recovering the texture pattern inside the contact patch will likely need sharper real images (a tighter crop around the pins) and more data. The final test is texture classification: train on simulated contact depth, then classify real textures through the real-to-simulated mapping. In TacTip-gym, both maps are available as inputs.
+</p><h2>Dataset</h2><p>Perhaps understandably, most papers on tactile sensing for texture classification have used textured materials that are easily accessible, and to date no standard texture set has been created. Past texture sets are often of different sizes which hampers comparability because, as shown in section, some texture classifiers perform well when distinguishing between small numbers of textures but degrade sharply as the number of classes increase. As established current datasets tend to use items that appear in the labs of the researchers. Often these include some form of carpet, hard materials and fabrics. Our texture dataset was designed to try and include commonalities between previous sets and to represent a range of material properties that a walking robot may come into contact with, such as indoors or flat outdoors surfaces. These included soft/hard bodies, coarse/smooth surfaces and surfaces with raised aspects. 
+</p><figure class="fig"><img src="https://raw.githubusercontent.com/shepai/shepai.github.io/refs/heads/master/assets/development/textures.png" width="60%"/></figure><h2>Classification</h2><p>
 	The results of the comparative texture classification experiments are shown in Table 1 for the various sensor–classifier combinations. It is clear from the table that the optical sensors have much higher accuracy across all classifier types compared to the electrical sensors. However, the electrical sensor combining the accelerometers and piezoelectric sensor offers good accuracy when using an LSTM classifier.
-	</p>
-	
-	<p>
+	</p><p>
 	The TacTip employing the new marker morphology performs slightly worse than with the original marker morphology, but is still very accurate. Overall, the best performing sensor is the silicone-filled TacTip, particularly in combination with CNN or LSTM classifiers. While SVM classifiers performed well, they took much longer to train than the other methods.
-	</p>
-	<div align="center">
+	</p><div class="center">
 	<div class="table-scroll"><table border="1" style="border-collapse: collapse; text-align: center;">
 	  <caption>
 		<strong>Table 1:</strong> Results of the comparative texture classification experiments using the TacTip (TT), with standard silicone tip (Sil), and the new morphology (NM), and the various PressTip (PT) configurations – piezoelectric denoted by P and accelerometer by A. The table shows the average accuracy for training and unseen test data across 20 trials, along with the maximum and standard deviation (std) of the results. Results for the optical sensors are for full image resolution. Additionally included are results for the TacTip using point prediction as a preprocessing step (PP), using the silicone tip with 133 markers.
@@ -311,29 +167,17 @@ Perhaps understandably, most papers on tactile sensing for texture classificatio
 		<tr><td>PT A&amp;P</td><td>LSTM</td><td>85.5%</td><td>90%</td><td>0.67</td><td>86.5%</td></tr>
 	  </tbody>
 	</table></div>
-</div>
-
-		<h2 class="headerText">Friction Prediction</h2>
-		<p>
+</div><h2>Friction Prediction</h2><p>
 			Initially, we used a range of regression models (Linear, Ridge, Logistic) but found that the Random Forest classifier significantly outperformed the other regression models. Therefore, we only proceeded with the results of Ridge and Random Forest, which performed better than the Linear and Logistic models.
-			</p>
-			
-			<p>
+			</p><p>
 			Friction detection model performance was calculated using the mean squared error (MSE) between predicted and true values, with the mean calculated over all textures in the dataset. Although there is more noise in the voltage readings of the electrical sensors, the Random Forest regression model handled this well.
-			</p>
-			
-			<p>
+			</p><p>
 			Table 1 displays the results, showing a smaller error from the optical sensor. However, the relative performance of the electrical sensors is good and better than for the texture classification task. The TacTip values are more closely clustered around the line of best fit. Although the electrical sensor readings are noisier and more widely spread, their regression model produced a close match to the actual values. The results shown in Table 2 are for the clear-silicone TacTip and for various configurations of the electrical sensor (which also has a silicone tip).
-			</p>
-			
-			<p>
+			</p><p>
 			The Random Forest Regression classifier was found to be one of the quickest to train and highest performing for friction prediction across both sensors. We performed a comparison to evaluate how the different classifiers performed for the task of friction prediction using mean squared error as the metric. The same models were compared for both the electrical and optical sensors, where appropriate for the data type.
-			</p>
-			
-			<p>
+			</p><p>
 			The LSTM and CNN classifiers both used hidden layers of 350 nodes. The neural models had one output node and were trained with the Adam optimizer with a learning rate of 0.001. The results are shown in Table 1. The Random Forest was the highest performing model.
-			</p>
-			<div align="center">
+			</p><div class="center">
 			<div class="table-scroll"><table border="1" style="border-collapse: collapse; text-align: center;">
 			  <caption>
 				<strong>Table 1:</strong> Model Performance Across Different Sensors (averaged over 20 trials)
@@ -356,9 +200,7 @@ Perhaps understandably, most papers on tactile sensing for texture classificatio
 				<tr><td>Random Forest</td><td>Optical</td><td>0.0002</td><td>0.0000</td></tr>
 			  </tbody>
 			</table></div>
-			</div>
-			<br>
-			<div align="center">
+			</div><div class="center">
 			<div class="table-scroll"><table border="1" style="border-collapse: collapse; text-align: center;">
 			  <caption>
 				<strong>Table 2:</strong> Friction prediction results showing mean squared error (MSE) between actual values and Random Forest regression model (RFR) predictions on the test data. Piezoelectric sensors are denoted as Piez and accelerometers as Acc. Results for the TacTip were gathered using the original image size. Each model was trialled 10 times.
@@ -378,25 +220,18 @@ Perhaps understandably, most papers on tactile sensing for texture classificatio
 				<tr><td>TacTip</td><td>RFR</td><td>0.0043</td><td>0.0049</td></tr>
 			  </tbody>
 			</table></div>
-</div>
-
-<h2>Morphology Experiments</h2>
-<br>
-Each image was 110 X 120 pixels over 20 frames, till we cut this down to 4 frames each after hyper-parameter sweeps to find the minimum length to still maintain accuracy. The video shows movement of the TacTip sensor over various directions along 1.5 mm straight lines in 100 different directions. Each direction had evenly spaced radii of a semicircle centred on the original touching point. The rig used three-axis of stepper motors of dimensions 300mm by 300mm by 150mm to allow direction and force to be applied to the sensor across each surface. The forces used were of 0.0785 – 0.0824N, 1.9031 – 1.9228N, 3.0039 – 3.0235N and 4.336 – 4.367N pushed directly onto the texture with the sensor facing downwards so the tip of the soft body would be in contact first. 
-<br>
-The new marker skins were attached to the rig setup and used to gather the same dataset as previous experiments. We apply Sobel filters and reduce the images by mean scaling. All the preprocessing steps and model parameters matched that of all previous experiments}. We chose the CNN model due to its success in previous experiments.
+</div><h2>Morphology Experiments</h2><p>Each image was 110 X 120 pixels over 20 frames, till we cut this down to 4 frames each after hyper-parameter sweeps to find the minimum length to still maintain accuracy. The video shows movement of the TacTip sensor over various directions along 1.5 mm straight lines in 100 different directions. Each direction had evenly spaced radii of a semicircle centred on the original touching point. The rig used three-axis of stepper motors of dimensions 300mm by 300mm by 150mm to allow direction and force to be applied to the sensor across each surface. The forces used were of 0.0785 – 0.0824N, 1.9031 – 1.9228N, 3.0039 – 3.0235N and 4.336 – 4.367N pushed directly onto the texture with the sensor facing downwards so the tip of the soft body would be in contact first. 
+</p><p>The new marker skins were attached to the rig setup and used to gather the same dataset as previous experiments. We apply Sobel filters and reduce the images by mean scaling. All the preprocessing steps and model parameters matched that of all previous experiments}. We chose the CNN model due to its success in previous experiments.
 	We used molds with holes, groves and smooth to make a range of tips. Then we coloured in patterns with white paint. 
-<div class="stl-grid">
+</p><div class="stl-grid">
   <div id="stl1">Loading...</div>
   <div id="stl2">Loading...</div>
-</div>
-The results of the moolds can be seen on the <a href="TacTip.html">TacTip design page</a>. 
+</div><p>The results of the moolds can be seen on the <a href="TacTip.html">TacTip design page</a>. 
 
 We used a Convolutional neural network (CNN) we adopted a network with hidden layer of 128 nodes, along with 15 output nodes (one for each possible texture class). The CNN was more interpretable from an image point of view making it the ideal choice, though other models have been used on the same classification task. We used activation functions of ReLU on each layer, kernel size 3 and a stride of 1. Cross entropy loss was used with the stochastic gradient descent optimizer at learning rate 0.005. Images were converted into a long image representing the temporality of the video. After experiments, we could get a high accuracy at as low as 4 frames from the video. Each morphology of TacTip marker design was trained over 20 trials and accuracy averaged in the results.
 
 We used Saliancy maps to analyse what was going on inside the CNNs to help distinguish useful features. Saliency maps are a technique for visualizing which parts of an input most influence a model’s prediction, effectively highlighting the pixels where small changes would cause the largest change in the output. In our implementation, we first prepared and normalised the input images, enabled gradient tracking, and ran them through the trained model to obtain the predicted class. We then performed a backward pass on the output corresponding to that predicted class, which gave us the gradient of the class score with respect to each input pixel. Taking the absolute value of these gradients produced a saliency tensor showing pixel-level importance. Finally, we collapsed the channels, visualized the resulting 2D saliency map with a heat-map, revealing which parts of the tactile image the model relied on most strongly for its decision.
-<br><br>
-<figure>
+</p><figure>
     <div class="table-scroll"><table id="morphology-accuracy">
         <thead>
             <tr>
@@ -455,50 +290,16 @@ We used Saliancy maps to analyse what was going on inside the CNNs to help disti
     <figcaption>
         Model average Accuracy by Morphology. All these models were averaged over 20 trials.
     </figcaption>
-</figure>
-<br><br>
-Despite having no markers, the no marker design performed at a much higher accuracy than the alternative morphologies. All the designs had high accuracy. When we looked at the sobel-filtered images  we noticed there were glare marks on the surface of the gel. These LED markers moved differently dependent on the force on the sensor. These were clearly standing in for the absence of markers. 
+</figure><p>Despite having no markers, the no marker design performed at a much higher accuracy than the alternative morphologies. All the designs had high accuracy. When we looked at the sobel-filtered images  we noticed there were glare marks on the surface of the gel. These LED markers moved differently dependent on the force on the sensor. These were clearly standing in for the absence of markers. 
 In summary of the morphology experiments, the size of optical markers can indeed impact how the accuracy performs at lower resolutions. This was only evaluated on our task for texture classification, however more work in the area of object and edge recognition would further enhance the study on how pattern shape could help reduce the resolution of tactile images. This work can help decrease the computational costs of this technology. 
 
 The novel work in morphology changes for classification could be enhanced by using more procedurally generated morphology to explore a wider range of designs. Our focus has been texture classification, rather than edge detection, though experimentation into more than just texture classification could reveal more about the morphologies pros and cons. The methods discussed such as saliency maps would be very useful to determine which aspects of the morphology are useful for each task. 
 
 
-<br><br>
-		<div align="center"><a href="https://github.com/shepai/RoboSkin" target="_blank" style="text-decoration: none;">
-			<button style="
-			  display: inline-flex;
-			  align-items: center;
-			  gap: 8px;
-			  padding: 10px 16px;
-			  background-color: #24292e;
-			  color: white;
-			  border: none;
-			  border-radius: 6px;
-			  font-size: 14px;
-			  font-weight: 500;
-			  cursor: pointer;
-			">
-			  <!-- GitHub SVG Logo -->
-			  <svg height="20" width="20" viewBox="0 0 16 16" fill="white" xmlns="http://www.w3.org/2000/svg">
-				<path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38
-				0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13
-				-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87
-				2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95
-				0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21
-				2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04
-				2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82
-				1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54
-				1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013
-				8.013 0 0016 8c0-4.42-3.58-8-8-8z"/>
-			  </svg>
-		  
-			  See Repo
-			</button>
-		  </a></div>
-	</div>
+</p></div>
 
 	
-</body>
+
 <script>
 const stlFiles = [
     "https://raw.githubusercontent.com/shepai/RoboSkin/main/Assets/3D files/Skin/tipMould.stl",
@@ -519,4 +320,5 @@ const containers = [
 load_3d();
  </script>
 
-</html>
+
+</body></html>

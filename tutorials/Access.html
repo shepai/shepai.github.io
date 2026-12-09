@@ -1,88 +1,63 @@
-
 <!DOCTYPE html>
-<html>
-<head>
-	<meta charset="utf-8">
+<html><head>
+	<meta charset="utf-8"/>
 	<title>Making Accesible Research | Dexter Shepherd</title>
-	<link rel="stylesheet" type="text/css" href="https://shepai.github.io/style.css">
-	<meta name="viewport" content="width=device-width, initial-scale=1">
-	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
-	<link rel="shortcut icon" href="https://raw.githubusercontent.com/shepai/shepai.github.io/refs/heads/master/assets/test1.ico" type="favicon/ico">
-	<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
+	<link href="https://shepai.github.io/style.css" rel="stylesheet" type="text/css"/>
+	<meta content="width=device-width, initial-scale=1" name="viewport"/>
+	<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css" rel="stylesheet"/>
+	<link href="https://raw.githubusercontent.com/shepai/shepai.github.io/refs/heads/master/assets/test1.ico" rel="shortcut icon" type="favicon/ico"/>
+	<link href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css" rel="stylesheet"/>
 </head>
 <body class="backgroundC">
 <div class="topnav">
 <p class="title">Dexter Shepherd</p>
 <div class="topnav-bar">
-	<a class="topnavlogo" href="../index.html"><img src="../assets/eyeT.png" width="50" height="50" alt="Home"></a>
-	<nav class="topnav-links" aria-label="Main">
+	<a class="topnavlogo" href="../index.html"><img alt="Home" height="50" src="../assets/eyeT.png" width="50"/></a>
+	<nav aria-label="Main" class="topnav-links">
 		<a href="../index.html">Home</a>
 		<a href="../index.html#about">About</a>
 		<a href="../publications.html">Publications</a>
 		<a href="../contact.html">Contact</a>
 	</nav>
 	<div class="topnav-social">
-		<a href="https://www.linkedin.com/in/dexter-shepherd-1a4a991b8/" class="fa fa-linkedin" aria-label="LinkedIn"></a>
-		<a href="https://scholar.google.com/citations?hl=en&amp;user=hJSy6CYAAAAJ" class="ai ai-google-scholar" aria-label="Google Scholar"></a>
-		<a href="https://github.com/shepai" class="fa fa-github" aria-label="GitHub"></a>
+		<a aria-label="LinkedIn" class="fa fa-linkedin" href="https://www.linkedin.com/in/dexter-shepherd-1a4a991b8/"></a>
+		<a aria-label="Google Scholar" class="ai ai-google-scholar" href="https://scholar.google.com/citations?hl=en&amp;user=hJSy6CYAAAAJ"></a>
+		<a aria-label="GitHub" class="fa fa-github" href="https://github.com/shepai"></a>
 	</div>
 </div>
 </div>
-<script src="https://shepai.github.io/search.js">
 
-</script>
 	<!-- the main content -->
-	<div class="main">
-		<h1 class="headerText">Making Accesible Research</h1>
-		<h5>Posted 03/08/2026</h5>
-    <i>If you can't explain it simply, you don't understand it well enough - Albert Einstein</i>
-    <br><br>
-		 This tutorial is centred around this very website. Under my <a href="https://shepai.github.io/development.html">development</a> page I post my research milestones. Papers are great for recording knowledge, but often the knowledge gets cut short because of page limits, or work gets taken out because it didn't end up as part of the story.  
+	<div class="main page-text"><h1>Making Accesible Research</h1><p class="page-meta">Posted 03/08/2026</p><p class="lead"><i>If you can't explain it simply, you don't understand it well enough - Albert Einstein</i></p><p>This tutorial is centred around this very website. Under my <a href="https://shepai.github.io/development.html">development</a> page I post my research milestones. Papers are great for recording knowledge, but often the knowledge gets cut short because of page limits, or work gets taken out because it didn't end up as part of the story.  
      Sometimes it is nice to decide yourself what research you want to show others. And more importantly, make that research clearer through interactive displays rather than the paper format we base research dissemination on from hundreds of years ago. 
      Data samples should be accessible, plots should be interactive and the reader should actually understand what you have done by the end - without the need to digest the paper in a journal club. 
-     <br><br>
-     This tutorial suggests a few methods of making your research more accesible through website form. 
+     </p><p>This tutorial suggests a few methods of making your research more accesible through website form. 
 
      You can make use of our javascript package that you can download here:
-     <a href="https://shepai.github.io/code/JS_Package.js">Javascript package</a>
-
-     <div id="table-of-contents">
+     <a href="https://shepai.github.io/code/JS_Package.js">Javascript package</a></p><div id="table-of-contents">
     <h2>Contents</h2>
-</div>
-<h2>Interactive Data Visualisation</h2>
-
-<p>
+</div><h2>Interactive Data Visualisation</h2><p>
     When presenting scientific results, plots are often included as static
     images or screenshots. While this is convenient for a traditional paper,
     static figures remove much of the information contained within the original
     data. A screenshot shows only one viewpoint, one selection of data, and one
     set of visual settings chosen by the author.
-</p>
-
-<p>
+</p><p>
     Interactive plots allow readers to explore the data themselves. Instead of
     looking at a fixed image, users can rotate 3D plots, zoom into regions of
     interest, hide or reveal different parts of the data, and examine individual
     examples. This creates a more transparent and engaging way of communicating
     results.
-</p>
-
-<h3>Why Use Interactive Plots?</h3>
-
-<p>
+</p><h3>Why Use Interactive Plots?</h3><p>
     Interactive visualisations are particularly useful when working with complex
     datasets. For example, a machine learning model may produce thousands of
     predictions, or a motion capture system may record hundreds of marker
     positions over time. A single static image cannot show all of this
     information without becoming cluttered.
-</p>
-
-<p>
+</p><p>
     Instead, we can allow the reader to interact with the data and decide what
     they want to investigate.
-</p>
-
-<ul>
+</p><ul>
     <li>
         <strong>Explore different examples:</strong>
         Instead of displaying one example from a dataset, users can cycle
@@ -108,28 +83,18 @@
         <strong>Improve reproducibility:</strong>
         Readers can directly inspect the evidence behind reported results.
     </li>
-</ul>
-
-
-<h3>Loading and Displaying Data</h3>
-
-<p>
+</ul><h3>Loading and Displaying Data</h3><p>
     In this example, JavaScript is used to load data from a CSV file and convert
     it into a format that can be displayed as a 3D plot. The CSV file contains
     marker positions, where each marker has an <code>x</code>, <code>y</code>,
     and <code>z</code> coordinate.
-</p>
-
-<p>
+</p><p>
     The <code>loadCSV()</code> function automatically finds marker columns,
     extracts their coordinates, and converts each row into a collection of
     3D points.
-</p>
+</p><pre><code>function loadCSV(url){
 
-<pre><code>
-function loadCSV(url){
-
-    return new Promise((resolve) => {
+    return new Promise((resolve) =&gt; {
 
         Papa.parse(url, {
             download: true,
@@ -150,69 +115,39 @@ function loadCSV(url){
 
     });
 
-}
-</code></pre>
-
-<p>
+}</code></pre><p>
     Once the data has been loaded, it can be displayed using an interactive
     plotting library such as Plotly.
-</p>
-
-<h3>Displaying the Plot on the Webpage</h3>
-
-<p>
+</p><h3>Displaying the Plot on the Webpage</h3><p>
     Before JavaScript can draw a plot, the webpage needs a location where the
     visualisation will be placed. This is done by creating an empty HTML
     container with a unique <code>id</code>.
-</p>
-
-<p>
+</p><p>
     The JavaScript code uses this ID to find the correct location on the page
     and insert the interactive plot.
-</p>
-
-<pre><code>
-&lt;div 
+</p><pre><code>&lt;div 
     style="width:300px; margin:auto;" 
     class="plot-container" 
     id="plot_cnn"&gt;
-&lt;/div&gt;
-</code></pre>
-
-<p>
+&lt;/div&gt;</code></pre><p>
     This creates an empty box on the webpage. The plot is not stored inside the
     HTML itself; instead, JavaScript dynamically fills this container with an
     interactive Plotly figure.
-</p>
-
-<p>
+</p><p>
     The <code>id</code> must match the ID provided when creating the plot in
     JavaScript.
-</p>
-
-<pre><code>
-createPlot(
+</p><pre><code>createPlot(
     "plot_cnn",
     "plot_cnn"
-);
-</code></pre>
-
-<p>
+);</code></pre><p>
     Here, the first value (<code>"plot_cnn"</code>) is the name used to keep
     track of the plot, while the second value identifies the HTML element where
     the plot should appear.
-</p>
-
-<h3>Creating an Interactive Plot</h3>
-
-<p>
+</p><h3>Creating an Interactive Plot</h3><p>
     Rather than generating a static image, we create a plot object that can
     receive new data. This means the same plot can be updated repeatedly without
     needing to reload the webpage.
-</p>
-
-<pre><code>
-createPlot("plot_cnn", "plot_cnn");
+</p><pre><code>createPlot("plot_cnn", "plot_cnn");
 
 addMarkers(
     "plot_cnn",
@@ -224,48 +159,29 @@ addMarkers(
     "plot_cnn",
     predictionSamples[0],
     "red"
-);
-</code></pre>
-
-<p>
+);</code></pre><p>
     In this example, blue markers represent the true positions and red markers
     represent the model predictions. Because the plot is interactive, the user
     can rotate the scene and examine where the prediction differs from the
     ground truth.
-</p>
-<h3>Processing Data from a CSV File</h3>
-
-<p>
+</p><h3>Processing Data from a CSV File</h3><p>
     Experimental data is often stored in a table format, such as a CSV
     (Comma-Separated Values) file. CSV files are commonly used because they are
     simple, portable, and can be opened by many different programs including
     Excel, MATLAB, Python, and statistical software.
-</p>
-
-<p>
+</p><p>
     However, a CSV file is not immediately suitable for visualisation. The data
     first needs to be loaded, organised, and converted into a structure that
     the plotting library understands.
-</p>
-
-<p>
+</p><p>
     In this example, the CSV file contains 3D marker positions. Each marker has
     three values representing its position in space:
-</p>
-
-<pre><code>
-marker_1_x, marker_1_y, marker_1_z,
+</p><pre><code>marker_1_x, marker_1_y, marker_1_z,
 marker_2_x, marker_2_y, marker_2_z,
-marker_3_x, marker_3_y, marker_3_z
-</code></pre>
-
-<p>
+marker_3_x, marker_3_y, marker_3_z</code></pre><p>
     Each row represents one sample or frame of data. For example, in a motion
     capture experiment, each row could represent one moment in time.
-</p>
-
-<pre><code>
-Sample 1:
+</p><pre><code>Sample 1:
 marker_1 = [x, y, z]
 marker_2 = [x, y, z]
 marker_3 = [x, y, z]
@@ -274,28 +190,17 @@ marker_3 = [x, y, z]
 Sample 2:
 marker_1 = [x, y, z]
 marker_2 = [x, y, z]
-marker_3 = [x, y, z]
-</code></pre>
-
-
-<h3>Loading the CSV File</h3>
-
-<p>
+marker_3 = [x, y, z]</code></pre><h3>Loading the CSV File</h3><p>
     The first step is loading the CSV file into the webpage. Because files are
     loaded from the internet or the local server, this happens asynchronously.
     This means the browser starts loading the file and continues running other
     code while it waits for the data.
-</p>
-
-<p>
+</p><p>
     The function therefore returns a <code>Promise</code>, which allows the rest
     of the program to wait until the data is ready.
-</p>
+</p><pre><code>function loadCSV(url){
 
-<pre><code>
-function loadCSV(url){
-
-    return new Promise((resolve) => {
+    return new Promise((resolve) =&gt; {
 
         Papa.parse(url, {
 
@@ -314,35 +219,18 @@ function loadCSV(url){
 
     });
 
-}
-</code></pre>
-
-<p>
+}</code></pre><p>
     The <code>header:true</code> option tells Papa Parse that the first row of
     the CSV contains column names. This means we can access values using their
     column names rather than remembering their position.
-</p>
-
-
-<h3>Finding Marker Columns</h3>
-
-<p>
+</p><h3>Finding Marker Columns</h3><p>
     Rather than manually writing every marker name, the function automatically
     searches the CSV headings for columns containing the word
     <code>"marker"</code>.
-</p>
-
-<pre><code>
-let markerColumns = Object.keys(data[0])
-    .filter(col => col.includes("marker"));
-</code></pre>
-
-<p>
+</p><pre><code>let markerColumns = Object.keys(data[0])
+    .filter(col =&gt; col.includes("marker"));</code></pre><p>
     For example, this converts:
-</p>
-
-<pre><code>
-[
+</p><pre><code>[
     "time",
     "marker_1_x",
     "marker_1_y",
@@ -350,47 +238,25 @@ let markerColumns = Object.keys(data[0])
     "marker_2_x",
     "marker_2_y",
     "marker_2_z"
-]
-</code></pre>
-
-<p>
+]</code></pre><p>
     into:
-</p>
-
-<pre><code>
-[
+</p><pre><code>[
     "marker_1_x",
     "marker_1_y",
     "marker_1_z",
     "marker_2_x",
     "marker_2_y",
     "marker_2_z"
-]
-</code></pre>
-
-<p>
+]</code></pre><p>
     This makes the code flexible because it can handle datasets with different
     numbers of markers without needing to be rewritten.
-</p>
-
-
-<h3>Extracting Marker IDs</h3>
-
-<p>
+</p><h3>Extracting Marker IDs</h3><p>
     The next step is identifying which markers exist. The function extracts the
     marker number from each column name using a regular expression.
-</p>
-
-<pre><code>
-col.match(/marker_(\d+)/)[1]
-</code></pre>
-
-<p>
+</p><pre><code>col.match(/marker_(\d+)/)[1]</code></pre><p>
     For example:
-</p>
-
-<div class="table-scroll"><table>
-<tr>
+</p><div class="table-scroll"><table>
+<tbody><tr>
     <th>Column name</th>
     <th>Extracted ID</th>
 </tr>
@@ -410,36 +276,20 @@ col.match(/marker_(\d+)/)[1]
     <td>25</td>
 </tr>
 
-</table></div>
-
-<p>
+</tbody></table></div><p>
     The IDs are then sorted numerically so that markers appear in the correct
     order.
-</p>
-
-<pre><code>
-markerIDs.sort((a,b)=>a-b);
-</code></pre>
-
-
-<h3>Converting Rows into 3D Points</h3>
-
-<p>
+</p><pre><code>markerIDs.sort((a,b)=&gt;a-b);</code></pre><h3>Converting Rows into 3D Points</h3><p>
     Plotting libraries do not understand CSV tables directly. They require the
     data to be converted into arrays of coordinates.
-</p>
-
-<p>
+</p><p>
     The function loops through every row in the CSV and creates an array of
     3D points.
-</p>
-
-<pre><code>
-let samples = data.map(row => {
+</p><pre><code>let samples = data.map(row =&gt; {
 
     let markers = [];
 
-    markerIDs.forEach(id => {
+    markerIDs.forEach(id =&gt; {
 
         markers.push([
             Number(row[`marker_${id}_x`]),
@@ -451,52 +301,25 @@ let samples = data.map(row => {
 
     return markers;
 
-});
-</code></pre>
-
-<p>
+});</code></pre><p>
     For example, one row of CSV data:
-</p>
-
-<pre><code>
-marker_1_x = 10
+</p><pre><code>marker_1_x = 10
 marker_1_y = 25
 marker_1_z = 5
 
 marker_2_x = 15
 marker_2_y = 20
-marker_2_z = 8
-</code></pre>
-
-<p>
+marker_2_z = 8</code></pre><p>
     becomes:
-</p>
-
-<pre><code>
-[
+</p><pre><code>[
     [10, 25, 5],
     [15, 20, 8]
-]
-</code></pre>
-
-<p>
+]</code></pre><p>
     This is the format required by the plotting function. Each inner array
     represents one point in 3D space:
-</p>
-
-<pre><code>
-[x coordinate, y coordinate, z coordinate]
-</code></pre>
-
-
-<h3>The Final Data Structure</h3>
-
-<p>
+</p><pre><code>[x coordinate, y coordinate, z coordinate]</code></pre><h3>The Final Data Structure</h3><p>
     After processing, the entire CSV file is converted into a list of samples:
-</p>
-
-<pre><code>
-samples = [
+</p><pre><code>samples = [
 
     // Sample 1
     [
@@ -512,58 +335,34 @@ samples = [
         [x3,y3,z3]
     ]
 
-]
-</code></pre>
-
-<p>
+]</code></pre><p>
     This structure allows the webpage to easily display different examples by
     selecting a different sample index:
-</p>
-
-<pre><code>
-addMarkers(
+</p><pre><code>addMarkers(
     "plot_cnn",
     samples[currentSample]
-);
-</code></pre>
-
-<p>
+);</code></pre><p>
     The key idea is that the CSV file is transformed from a human-readable
     table into a computer-friendly structure that can be efficiently explored,
     plotted, and updated interactively.
-</p>
-
-<h2>Viewing Multiple Examples</h2>
-
-<p>
+</p><h2>Viewing Multiple Examples</h2><p>
     A common problem with machine learning and experimental datasets is that
     showing one example does not represent the full range of results. A model may
     perform well on some samples and poorly on others.
-</p>
-
-<p>
+</p><p>
     Instead of creating hundreds of separate figures, we can provide a button
     that updates the plot with a different example.
-</p>
-
-<pre><code>
-&lt;button class="buttonF"
+</p><pre><code>&lt;button class="buttonF"
         onclick="nextExample_cnn()"&gt;
     See Other Examples
-&lt;/button&gt;
-</code></pre>
-
-<p>
+&lt;/button&gt;</code></pre><p>
     The button calls a JavaScript function which increases the current sample
     number, clears the existing plot, and displays the next example.
-</p>
-
-<pre><code>
-function nextExample_cnn(){
+</p><pre><code>function nextExample_cnn(){
 
     currentSample_cnn++;
 
-    if(currentSample_cnn >= truthSamples.length){
+    if(currentSample_cnn &gt;= truthSamples.length){
         currentSample_cnn = 0;
     }
 
@@ -584,29 +383,16 @@ function nextExample_cnn(){
         "red"
     );
 
-}
-</code></pre>
-
-<p>
+}</code></pre><p>
     This simple interaction turns a single figure into a complete exploration
     tool. A reader can inspect many different examples without leaving the page.
-</p>
-
-
-<h2>Interactive Controls Beyond Changing Samples</h3>
-
-<p>
+</p><h2>Interactive Controls Beyond Changing Samples</h2><p>
     Buttons do not have to only change which example is displayed. They can be
     used to control almost any aspect of the visualisation.
-</p>
-
-<p>
+</p><p>
     For example, a dataset may contain multiple classes. Instead of displaying
     everything at once, buttons can allow users to show or hide specific groups.
-</p>
-
-<pre><code>
-&lt;button onclick="showClass('walking')"&gt;
+</p><pre><code>&lt;button onclick="showClass('walking')"&gt;
     Show Walking
 &lt;/button&gt;
 
@@ -616,14 +402,9 @@ function nextExample_cnn(){
 
 &lt;button onclick="hideAll()"&gt;
     Clear Data
-&lt;/button&gt;
-</code></pre>
-
-<p>
+&lt;/button&gt;</code></pre><p>
     Other useful interactive controls include:
-</p>
-
-<ul>
+</p><ul>
     <li>
         <strong>Filtering:</strong>
         Remove certain classes, subjects, time periods, or experimental
@@ -649,168 +430,93 @@ function nextExample_cnn(){
         <strong>Visibility controls:</strong>
         Hide predictions, raw measurements, annotations, or intermediate results.
     </li>
-</ul>
-
-
-<h3>Moving Beyond Traditional Figures</h3>
-
-<p>
+</ul><h3>Moving Beyond Traditional Figures</h3><p>
     Interactive plots change the role of a figure from something that only
     communicates a final result into something that allows readers to investigate
     the data themselves.
-</p>
-
-<p>
+</p><p>
     This is particularly valuable for modern computational research, where
     datasets and models are often too complex to summarise with a single image.
     By embedding interactive visualisations directly into webpages, researchers
     can provide both the high-level story and the detailed evidence behind it.
-</p>
-
-<p>
+</p><p>
     A static plot answers:
     <em>"What result did the author choose to show?"</em>
-</p>
-
-<p>
+</p><p>
     An interactive plot allows the reader to ask:
     <em>"What happens if I look at another example, another class, or another
     part of the data?"</em>
-</p>
-    <h2>Adding Links, Images, GIFs, Audio and Video</h2>
-
-<p>
+</p><h2>Adding Links, Images, GIFs, Audio and Video</h2><p>
     Unlike a paper document, a webpage can link directly to other websites,
     documents, or research papers. This allows readers to quickly access
     additional information without having to search for it themselves.
-</p>
-
-<p>
+</p><p>
     Hyperlinks are created using the <code>&lt;a&gt;</code> (anchor) tag.
-</p>
-
-<pre><code>&lt;p&gt;
+</p><pre><code>&lt;p&gt;
     Read more about HTML on
     &lt;a href="https://developer.mozilla.org/" target="_blank"&gt;
         MDN Web Docs
     &lt;/a&gt;.
-&lt;/p&gt;
-</code></pre>
-
-<ul>
+&lt;/p&gt;</code></pre><ul>
     <li><code>href</code> specifies the destination.</li>
     <li><code>target="_blank"</code> opens the link in a new browser tab.</li>
-</ul>
-
-<h3>Embedding Images</h3>
-
-<p>
+</ul><h3>Embedding Images</h3><p>
     Images are added using the <code>&lt;img&gt;</code> tag.
-</p>
-
-<pre><code>&lt;img src="images/cat.jpg"
+</p><pre><code>&lt;img src="images/cat.jpg"
      alt="A sleeping cat"
-     width="400"&gt;
-</code></pre>
-
-<p>
+     width="400"&gt;</code></pre><p>
     The <code>src</code> attribute tells the browser where to find the image,
     while <code>alt</code> provides a description if the image cannot be displayed
     and improves accessibility. The <code>width</code> attribute controls the
     displayed size.
-</p>
-
-<p>Common image formats include:</p>
-
-<ul>
+</p><p>Common image formats include:</p><ul>
     <li><strong>.jpg / .jpeg</strong> - Best for photographs.</li>
     <li><strong>.png</strong> - Supports transparency.</li>
     <li><strong>.webp</strong> - Modern format with excellent compression.</li>
     <li><strong>.svg</strong> - Vector graphics that remain sharp at any size.</li>
-</ul>
-
-<h3>Embedding GIFs</h3>
-
-<p>
+</ul><h3>Embedding GIFs</h3><p>
     GIFs are embedded exactly like normal images because they are image files.
-</p>
-
-<pre><code>&lt;img src="images/animation.gif"
+</p><pre><code>&lt;img src="images/animation.gif"
      alt="Animated demonstration"
-     width="400"&gt;
-</code></pre>
-
-<p>
+     width="400"&gt;</code></pre><p>
     GIFs are useful for showing short animations or demonstrating a process.
     However, GIFs cannot contain sound and often have much larger file sizes
     than videos. If your animation is longer than a few seconds, a video is
     usually the better choice.
-</p>
-
-<h3>Embedding Audio</h3>
-
-<p>
+</p><h3>Embedding Audio</h3><p>
     HTML can also play audio directly on your webpage using the
     <code>&lt;audio&gt;</code> element.
-</p>
-
-<pre><code>&lt;audio controls&gt;
+</p><pre><code>&lt;audio controls&gt;
     &lt;source src="audio/interview.mp3" type="audio/mpeg"&gt;
     &lt;source src="audio/interview.ogg" type="audio/ogg"&gt;
     Your browser does not support the audio element.
-&lt;/audio&gt;
-</code></pre>
-
-<p>
+&lt;/audio&gt;</code></pre><p>
     The <code>controls</code> attribute automatically provides play, pause and
     volume controls.
-</p>
-
-<p>Common audio formats include:</p>
-
-<ul>
+</p><p>Common audio formats include:</p><ul>
     <li><strong>.mp3</strong> - Most commonly used.</li>
     <li><strong>.ogg</strong> - Open format supported by modern browsers.</li>
     <li><strong>.wav</strong> - High quality but much larger file sizes.</li>
-</ul>
-
-<h3>Embedding Video</h3>
-
-<p>
+</ul><h3>Embedding Video</h3><p>
     When your media includes sound or lasts longer than a few seconds,
     use the <code>&lt;video&gt;</code> element instead of a GIF.
-</p>
-
-<pre><code>&lt;video controls width="640"&gt;
+</p><pre><code>&lt;video controls width="640"&gt;
     &lt;source src="videos/tutorial.mp4" type="video/mp4"&gt;
     &lt;source src="videos/tutorial.webm" type="video/webm"&gt;
     Your browser does not support the video tag.
-&lt;/video&gt;
-</code></pre>
-
-<p>
+&lt;/video&gt;</code></pre><p>
     The <code>controls</code> attribute adds play, pause, volume and fullscreen
     controls automatically.
-</p>
-
-<p>Common video formats include:</p>
-
-<ul>
+</p><p>Common video formats include:</p><ul>
     <li><strong>.mp4</strong> - Recommended for almost all websites.</li>
     <li><strong>.webm</strong> - Smaller file sizes with excellent browser support.</li>
     <li><strong>.ogg</strong> - Less common but supported by some browsers.</li>
-</ul>
-
-<h3>Where Are These Files Stored?</h3>
-
-<p>
+</ul><h3>Where Are These Files Stored?</h3><p>
     Before HTML can display an image, GIF, audio file or video, the media must
     exist somewhere that the browser can access. Usually, these files are stored
     inside your website project in folders such as <code>images</code>,
     <code>audio</code> and <code>videos</code>.
-</p>
-
-<pre><code>website/
+</p><pre><code>website/
 │
 ├── index.html
 ├── images/
@@ -819,14 +525,9 @@ function nextExample_cnn(){
 ├── audio/
 │   └── interview.mp3
 └── videos/
-    └── tutorial.mp4
-</code></pre>
-
-<p>
+    └── tutorial.mp4</code></pre><p>
     Alternatively, media can be hosted online and linked using a full web address.
-</p>
-
-<pre><code>&lt;img src="https://example.com/images/cat.jpg"
+</p><pre><code>&lt;img src="https://example.com/images/cat.jpg"
      alt="Cat"&gt;
 
 &lt;audio controls&gt;
@@ -837,13 +538,8 @@ function nextExample_cnn(){
 &lt;video controls width="600"&gt;
     &lt;source src="https://example.com/videos/demo.mp4"
             type="video/mp4"&gt;
-&lt;/video&gt;
-</code></pre>
-
-<h3>Choosing the Correct Media</h3>
-
-<div class="table-scroll"><table>
-    <tr>
+&lt;/video&gt;</code></pre><h3>Choosing the Correct Media</h3><div class="table-scroll"><table>
+    <tbody><tr>
         <th>Media</th>
         <th>Best Used For</th>
     </tr>
@@ -863,54 +559,39 @@ function nextExample_cnn(){
         <td>Video (.mp4, .webm)</td>
         <td>Tutorials, demonstrations, presentations and animations with sound.</td>
     </tr>
-</table></div>
-
-<p>
+</tbody></table></div><p>
     As a general rule, use an image for static content, a GIF for short silent
     animations, audio when only sound is needed, and video whenever your content
     includes sound or longer demonstrations. Modern video formats are usually
     much smaller and higher quality than GIFs for longer animations.
-</p>
-  
-  <h2>Enhancing the Supplementary</h2>
-
-<p>
+</p><h2>Enhancing the Supplementary</h2><p>
     In traditional research papers, supplementary material is often used to
     provide additional information that supports the main work without
     interrupting the flow of the paper. This might include details such as
     hyperparameter searches, comparisons between different model architectures,
     ablation studies, or additional experimental results.
-</p>
-
-<p>
+</p><p>
     While this information is important for reproducibility and transparency,
     placing it in a separate supplementary document means readers must leave
     the main paper to find it. Many readers simply skip these sections,
     missing valuable context about how the results were obtained.
-</p>
-
-<p>
+</p><p>
     A webpage allows us to improve upon this idea. Instead of separating
     supplementary information into another document, we can embed it directly
     within the page where it is most relevant. Readers who only want the main
     story can continue reading uninterrupted, while those wanting more detail
     can reveal the extra information only when they need it.
-</p>
-
-<p>
+</p><p>
     One simple way to achieve this is with <strong>tooltips</strong>. A tooltip
     displays additional text, images, or diagrams when the user hovers their
     mouse over a highlighted word or phrase.
-</p>
-
-
-    For example, rather than interrupting a paragraph to explain what a
+</p><p>For example, rather than interrupting a paragraph to explain what a
     <span class="tooltip">
         <u>CNN</u>
         <span class="tooltip-text">
-            <div style="text-align:center;">
+            </span></span></p><div style="text-align:center;">
 
-                <strong>Convolutional Neural Network (CNN)</strong><br><br>
+                <strong>Convolutional Neural Network (CNN)</strong><br/><br/>
 
                 The CNN architecture consists of three convolutional layers
                 followed by fully connected regression layers. The input
@@ -919,7 +600,7 @@ function nextExample_cnn(){
                 and 128 filters), interleaved with max-pooling layers to
                 reduce spatial dimensionality.
 
-                <br><br>
+                <br/><br/>
 
                 The extracted feature maps are flattened and passed through
                 a 256-neuron dense layer before the final regression layer
@@ -927,27 +608,22 @@ function nextExample_cnn(){
                 (447 values). The model is trained using Mean Squared Error
                 loss and the Adam optimiser.
 
-                <br><br>
+                <br/><br/>
 
-                <img src="https://raw.githubusercontent.com/shepai/shepai.github.io/refs/heads/master/assets/development/ball_proj/CNN.png"
-                     width="250">
+                <img src="https://raw.githubusercontent.com/shepai/shepai.github.io/refs/heads/master/assets/development/ball_proj/CNN.png" width="250"/>
 
             </div>
-        </span>
-    </span>
+        
+    
     is, readers can simply hover over the highlighted text to view a detailed
     explanation without leaving the page or disrupting the flow of the article.
 
 
-<h3>Tooltip HTML</h3>
-
-<p>
+<p></p><h3>Tooltip HTML</h3><p>
     Tooltips are created using nested <code>&lt;span&gt;</code> elements. The
     outer span marks the word to hover over, while the inner span contains the
     hidden supplementary content.
-</p>
-
-<pre><code>&lt;span class="tooltip"&gt;
+</p><pre><code>&lt;span class="tooltip"&gt;
     &lt;u&gt;CNN&lt;/u&gt;
 
     &lt;span class="tooltip-text"&gt;
@@ -958,23 +634,14 @@ function nextExample_cnn(){
         &lt;img src="CNN.png" width="250"&gt;
     &lt;/span&gt;
 
-&lt;/span&gt;
-</code></pre>
-
-<p>
+&lt;/span&gt;</code></pre><p>
     The tooltip can contain almost any HTML content, including paragraphs,
     images, lists, tables, equations, or even videos. This makes it an ideal
     way to include supplementary information exactly where it is needed.
-</p>
-
-<h3>Tooltip CSS</h3>
-
-<p>
+</p><h3>Tooltip CSS</h3><p>
     The following CSS hides the supplementary content until the user hovers
     over the highlighted word.
-</p>
-
-<pre><code>.tooltip {
+</p><pre><code>.tooltip {
     position: relative;
     display: inline-block;
     cursor: help;
@@ -1006,27 +673,19 @@ function nextExample_cnn(){
 .tooltip:hover .tooltip-text {
     visibility: visible;
     opacity: 1;
-}
-</code></pre>
-
-<p>
+}</code></pre><p>
     The CSS ensures that the supplementary information remains hidden while
     the page loads, only becoming visible when the user hovers over the
     highlighted text. This keeps the main page clean and easy to read while
     still making detailed explanations available exactly where they are most
     useful.
-</p>
-
-<p>
+</p><p>
     This technique is particularly effective for explaining technical terms,
     mathematical equations, model architectures, parameter choices, or any
     information that would otherwise interrupt the narrative of your article.
-</p>
+</p></div>
 
- </span>
-  </div>
 
-</body>
 <script>
 
 window.onload = function(){
@@ -1122,4 +781,5 @@ window.onload = function(){
 
 </script>
 
-</html>
+
+</body></html>

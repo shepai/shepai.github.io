@@ -1,325 +1,166 @@
-
 <!DOCTYPE html>
-<html>
-<head>
-	<meta charset="utf-8">
+<html><head>
+	<meta charset="utf-8"/>
 	<title>Datalogging device | Dexter Shepherd</title>
-	<link rel="stylesheet" type="text/css" href="https://shepai.github.io/style.css">
-	<meta name="viewport" content="width=device-width, initial-scale=1">
-	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
-	<link rel="shortcut icon" href="https://raw.githubusercontent.com/shepai/shepai.github.io/refs/heads/master/assets/test1.ico" type="favicon/ico">
-	<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
+	<link href="https://shepai.github.io/style.css" rel="stylesheet" type="text/css"/>
+	<meta content="width=device-width, initial-scale=1" name="viewport"/>
+	<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css" rel="stylesheet"/>
+	<link href="https://raw.githubusercontent.com/shepai/shepai.github.io/refs/heads/master/assets/test1.ico" rel="shortcut icon" type="favicon/ico"/>
+	<link href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css" rel="stylesheet"/>
 </head>
 <body class="backgroundC">
 <div class="topnav">
 <p class="title">Dexter Shepherd</p>
 <div class="topnav-bar">
-	<a class="topnavlogo" href="../index.html"><img src="../assets/eyeT.png" width="50" height="50" alt="Home"></a>
-	<nav class="topnav-links" aria-label="Main">
+	<a class="topnavlogo" href="../index.html"><img alt="Home" height="50" src="../assets/eyeT.png" width="50"/></a>
+	<nav aria-label="Main" class="topnav-links">
 		<a href="../index.html">Home</a>
 		<a href="../index.html#about">About</a>
 		<a href="../publications.html">Publications</a>
 		<a href="../contact.html">Contact</a>
 	</nav>
 	<div class="topnav-social">
-		<a href="https://www.linkedin.com/in/dexter-shepherd-1a4a991b8/" class="fa fa-linkedin" aria-label="LinkedIn"></a>
-		<a href="https://scholar.google.com/citations?hl=en&amp;user=hJSy6CYAAAAJ" class="ai ai-google-scholar" aria-label="Google Scholar"></a>
-		<a href="https://github.com/shepai" class="fa fa-github" aria-label="GitHub"></a>
+		<a aria-label="LinkedIn" class="fa fa-linkedin" href="https://www.linkedin.com/in/dexter-shepherd-1a4a991b8/"></a>
+		<a aria-label="Google Scholar" class="ai ai-google-scholar" href="https://scholar.google.com/citations?hl=en&amp;user=hJSy6CYAAAAJ"></a>
+		<a aria-label="GitHub" class="fa fa-github" href="https://github.com/shepai"></a>
 	</div>
 </div>
 </div>
-<script src="https://shepai.github.io/search.js">
 
-</script>
 	<!-- the main content -->
-	<div class="main">
-		<h1 class="headerText">Datalogging device</h1>
-		<h5>Posted 25/04/2026</h5>
-		 <div align="center"><a href="https://github.com/shepai/datalogger_education" target="_blank" style="text-decoration: none;">
-            <button style="
-              display: inline-flex;
-              align-items: center;
-              gap: 8px;
-              padding: 10px 16px;
-              background-color: #24292e;
-              color: white;
-              border: none;
-              border-radius: 6px;
-              font-size: 14px;
-              font-weight: 500;
-              cursor: pointer;
-            ">
-              <!-- GitHub SVG Logo -->
-              <svg height="20" width="20" viewBox="0 0 16 16" fill="white" xmlns="http://www.w3.org/2000/svg">
-                <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38
-                0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13
-                -.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87
-                2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95
-                0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21
-                2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04
-                2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82
-                1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54
-                1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013
-                8.013 0 0016 8c0-4.42-3.58-8-8-8z"/>
-              </svg>
-              See Repo
-            </button>
-          </a></div>
-		  <br>
-          This tutorial covers the creation of a data logging device. We will learn how to use a Raspberry Pi Pico, connect a gyroscope/accelerometer sensor and create a dataset tat can be used for machine learning classification. 
-          <br><br>
-          Smart fitness watches use small sensors that detect movement in 3D space, and can make use of the movements to detect if you are walking, running, cycling etchttps://github.com/shepai/datalogger_education/. and how quickly you are doing this. They pair this with heart rate monitors to provide more health information. This is something known as "multimodal", where we combine various sensors which often improves model accuracy. 
+	<div class="main page-text"><h1>Datalogging device</h1><p class="page-meta">Posted 25/04/2026</p><p class="lead">This tutorial covers the creation of a data logging device. We will learn how to use a Raspberry Pi Pico, connect a gyroscope/accelerometer sensor and create a dataset tat can be used for machine learning classification. 
+          </p><p class="button-row"><a class="link-button" href="https://github.com/shepai/datalogger_education" target="_blank"><i aria-hidden="true" class="fa fa-github"></i> Code on GitHub</a>
+</p><p>Smart fitness watches use small sensors that detect movement in 3D space, and can make use of the movements to detect if you are walking, running, cycling etchttps://github.com/shepai/datalogger_education/. and how quickly you are doing this. They pair this with heart rate monitors to provide more health information. This is something known as "multimodal", where we combine various sensors which often improves model accuracy. 
           We will be (on a simple scale) learning to implement our own data gathering device, so that we too can make models for classifying movement. 
-<div id="table-of-contents">
+</p><div id="table-of-contents">
     <h2>Contents</h2>
-</div>
-          <h2>Device construction</h2>
-          <p>
+</div><h2>Device construction</h2><p>
 You will need a Raspberry Pi Pico, a computer with USB connection and to download 
 <a href="https://thonny.org/">Thonny IDE</a>.
-</p>
-
-<p>
+</p><p>
 Once you have all of these, you may need to reflash the Raspberry Pi Pico if it is new. 
 To do this hold down the bootsel button and then connect the USB to the pico and computer. 
 Be sure to keep the button pressed during this time. Once it is connected it should come 
 up with the boot menu. Drag the most 
 <a href="https://circuitpython.org/board/raspberry_pi_pico/">recent download of CircuitPython</a> 
 for Pico into the folder.
-</p>
-
-<p>
+</p><p>
 See <a href="https://learn.adafruit.com/getting-started-with-raspberry-pi-pico-circuitpython/circuitpython">
 this tutorial</a> for more detail.
-</p>
-
-<p>
+</p><p>
 Once all set up you will need to upload the library dependencies to the board. The files 
 can be found under <code>/Circuitpython_Dependencies</code>. Copy and paste the contents 
 of this folder into <code>lib/</code> on the pico. If there are compatibility issues with 
 any of these libraries it might be because your CircuitPython flash is more up to date 
 than these libraries. If so you will need to install the latest ones from 
 <a href="https://circuitpython.org/libraries">here</a>.
-</p>
-
-<h2>Wiring</h2>
-
-<p>
+</p><h2>Wiring</h2><p>
 To wire up your data logger you will need to select sensors you want to read from, 
 SD card reader (optional), breadboard, buttons and Pico.
-</p>
-
-<p>
+</p><p>
 First begin by placing each component you will be using on the breadboard so that the 
 lines do not cross, we will use jumper wires to connect the electronics.
-</p>
-
-<h3>SD card</h3>
-
-<p>
+</p><h3>SD card</h3><p>
 The SD card is optional, though if you do not use an SD card the device cannot be 
 connected to Thonny while you gather data, otherwise you will get an error stating:
-</p>
-
-<pre><code>Traceback (most recent call last): File "&lt;stdin&gt;", 
+</p><pre><code>Traceback (most recent call last): File "&lt;stdin&gt;", 
 line 48, in &lt;module&gt; File "&lt;stdin&gt;", 
 line 20, in __init__ 
-RuntimeError: Cannot remount path when visible via USB.
-</code></pre>
-
-<p>
+RuntimeError: Cannot remount path when visible via USB.</code></pre><p>
 If this happens, simply unplug the device and make sure your code is running on boot 
 by saving it as <code>code.py</code>. If using USB and it keeps reconnecting to Thonny, 
 use a power bank and gather your dataset manually. Ideally in datalogging for larger datasets you would use some form of external storage, like an SD card, because it can store more data. 
-</p>
-
-<p>If you do have an SD card then it is wired as follows:</p>
-
-<div class="center">
-  <img src="https://raw.githubusercontent.com/shepai/datalogger_education/refs/heads/main/Assets/Screenshot from 2026-02-06 17-15-32.png" width="70%">
-</div>
-
-<div class="table-scroll"><table>
-<tr><th>SD Pin</th><th>Pico Pin</th></tr>
+</p><p>If you do have an SD card then it is wired as follows:</p><div class="center">
+  <img src="https://raw.githubusercontent.com/shepai/datalogger_education/refs/heads/main/Assets/Screenshot from 2026-02-06 17-15-32.png" width="70%"/>
+</div><div class="table-scroll"><table>
+<tbody><tr><th>SD Pin</th><th>Pico Pin</th></tr>
 <tr><td>MOSI</td><td>GP3</td></tr>
 <tr><td>MISO</td><td>GP4</td></tr>
 <tr><td>GND</td><td>GND</td></tr>
 <tr><td>5V/3.3</td><td>See table below</td></tr>
 <tr><td>SCK</td><td>GP2</td></tr>
 <tr><td>CS</td><td>GP1</td></tr>
-</table></div>
-
-<p>Different SD readers may have different power requirements:</p>
-
-<table>
-<tr><th>SD card holder</th><th>Power requirement</th><th>Pin on Pico</th></tr>
+</tbody></table></div><p>Different SD readers may have different power requirements:</p><table>
+<tbody><tr><th>SD card holder</th><th>Power requirement</th><th>Pin on Pico</th></tr>
 <tr>
-<td><img src="https://raw.githubusercontent.com/shepai/datalogger_education/refs/heads/main/Assets/Screenshot%20from%202026-02-06%2017-16-28.png" width="30%"></td>
+<td><img src="https://raw.githubusercontent.com/shepai/datalogger_education/refs/heads/main/Assets/Screenshot%20from%202026-02-06%2017-16-28.png" width="30%"/></td>
 <td>5V</td><td>VBUS</td>
 </tr>
 <tr>
-<td><img src="https://raw.githubusercontent.com/shepai/datalogger_education/refs/heads/main/Assets/Screenshot%20from%202026-02-06%2017-16-35.png"  width="30%"></td>
+<td><img src="https://raw.githubusercontent.com/shepai/datalogger_education/refs/heads/main/Assets/Screenshot%20from%202026-02-06%2017-16-35.png" width="30%"/></td>
 <td>3.3V</td><td>3.3</td>
 </tr>
-</table>
-
-<h3>MPU6050 sensor</h3>
-
-<p>
+</tbody></table><h3>MPU6050 sensor</h3><p>
 The MPU6050 is a gyroscope, accelerometer and temperature sensor. We will use it 
 to gather human movement datasets.
-</p>
-
-<div class="center">
-  <img src="https://raw.githubusercontent.com/shepai/datalogger_education/refs/heads/main/Assets/MPU6050-Gyroscope-Accelerometer-Raspberry-Pi-Pico.png" width="30%" style="transform: rotate(90deg);">
-</div>
-
-<div class="table-scroll"><table>
-<tr><th>MPU6050 Pin</th><th>Pico Pin</th></tr>
+</p><div class="center">
+  <img src="https://raw.githubusercontent.com/shepai/datalogger_education/refs/heads/main/Assets/MPU6050-Gyroscope-Accelerometer-Raspberry-Pi-Pico.png" style="transform: rotate(90deg);" width="30%"/>
+</div><div class="table-scroll"><table>
+<tbody><tr><th>MPU6050 Pin</th><th>Pico Pin</th></tr>
 <tr><td>GND</td><td>GND</td></tr>
 <tr><td>VCC</td><td>3.3</td></tr>
 <tr><td>SDA</td><td>GP20</td></tr>
 <tr><td>SCL</td><td>GP21</td></tr>
-</table></div>
-
-<h3>Push button</h3>
-
-<p>
+</tbody></table></div><h3>Push button</h3><p>
 We include a push button to allow you to stop and start recording.
-</p>
-
-<div class="center">
-  <img src="https://raw.githubusercontent.com/shepai/datalogger_education/refs/heads/main/Assets/Screenshot 2026-02-07 093117.png" width="30%" style="transform: rotate(90deg);">
-</div>
-
-<h3>LED</h3>
-
-<p>
+</p><div class="center">
+  <img src="https://raw.githubusercontent.com/shepai/datalogger_education/refs/heads/main/Assets/Screenshot 2026-02-07 093117.png" style="transform: rotate(90deg);" width="30%"/>
+</div><h3>LED</h3><p>
 The LED is our user interface. It indicates whether data is being recorded.
-</p>
-
-<div class="center">
-  <img src="https://raw.githubusercontent.com/shepai/datalogger_education/refs/heads/main/Assets/Screenshot 2026-02-07 092959.png" width="70%">
-</div>
-
-<p>
+</p><div class="center">
+  <img src="https://raw.githubusercontent.com/shepai/datalogger_education/refs/heads/main/Assets/Screenshot 2026-02-07 092959.png" width="70%"/>
+</div><p>
 The longer pin is positive, shorter is negative. Connect the shorter pin to GND 
 and the longer pin to GP28.
-</p>
-
-<h2>Coding</h2>
-
-<p>
+</p><h2>Coding</h2><p>
 Once the libraries are uploaded under the <code>lib</code> folder, upload the 
 <code>demo code.py</code> file to the pico and rename it to <code>code.py</code> 
 so it runs on boot.
-</p>
-<pre><code>import busio
+</p><pre><code>import busio
 import digitalio
 import board
 from dataloggerCP import datalogger
 import adafruit_mpu6050
-import time</code></pre>
-
-<p>The program then sets up communication interfaces. SPI is configured for communicating with a data logger (likely an SD card), and I2C is set up to talk to the MPU6050 sensor.</p>
-
-<pre><code>spi = busio.SPI(board.GP2, board.GP3, board.GP4)
+import time</code></pre><p>The program then sets up communication interfaces. SPI is configured for communicating with a data logger (likely an SD card), and I2C is set up to talk to the MPU6050 sensor.</p><pre><code>spi = busio.SPI(board.GP2, board.GP3, board.GP4)
 cs = board.GP1
-i2c = busio.I2C(board.GP21, board.GP20)</code></pre>
-
-<p>A button is configured as an input with a pull-up resistor. This means the button reads <code>True</code> when not pressed and <code>False</code> when pressed. An LED is also configured as an output to indicate whether recording is active.</p>
-
-<pre><code>btn = digitalio.DigitalInOut(board.GP18)
+i2c = busio.I2C(board.GP21, board.GP20)</code></pre><p>A button is configured as an input with a pull-up resistor. This means the button reads <code>True</code> when not pressed and <code>False</code> when pressed. An LED is also configured as an output to indicate whether recording is active.</p><pre><code>btn = digitalio.DigitalInOut(board.GP18)
 btn.direction = digitalio.Direction.INPUT
 btn.pull = digitalio.Pull.UP
 
 LED = digitalio.DigitalInOut(board.GP28)
-LED.direction = digitalio.Direction.OUTPUT</code></pre>
-
-<p>The MPU6050 sensor and the data logger are then initialized.</p>
-
-<pre><code>mpu = adafruit_mpu6050.MPU6050(i2c)
-logger = datalogger(spi, cs)</code></pre>
-
-<p>A function called <code>read()</code> is defined. This function collects acceleration and gyroscope data from the sensor, converts the values into strings, and formats them as a comma-separated line suitable for saving in a CSV file.</p>
-
-<pre><code>def read():
+LED.direction = digitalio.Direction.OUTPUT</code></pre><p>The MPU6050 sensor and the data logger are then initialized.</p><pre><code>mpu = adafruit_mpu6050.MPU6050(i2c)
+logger = datalogger(spi, cs)</code></pre><p>A function called <code>read()</code> is defined. This function collects acceleration and gyroscope data from the sensor, converts the values into strings, and formats them as a comma-separated line suitable for saving in a CSV file.</p><pre><code>def read():
     xa, ya, za = mpu.acceleration
     xg, yg, zg = mpu.gyro
     return str(xa)+","+str(ya)+","+str(za)+","
-    +str(xg)+","+str(yg)+","+str(zg)+"\n"</code></pre>
-
-<p>Some variables are initialized to control the program state. The <code>toggle</code> variable determines whether recording is active, the LED is initially turned off, and <code>num</code> is used to create unique filenames.</p>
-
-<pre><code>toggle = False
+    +str(xg)+","+str(yg)+","+str(zg)+"\n"</code></pre><p>Some variables are initialized to control the program state. The <code>toggle</code> variable determines whether recording is active, the LED is initially turned off, and <code>num</code> is used to create unique filenames.</p><pre><code>toggle = False
 LED.value = False
-num = 0</code></pre>
-
-<p>The main loop runs continuously. Inside the loop, the program checks if the button is pressed. Because of the pull-up configuration, a pressed button is detected when <code>btn.value</code> is <code>False</code>. When pressed, the recording state is toggled and the LED changes state.</p>
-
-<pre><code>while 1:
+num = 0</code></pre><p>The main loop runs continuously. Inside the loop, the program checks if the button is pressed. Because of the pull-up configuration, a pressed button is detected when <code>btn.value</code> is <code>False</code>. When pressed, the recording state is toggled and the LED changes state.</p><pre><code>while 1:
     if not btn.value:
         toggle = not toggle
-        LED.value = not LED.value</code></pre>
-
-<p>If a file is currently open, it is closed to stop recording. If no file is open, a new CSV file is created with a name like <code>log0.csv</code>, <code>log1.csv</code>, and so on.</p>
-
-<pre><code>        if logger.opened:
+        LED.value = not LED.value</code></pre><p>If a file is currently open, it is closed to stop recording. If no file is open, a new CSV file is created with a name like <code>log0.csv</code>, <code>log1.csv</code>, and so on.</p><pre><code>        if logger.opened:
             logger.close()
         else:
             logger.create_file("log" + str(num) + ".csv")
-            num += 1</code></pre>
-
-<p>A short delay is added to prevent multiple rapid button presses from being registered.</p>
-
-<pre><code>        time.sleep(0.2)</code></pre>
-
-<p>If recording is active, the program reads a line of sensor data and writes it to the file.</p>
-
-<pre><code>    if toggle:
+            num += 1</code></pre><p>A short delay is added to prevent multiple rapid button presses from being registered.</p><pre><code>        time.sleep(0.2)</code></pre><p>If recording is active, the program reads a line of sensor data and writes it to the file.</p><pre><code>    if toggle:
         dataline = read()
-        logger.write_data(dataline)</code></pre>
-
-<p>Another short delay controls how frequently data is recorded.</p>
-
-<pre><code>    time.sleep(0.1)</code></pre>
-
-<p>Overall, the system works as a simple data logger. Pressing the button starts recording motion data to a new file and turns the LED on. Pressing the button again stops recording and turns the LED off.</p>
-
-<h2>Gathering your dataset</h2>
-
-<p>
+        logger.write_data(dataline)</code></pre><p>Another short delay controls how frequently data is recorded.</p><pre><code>    time.sleep(0.1)</code></pre><p>Overall, the system works as a simple data logger. Pressing the button starts recording motion data to a new file and turns the LED on. Pressing the button again stops recording and turns the LED off.</p><h2>Gathering your dataset</h2><p>
 Now you have a device that can record multiple datasets. When powered, it is ready. 
 Press the button to start recording (LED on), press again to stop.
-</p>
-
-<p>
+</p><p>
 Files will be saved as <code>log0.csv</code>, <code>log1.csv</code>, etc. Keep track 
 of what each file represents for later classification.
-</p>
-
-<div class="center">
-  <img src="https://raw.githubusercontent.com/shepai/datalogger_education/refs/heads/main/Assets/46090.jpg" width="70%">
-</div>
-
-<p>
+</p><div class="center">
+  <img src="https://raw.githubusercontent.com/shepai/datalogger_education/refs/heads/main/Assets/46090.jpg" width="70%"/>
+</div><p>
 Ideally, use an external phone charger to power the device on the move. Otherwise, 
 keep it connected to your laptop and carefully perform tasks while holding the device. 
 Try to keep recordings similar length.
-</p>
-
-<h2>Machine Learning</h2>
-This part of the tutorial focuses on classifying our datasets. If you haven't managed to download data, we have an example dataset in the repository to make use of. 
-<br><br>
-<p>The first step in building a machine learning model from sensor data is loading the recorded files into a usable format. Each file contains raw motion data collected from the device, where each row represents a moment in time and contains acceleration and gyroscope readings across three axes. Since the CSV files do not include column names, these are manually assigned after loading so the data can be accessed more clearly.</p>
-You should use your data you gathered to load in. 
-<pre><code>df = pd.read_csv("demos/1/walking.csv", header=None)
+</p><h2>Machine Learning</h2><p>This part of the tutorial focuses on classifying our datasets. If you haven't managed to download data, we have an example dataset in the repository to make use of. 
+</p><p>The first step in building a machine learning model from sensor data is loading the recorded files into a usable format. Each file contains raw motion data collected from the device, where each row represents a moment in time and contains acceleration and gyroscope readings across three axes. Since the CSV files do not include column names, these are manually assigned after loading so the data can be accessed more clearly.</p><p>You should use your data you gathered to load in. 
+</p><pre><code>df = pd.read_csv("demos/1/walking.csv", header=None)
 df.columns = ["ax", "ay", "az", "gx", "gy", "gz"]
-df.head()</code></pre>
-
-<p>Once loaded, the data can be visualised to understand its structure and behaviour over time. Plotting the acceleration and gyroscope signals helps reveal patterns such as periodic motion, noise, or differences between activities. This step is important because it gives an intuition for what the model will later try to learn.</p>
-
-<pre><code>plt.plot(df['ax'], label="x-axis")
+df.head()</code></pre><p>Once loaded, the data can be visualised to understand its structure and behaviour over time. Plotting the acceleration and gyroscope signals helps reveal patterns such as periodic motion, noise, or differences between activities. This step is important because it gives an intuition for what the model will later try to learn.</p><pre><code>plt.plot(df['ax'], label="x-axis")
 plt.plot(df['ay'], label="y-axis")
 plt.plot(df['az'], label="z-axis")
 plt.title("Acceleration over time")
@@ -331,22 +172,10 @@ plt.plot(df['gy'], label="y-axis")
 plt.plot(df['gz'], label="z-axis")
 plt.title("Gyroscope over time")
 plt.legend()
-plt.show()</code></pre>
-
-<p>To train a model, multiple recordings are needed, each representing a different class of behaviour. These files are grouped together along with labels that describe what action is being performed. For example, walking, running, and idle might each correspond to different motion patterns. These lists allow the program to systematically load all data and associate each sequence with the correct label.</p>
-
-<pre><code>files = ["demos/1/walking.csv",
+plt.show()</code></pre><p>To train a model, multiple recordings are needed, each representing a different class of behaviour. These files are grouped together along with labels that describe what action is being performed. For example, walking, running, and idle might each correspond to different motion patterns. These lists allow the program to systematically load all data and associate each sequence with the correct label.</p><pre><code>files = ["demos/1/walking.csv",
     "demos/1/running.csv",
     "demos/1/idle.csv"]
-labels = ["walking","running","idle"]</code></pre>
-
-<p>The data from these files is then converted into a format suitable for machine learning. Instead of treating each row independently, the data is grouped into sequences over time, forming a large time-series dataset. This is essential because motion is not defined by a single reading, but by how readings change over time. A function such as <code>convert_data</code> typically performs this step by stacking windows of data together and aligning them with their labels.</p>
-
-<p>To learn from this type of sequential data, a Long Short-Term Memory (LSTM) network is used. An LSTM is a type of neural network designed specifically for time-series data. Unlike standard neural networks that treat inputs independently, LSTMs maintain a memory of previous inputs, allowing them to recognise patterns that unfold over time. This makes them well suited for motion data, where the difference between actions like walking and running lies in the rhythm and progression of movement rather than individual values.</p>
-
-<p>The model is constructed using stacked LSTM layers. The first layer processes the full sequence and passes its output to the next layer, allowing the network to build increasingly complex representations of the motion. Dropout layers are included to reduce overfitting by randomly disabling parts of the network during training. Finally, dense layers convert the learned representation into a prediction over the possible classes.</p>
-
-<pre><code>n_timesteps = X_data.shape[1]
+labels = ["walking","running","idle"]</code></pre><p>The data from these files is then converted into a format suitable for machine learning. Instead of treating each row independently, the data is grouped into sequences over time, forming a large time-series dataset. This is essential because motion is not defined by a single reading, but by how readings change over time. A function such as <code>convert_data</code> typically performs this step by stacking windows of data together and aligning them with their labels.</p><p>To learn from this type of sequential data, a Long Short-Term Memory (LSTM) network is used. An LSTM is a type of neural network designed specifically for time-series data. Unlike standard neural networks that treat inputs independently, LSTMs maintain a memory of previous inputs, allowing them to recognise patterns that unfold over time. This makes them well suited for motion data, where the difference between actions like walking and running lies in the rhythm and progression of movement rather than individual values.</p><p>The model is constructed using stacked LSTM layers. The first layer processes the full sequence and passes its output to the next layer, allowing the network to build increasingly complex representations of the motion. Dropout layers are included to reduce overfitting by randomly disabling parts of the network during training. Finally, dense layers convert the learned representation into a prediction over the possible classes.</p><pre><code>n_timesteps = X_data.shape[1]
 n_channels  = X_data.shape[2]
 n_classes   = len(np.unique(y_data))
 
@@ -368,11 +197,7 @@ model.compile(
     metrics=["accuracy"]
 )
 
-model.summary()</code></pre>
-
-<p>Once defined, the model is trained using the collected dataset. During training, the network adjusts its internal parameters to minimise the difference between its predictions and the true labels. This process is repeated over multiple epochs, gradually improving performance.</p>
-
-<pre><code>history = model.fit(
+model.summary()</code></pre><p>Once defined, the model is trained using the collected dataset. During training, the network adjusts its internal parameters to minimise the difference between its predictions and the true labels. This process is repeated over multiple epochs, gradually improving performance.</p><pre><code>history = model.fit(
     X_data, y_data,
     epochs=10,
     batch_size=32,
@@ -381,11 +206,7 @@ model.summary()</code></pre>
 )
 
 loss, acc = model.evaluate(X_data, y_data, verbose=0)
-print("Model Accuracy:", acc*100,"%")</code></pre>
-
-<p>After training, it is important to evaluate how well the model is performing. A confusion matrix provides a detailed view of this by showing how often each class is correctly or incorrectly predicted. This helps identify specific weaknesses, such as one activity being confused with another.</p>
-
-<pre><code>from sklearn.metrics import confusion_matrix
+print("Model Accuracy:", acc*100,"%")</code></pre><p>After training, it is important to evaluate how well the model is performing. A confusion matrix provides a detailed view of this by showing how often each class is correctly or incorrectly predicted. This helps identify specific weaknesses, such as one activity being confused with another.</p><pre><code>from sklearn.metrics import confusion_matrix
 from sklearn.metrics import ConfusionMatrixDisplay
 from sklearn.metrics import accuracy_score
 
@@ -395,15 +216,12 @@ y_pred = np.argmax(y_pred_probs, axis=1)
 cm = confusion_matrix(y_data, y_pred)
 disp = ConfusionMatrixDisplay(cm)
 disp.plot()
-plt.show()</code></pre>
+plt.show()</code></pre><p>Overall, this pipeline transforms raw sensor readings into a trained model capable of recognising patterns in motion. The key idea is that the LSTM learns temporal relationships in the data, allowing it to distinguish between different activities based on how the signals evolve over time rather than just their instantaneous values.</p></div>
 
-<p>Overall, this pipeline transforms raw sensor readings into a trained model capable of recognising patterns in motion. The key idea is that the LSTM learns temporal relationships in the data, allowing it to distinguish between different activities based on how the signals evolve over time rather than just their instantaneous values.</p>
 
-	</div>
-
-</body>
  <script src="../code/JS_Package.js">
 
  </script>
 
-</html>
+
+</body></html>

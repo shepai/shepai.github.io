@@ -1,194 +1,118 @@
 <!DOCTYPE html>
-<html>
-<head>
-	<meta charset="utf-8">
+<html><head>
+	<meta charset="utf-8"/>
 	<title>A 3D-Printable Dataset for Fair Testing and Comparisons of Tactile Sensors | Dexter Shepherd</title>
-	<link rel="stylesheet" type="text/css" href="../style.css">
-	<meta name="viewport" content="width=device-width, initial-scale=1">
-	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
-	<link rel="shortcut icon" href="https://shepai.github.io/assets/test1.ico" type="favicon/ico">
-	<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
+	<link href="../style.css" rel="stylesheet" type="text/css"/>
+	<meta content="width=device-width, initial-scale=1" name="viewport"/>
+	<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css" rel="stylesheet"/>
+	<link href="https://shepai.github.io/assets/test1.ico" rel="shortcut icon" type="favicon/ico"/>
+	<link href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css" rel="stylesheet"/>
 </head>
 <body class="backgroundC">
 <div class="topnav">
 <p class="title">Dexter Shepherd</p>
 <div class="topnav-bar">
-	<a class="topnavlogo" href="../index.html"><img src="../assets/eyeT.png" width="50" height="50" alt="Home"></a>
-	<nav class="topnav-links" aria-label="Main">
+	<a class="topnavlogo" href="../index.html"><img alt="Home" height="50" src="../assets/eyeT.png" width="50"/></a>
+	<nav aria-label="Main" class="topnav-links">
 		<a href="../index.html">Home</a>
 		<a href="../index.html#about">About</a>
 		<a href="../publications.html">Publications</a>
 		<a href="../contact.html">Contact</a>
 	</nav>
 	<div class="topnav-social">
-		<a href="https://www.linkedin.com/in/dexter-shepherd-1a4a991b8/" class="fa fa-linkedin" aria-label="LinkedIn"></a>
-		<a href="https://scholar.google.com/citations?hl=en&amp;user=hJSy6CYAAAAJ" class="ai ai-google-scholar" aria-label="Google Scholar"></a>
-		<a href="https://github.com/shepai" class="fa fa-github" aria-label="GitHub"></a>
+		<a aria-label="LinkedIn" class="fa fa-linkedin" href="https://www.linkedin.com/in/dexter-shepherd-1a4a991b8/"></a>
+		<a aria-label="Google Scholar" class="ai ai-google-scholar" href="https://scholar.google.com/citations?hl=en&amp;user=hJSy6CYAAAAJ"></a>
+		<a aria-label="GitHub" class="fa fa-github" href="https://github.com/shepai"></a>
 	</div>
 </div>
 </div>
-<script src="https://shepai.github.io/search.js"></script>
+
 	<!-- the main content -->
-	<div class="main tutorial paper">
-		<h1 class="headerText">A 3D-Printable Dataset for Fair Testing and Comparisons of Tactile Sensors</h1>
-		The work within this page is archived under <a href="https://arxiv.org/abs/2606.25886">arxiv</a>, under review currently and can also be found in detail in my thesis.
+	<div class="main tutorial paper page-text"><h1>A 3D-Printable Dataset for Fair Testing and Comparisons of Tactile Sensors</h1><p class="lead">The work within this page is archived under <a href="https://arxiv.org/abs/2606.25886">arxiv</a>, under review currently and can also be found in detail in my thesis.
 		The dataset can be downloaded <a href="https://figshare.com/articles/dataset/3D_Printable_Tactile_Dataset/30256453">here</a>. The full code and experimental data, including the texture generator, printer profiles and analysis pipeline, are available on <a href="https://github.com/shepai/3D-textures">GitHub</a>.
-		<div id="table-of-contents">
+		</p><p class="button-row"><a class="link-button" href="https://github.com/shepai/3D-textures" target="_blank"><i aria-hidden="true" class="fa fa-github"></i> Code on GitHub</a>
+</p><div id="table-of-contents">
 			<h2>Contents</h2>
-		</div>
-		<br><br>
-		<p>
+		</div><p>
 			Existing texture datasets for tactile sensing mostly consist of sensor readings gathered from a specific sensor interacting with whatever surfaces happen to be available, rather than describing the textures themselves. This makes it difficult to fairly compare different tactile sensors or to reproduce results between labs. This work introduces a six-piece digital dataset of mathematically defined textures designed to be fabricated reliably across different research groups, along with a validation methodology that quantifies how much variance is introduced by 3D printing them.
-		</p>
-
-		<p>
+		</p><p>
 			Various designs were discussed for making textures for this dataset. Initially, we investigated 3D scanning real-life textures to make the dataset reflective of the real world. However, this presented issues such as non-uniformity of the texture. If the sensor strokes one part of the texture, it may classify it differently from another. Our previous dataset had uniform patterns, so this was not an issue. Therefore, mathematically generated patterns were chosen, drawing inspiration from the USAF resolution calibration target and standards such as ISO 12233, which use well-defined geometric patterns that can be systematically scaled without loss of fidelity.
-		</p>
-
-		<p>
+		</p><p>
 			The six textures were deliberately designed to share the same fundamental spatial period while differing in their higher-order spectral content and surface topology (ridged, rounded, square-profile, and point-like asperity structures). This creates textures that are similar enough to present a meaningful discrimination challenge, while still spanning representative classes of surface geometries encountered in tactile sensing. We also intentionally kept the number of textures small to provide a simple, scalable benchmark that is practical to reproduce and extend, favouring simplicity and diagnostic value over exhaustive coverage of every possible stimulus.
-		</p>
-
-		<p>
+		</p><p>
 			It is easy to parameterize a 2D surface when dealing with sinusoidal waves. We have five parameters: amplitudes along the two directions, frequencies along the two directions, and a phase shift between the directions. This also simplifies scalability for different sensors.
-		</p>
-
-		<p>
+		</p><p>
 			Other repetitive shapes (squares, pyramids, etc.) can be obtained from a sum of sine functions. Detecting the minimum sine pattern that the sensor can detect may help benchmark the sensor for more advanced shapes.
-		</p>
-
-		<div class="viewer-wrap">
-			<p id="main-stl-label" class="viewer-label">Loading...</p>
-			<div id="stl-viewer-main" class="viewer-box"></div>
+		</p><div class="viewer-wrap">
+			<p class="viewer-label" id="main-stl-label">Loading...</p>
+			<div class="viewer-box" id="stl-viewer-main"></div>
 			<div class="viewer-btns">
-				<button id="main-stl-prev">&laquo; Back</button>
-				<button id="main-stl-next">Next &raquo;</button>
+				<button id="main-stl-prev">« Back</button>
+				<button id="main-stl-next">Next »</button>
 			</div>
-		</div>
-
-		<h3>Texture One</h3>
-
-		<p>
+		</div><h3>Texture One</h3><p>
 			In this equation, \( A_1 \) and \( A_2 \) represent the amplitudes of the sine waves in the \( x \)- and \( y \)-directions, respectively. The parameters \( f_1 \) and \( f_2 \) denote the frequencies of the sine components along the \( x \)- and \( y \)-axes. The variable \( \phi \) is a phase offset applied to the sine term involving \( y \). The variables \( x \) and \( y \) are spatial inputs, and the output \( z_1 \) is the sum of two sine functions modulated by their respective amplitudes, frequencies, and phase.
-		</p>
-
-		<p>
+		</p><p>
 			\[
 			z_1 = A_1 \sin(f_1 x) + A_2 \sin(f_2 y + \phi)
 			\]
-		</p>
-
-		<p>
+		</p><p>
 			For Texture One we use \( A_1 = 1 \), \( A_2 = 0 \), \( f_1 = 1 \), \( f_2 = 1 \), \( \phi = \pi / 2 \), with \( x \in [0,\,6\pi+0.5] \) and \( y \in [0,\,6\pi+1.2] \). This produces variation along one direction only.
-		</p>
-
-		<h3>Texture Two</h3>
-
-		<p>
+		</p><h3>Texture Two</h3><p>
 			Texture Two uses the same equation as Texture One and the same values for \( f_1 \), \( f_2 \) and \( \phi \), over the same ranges of \( x \) and \( y \), except that \( A_2 \) is set to 1, introducing sinusoidal variation in both directions.
-		</p>
-
-		<h3>Texture Three</h3>
-
-		<p>
+		</p><h3>Texture Three</h3><p>
 			We define the function \( z_3 \) over a grid using the following summation:
-		</p>
-
-		<p>
+		</p><p>
 			\[
 			z_3 = \sum_{\substack{i=1 \\ i \text{ odd}}}^{N} \left(A_i \sin(i x) + A_i \sin(i y) \right)
 			\]
-		</p>
-
-		<p>
+		</p><p>
 			In this expression, \( N \) is the number of terms in the summation, taken over odd integers from 1 to \( N \). For our texture we used \( N = 25 \), over the same \( x \) and \( y \) ranges used for Textures One and Two.
-		</p>
-
-		<p>
+		</p><p>
 			Each term in the series uses the coefficient:
-		</p>
-
-		<p>
+		</p><p>
 			\[
 			A_i = \frac{8}{\pi^2} \cdot \frac{(-1)^{\frac{i - 1}{2}}}{i^2}
 			\]
-		</p>
-
-		<p>
+		</p><p>
 			This controls the amplitude of the sine wave. The sine functions \( \sin(i x) \) and \( \sin(i y) \) vary with spatial coordinates \( x \) and \( y \), respectively, and share the same frequency \( f = i \) and amplitude \( A_i \). The phase offset is set to zero and therefore omitted in the formula. As \( z_3 \) is built up by adding sine wave components in both the \( x \)- and \( y \)-directions, the result is a 2D Fourier-series-like symmetrical pattern.
-		</p>
-
-		<h3>Texture Four</h3>
-		<p>
+		</p><h3>Texture Four</h3><p>
 			Texture Four uses the same summation equation as Texture Three, however with a modified coefficient:
-		</p>
-
-		<p>
+		</p><p>
 			\[
 			A_i = \frac{4}{\pi i}
 			\]
-		</p>
-
-		<p>
+		</p><p>
 			Additionally, this equation uses \( N = 25 \). The decay and lack of sign alternation lead to sharper features, with more pronounced ridges and edges.
-		</p>
-
-		<h3>Texture Five</h3>
-
-		<p>
+		</p><h3>Texture Five</h3><p>
 			Texture Five also uses the same summation equation as Texture Three, with the same coefficient as Texture Three. The difference is that one directional component is removed, resulting in no variation along one axis and producing a protruded shape rather than variation in both directions.
-		</p>
-
-		<p>
+		</p><p>
 			\[
 			z_5 = \sum_{\substack{i=1 \\ i \text{ odd}}}^{N} \left(A_i \sin(i x) \right)
 			\]
-		</p>
-
-		<h3>Texture Six</h3>
-
-		<p>
+		</p><h3>Texture Six</h3><p>
 			Texture Six uses the same summation equation as Texture Five, but the coefficient, \(A_i\), is now defined as in Texture Four. As in Texture Five, the second directional component is set to zero, resulting in no variation in height along one axis and producing a protruded shape rather than bidirectional variation.
-		</p>
-
-		<p>
+		</p><p>
 			There is significant overlap between these texture equations, making the generation of new patterns that are not widely different very feasible.
-		</p>
-
-		<h2 class="headerText">Conversion to STL</h2>
-		<p>
-			All the models were converted to STL file format as blocks for 3D printing. These models were constrained to be the same maximum height of 7&nbsp;mm to ensure the sensor could be lowered to the same position for each experiment. When generating the patterns, a step size of 0.1 was used, converting to 0.53&nbsp;mm per step, with 189 points in the \(x\)-direction and 201 points in the \(y\)-direction, so that the blocks are not perfectly square, giving blocks of dimension 23.3&nbsp;mm \(\times\) 30&nbsp;mm. This was done to prevent human error and ensure the blocks only fit in the testing rig one way. These points form the vertices of the triangulated STL mesh.
-		</p>
-		<p>
+		</p><h2>Conversion to STL</h2><p>
+			All the models were converted to STL file format as blocks for 3D printing. These models were constrained to be the same maximum height of 7 mm to ensure the sensor could be lowered to the same position for each experiment. When generating the patterns, a step size of 0.1 was used, converting to 0.53 mm per step, with 189 points in the \(x\)-direction and 201 points in the \(y\)-direction, so that the blocks are not perfectly square, giving blocks of dimension 23.3 mm \(\times\) 30 mm. This was done to prevent human error and ensure the blocks only fit in the testing rig one way. These points form the vertices of the triangulated STL mesh.
+		</p><p>
 			The step size was selected so that the resulting mesh discretisation error (chordal deviation) remained below the nominal manufacturing resolution of the printers used. Consequently, any observed limitations in surface smoothness are attributable to the manufacturing process rather than the STL export itself. For FDM printing, increasing the STL resolution beyond this point provides no practical benefit, as the achievable geometry is ultimately constrained by the nozzle diameter and layer height. The same resolution constraints do not apply to the resin printer, but a step size of 0.1 was already smooth on visual inspection so we did not increase resolution further.
-		</p>
-
-		<h2 class="headerText">Experimental Setup</h2>
-		<p>
-			A texture housing unit was 3D printed to hold each of the texture blocks. We used a TacTip tactile sensor with 133 1&nbsp;mm optical markers. The testing rig pressed the sensor over each texture in a rectangular grid, taking snapshots of the tactile sensation. The \(x\) position of the centre of the TacTip was moved to 5 equally spaced positions between 4&nbsp;mm and 9&nbsp;mm, and the corresponding \(y\) position was moved to 5 equally spaced 1&nbsp;mm positions between 18&nbsp;mm and 23&nbsp;mm, giving 25 points across the texture. This was repeated twice, giving a dataset of 50 images per print. Previous work has shown that classification is largely invariant to contact force, so we used a single sensor contact force of 1.9 &plusmn; 0.009&nbsp;N throughout.
-		</p>
-
-		<h2 class="headerText">Printer experiments</h2>
-		<p>
+		</p><h2>Experimental Setup</h2><p>
+			A texture housing unit was 3D printed to hold each of the texture blocks. We used a TacTip tactile sensor with 133 1 mm optical markers. The testing rig pressed the sensor over each texture in a rectangular grid, taking snapshots of the tactile sensation. The \(x\) position of the centre of the TacTip was moved to 5 equally spaced positions between 4 mm and 9 mm, and the corresponding \(y\) position was moved to 5 equally spaced 1 mm positions between 18 mm and 23 mm, giving 25 points across the texture. This was repeated twice, giving a dataset of 50 images per print. Previous work has shown that classification is largely invariant to contact force, so we used a single sensor contact force of 1.9 ± 0.009 N throughout.
+		</p><h2>Printer experiments</h2><p>
 			Several 3D print filament types were used to make a protruded sine-wave block. We firstly wanted to evaluate how different filament brands and types differ in terms of material properties.
-		</p>
-		<p>
+		</p><p>
 			We additionally evaluated the textures over varying manufactures of 3D printers. If a cheaper filament, or printer, is significantly worse in quality than others then we need to advise against using this, or find combinations of print settings of mitigating these issues.
-		</p>
-		<p>
+		</p><p>
 			We will inspect this using the variance of images from a TacTip sensor. Pressing the sensor on the same part of the block should have similar impacts on the sensor reading.
-		</p>
-		<p>
+		</p><p>
 			Visual inspection is used to judge the quality of a print, particularly for "stringing". Stringing is when the printer's nozzle leaks a small amount of molten filament while moving between separate parts or sections, leaving thin strands of plastic connecting them. If from a human perspective there is not a lot in varying quality, we know these will result in lower variance.
-		</p>
-		<p>
+		</p><p>
 			If there is insignificant difference in variance between datasets then we can assume that the print quality makes no difference to the model.
-		</p>
-		<p>
-			We selected four printers for popularity and access: an Ender-3 printer, a Creality Ender-3 V3 SE printer, a Bambu Lab P1P printer, and a Formlabs Form 3 resin printer. Each printer type was tested with a single representative unit of that model, as we did not have access to more than one of each type. The printer specifications are outlined in Table 1. Resin printers are generally more expensive but yield better quality for small details. All printers used 0.4&nbsp;mm nozzles, though this can be reduced further.
-		</p>
-
-		<div class="table-scroll">
+		</p><p>
+			We selected four printers for popularity and access: an Ender-3 printer, a Creality Ender-3 V3 SE printer, a Bambu Lab P1P printer, and a Formlabs Form 3 resin printer. Each printer type was tested with a single representative unit of that model, as we did not have access to more than one of each type. The printer specifications are outlined in Table 1. Resin printers are generally more expensive but yield better quality for small details. All printers used 0.4 mm nozzles, though this can be reduced further.
+		</p><div class="table-scroll">
 			<table class="compact">
 				<caption>
 					<strong>Table 1:</strong> Comparison of the Ender-3, Creality Ender-3 V3 SE, Bambu Lab P1P printers and Formlabs Form 3 resin printer.
@@ -268,72 +192,39 @@
 					</tr>
 				</tbody>
 			</table>
-		</div>
-
-		<p>
+		</div><p>
 			We used three different 1.75 mm filaments: Rapid PETG (Elegoo), PLA+ (eSUN), and PLA-Lite (eSUN, referred to as PLA-). For the resin printer, we used Grey V4.1 resin. According to manufacturer specifications, these filaments have a dimensional tolerance of ±0.02 mm.
-		</p>
-
-		<p>
+		</p><p>
 			We chose the PLA filaments because PLA is an economical standard widely used across 3D printing users. PLA-Lite was cheaper than PLA+, although PLA+ was marketed as a higher quality material. We selected both to explore whether this difference had an impact on results.
-		</p>
-
-		<p>
+		</p><p>
 			We used PETG because it provides greater durability, but it can be trickier to print with, potentially introducing more variance unless parameters such as speed, temperature, leveling, and other settings are properly tuned.
-		</p>
-
-		<h3>Humidity and Environment Control</h3>
-		<p>
-			To minimise the effects of moisture absorption during filament storage and to ensure consistent print quality, all filament spools were stored in sealed dry containers based on the "Ultimate Filament Storage" cereal-box design from BambuLabs. Each container incorporated dedicated desiccant compartments and an integrated hygrometer, allowing the internal humidity to be monitored while maintaining a low-moisture environment. This reduced the exposure of hygroscopic filaments to ambient humidity between printing sessions, helping to prevent moisture-related defects such as bubbling, stringing, and reduced inter-layer adhesion. Prior to storage, filaments were dried: PLA for 8 hours at 50&deg;C and PETG for 8 hours at 60&deg;C, then immediately placed in the containers.
-		</p>
-		<p>
+		</p><h3>Humidity and Environment Control</h3><p>
+			To minimise the effects of moisture absorption during filament storage and to ensure consistent print quality, all filament spools were stored in sealed dry containers based on the "Ultimate Filament Storage" cereal-box design from BambuLabs. Each container incorporated dedicated desiccant compartments and an integrated hygrometer, allowing the internal humidity to be monitored while maintaining a low-moisture environment. This reduced the exposure of hygroscopic filaments to ambient humidity between printing sessions, helping to prevent moisture-related defects such as bubbling, stringing, and reduced inter-layer adhesion. Prior to storage, filaments were dried: PLA for 8 hours at 50°C and PETG for 8 hours at 60°C, then immediately placed in the containers.
+		</p><p>
 			The Form 3 resin printer operates within an enclosed, temperature-regulated environment, reducing the influence of ambient conditions on print quality. All printers were located within the same laboratory space, where humidity was managed using an air purification system. While environmental factors cannot be entirely eliminated, printing conditions were kept consistent across all experiments.
-		</p>
-
-		<h3>Scalability and Hardware Limitations</h3>
-		<p>
+		</p><h3>Scalability and Hardware Limitations</h3><p>
 			While the benchmark geometries are saved as unitless STL files, making the underlying mathematical mesh inherently scalable to any dimension, the physical instantiation of these textures remains bounded by the minimum feature size and resolution of the specific 3D printer used. This study validates the benchmark at a single physical scale. Scaling the textures down significantly may result in the loss of high-frequency geometric features (such as wave peaks) if they fall below a printer's manufacturing limits, while scaling up may alter the mechanical interaction dynamics with the tactile sensor.
-		</p>
-
-		<h2 class="headerText">Benchmark Reproduction Workflow</h2>
-		<p>To encourage reproducibility and facilitate future tactile sensing research, all resources used to construct the benchmark are publicly available through the accompanying GitHub repository. The repository contains the complete pipeline for generating printable texture samples, producing standardized printer-ready files, and reproducing the dataset collection process.
-		</p>
-		<p>The repository is organised into three primary components. First, a library of printable texture models is provided, including procedurally generated surface geometries. Secondly, the repository includes scripts for generating custom textures from user-defined parameters, allowing researchers to extend the benchmark with additional tactile patterns while maintaining consistent geometric constraints. Finally, standardized printing profiles are supplied to ensure that benchmark samples can be fabricated consistently across compatible material extrusion 3D printers.
-		</p>
-		<p>The recommended reproduction workflow consists of four stages. First, users generate or select a texture model from the <a href="https://figshare.com/articles/dataset/3D_Printable_Tactile_Dataset/30256453">provided library</a>. Secondly, the model is sliced using the supplied printer profiles, ensuring identical print settings such as layer height, nozzle diameter, infill, and print orientation. Thirdly, the printed sample is fabricated using the specified filament materials and environmental conditions. Finally, the completed sample can be incorporated directly into the tactile data collection pipeline described in this work.
-		</p>
-		<p>By releasing both the source models and the complete fabrication pipeline, researchers are able not only to reproduce the benchmark presented here but also to generate additional textures that remain compatible with the benchmark methodology. This enables direct comparison between future tactile sensing approaches while promoting consistency across independently collected datasets.
-		</p>
-
-		<h2 class="headerText">Evaluation of Materials and Print Quality</h2>
-		<p>
+		</p><h2>Benchmark Reproduction Workflow</h2><p>To encourage reproducibility and facilitate future tactile sensing research, all resources used to construct the benchmark are publicly available through the accompanying GitHub repository. The repository contains the complete pipeline for generating printable texture samples, producing standardized printer-ready files, and reproducing the dataset collection process.
+		</p><p>The repository is organised into three primary components. First, a library of printable texture models is provided, including procedurally generated surface geometries. Secondly, the repository includes scripts for generating custom textures from user-defined parameters, allowing researchers to extend the benchmark with additional tactile patterns while maintaining consistent geometric constraints. Finally, standardized printing profiles are supplied to ensure that benchmark samples can be fabricated consistently across compatible material extrusion 3D printers.
+		</p><p>The recommended reproduction workflow consists of four stages. First, users generate or select a texture model from the <a href="https://figshare.com/articles/dataset/3D_Printable_Tactile_Dataset/30256453">provided library</a>. Secondly, the model is sliced using the supplied printer profiles, ensuring identical print settings such as layer height, nozzle diameter, infill, and print orientation. Thirdly, the printed sample is fabricated using the specified filament materials and environmental conditions. Finally, the completed sample can be incorporated directly into the tactile data collection pipeline described in this work.
+		</p><p>By releasing both the source models and the complete fabrication pipeline, researchers are able not only to reproduce the benchmark presented here but also to generate additional textures that remain compatible with the benchmark methodology. This enables direct comparison between future tactile sensing approaches while promoting consistency across independently collected datasets.
+		</p><h2>Evaluation of Materials and Print Quality</h2><p>
 			We wanted to evaluate the reproducibility of textures produced by different 3D printers, and whether different filament brands and types differ. If a cheaper filament, or printer, is significantly worse in quality than others, then we need to advise against using it, or find combinations of print settings that mitigate these issues. We employed two complementary methods of evaluation: an RGBD camera to assess structural differences in the physical prints, and a TacTip tactile sensor to investigate the variance in sensor response and how this variance impacted classification tasks.
-		</p>
-
-		<p>
+		</p><p>
 			From initial visual inspection, prints with more plastic webbing/stringing between peaks were most common with lower-cost PLA, but this stringing did not itself affect the surface of the blocks. More important were differences in peak height and how well-defined summits were, since the sensor presses down from the top. We therefore selected a subset of printers spanning the print-quality spectrum for detailed evaluation: the highest-performing filament printer (Bambu Lab) paired with the lower-cost PLA- filament, the lowest-performing filament printer (Ender-3) paired with PLA+, and the resin printer as a consistently low-variance baseline. The Creality Ender-3 V3 SE was excluded from this extremes-spanning subset since we already had a higher-end and lower-end filament printer represented, and it did not show a significant difference from the other two.
-		</p>
-
-		<h3>3D Scan Evaluation</h3>
-		<p>
-			For each printer, filament and texture combination investigated in detail, we made six repeat prints. We used an Intel RealSense D405 stereoscopic RGBD camera to scan the texture blocks in 3D. The camera has a scanning precision of less than 1&nbsp;mm at its ideal recording range. We used the Intel RealSense Viewer software to record at a resolution of 848&times;480 and export the scans to PLY format. We recorded the texture blocks from a top-down perspective at a range of 8.5&nbsp;cm, with supplementary lighting provided by lamps on the side and top of the scanning rig. These scans were static from only one perspective, so aspects of the texture blocks' sides or undersides were not captured.
-		</p>
-		<p>
-			The processed point clouds were aligned using an iterative closest point (ICP) registration algorithm. Floor regions were first removed through RANSAC plane segmentation using a distance threshold of 2&nbsp;mm. A multi-stage point-to-point ICP procedure was then applied using progressively smaller voxel sizes and correspondence thresholds, correcting larger positional offsets before refining the alignment to a high-resolution fit. This produces a transformation matrix \(T^{*}\):
-		</p>
-		<p>
+		</p><h3>3D Scan Evaluation</h3><p>
+			For each printer, filament and texture combination investigated in detail, we made six repeat prints. We used an Intel RealSense D405 stereoscopic RGBD camera to scan the texture blocks in 3D. The camera has a scanning precision of less than 1 mm at its ideal recording range. We used the Intel RealSense Viewer software to record at a resolution of 848×480 and export the scans to PLY format. We recorded the texture blocks from a top-down perspective at a range of 8.5 cm, with supplementary lighting provided by lamps on the side and top of the scanning rig. These scans were static from only one perspective, so aspects of the texture blocks' sides or undersides were not captured.
+		</p><p>
+			The processed point clouds were aligned using an iterative closest point (ICP) registration algorithm. Floor regions were first removed through RANSAC plane segmentation using a distance threshold of 2 mm. A multi-stage point-to-point ICP procedure was then applied using progressively smaller voxel sizes and correspondence thresholds, correcting larger positional offsets before refining the alignment to a high-resolution fit. This produces a transformation matrix \(T^{*}\):
+		</p><p>
 			\[
 			T^{*} = \arg\min_{T} \sum_{i} \left\| p_i^{\text{target}} - T\left(p_i^{\text{source}}\right) \right\|^2
 			\]
-		</p>
-		<p>
+		</p><p>
 			where \(p_i\) is the position of a point in either the target or source point cloud and \(T\) is a candidate transformation. The final transformation matrix \(T^{*}\) is applied to the source point cloud, and the mean distance across all points is used as the distance between two prints.
-		</p>
-		<p>
+		</p><p>
 			To quantify how much variance is introduced for a given texture by each printer-filament combination, we compared the mean distance between each pair of the six repeats (up to 30 comparisons per texture, fewer where some scans failed). We call this the <em>raw error</em>. We also calculated a <em>Method error</em>, obtained from six repeated scans of the same, unmoved block, which captures noise from LED lighting, print surface reflection and camera noise (the "noise floor"). Comparing the distribution of distances from repeated prints against the distribution from repeated scans of the same block, using a t-test, tells us whether the physical print-to-print signal cuts through this noise floor.
-		</p>
-
-		<figure>
+		</p><figure>
 			<div class="table-scroll">
 				<table id="printer-errors-scan">
 					<thead>
@@ -350,18 +241,18 @@
 					<tbody>
 						<tr>
 							<td>Ender-3: raw error (mm)</td>
-							<td>4.21 &plusmn; 1.24&times;10<sup>-5</sup> (n=30)</td>
-							<td>3.85 &plusmn; 1.24&times;10<sup>-5</sup> (n=30)</td>
-							<td>3.35 &plusmn; 5.53&times;10<sup>-5</sup> (n=20)</td>
-							<td>4.21 &plusmn; 9.90&times;10<sup>-5</sup> (n=30)</td>
-							<td>4.52 &plusmn; 1.14&times;10<sup>-5</sup> (n=30)</td>
-							<td>6.33 &plusmn; 2.26&times;10<sup>-5</sup> (n=20)</td>
+							<td>4.21 ± 1.24×10<sup>-5</sup> (n=30)</td>
+							<td>3.85 ± 1.24×10<sup>-5</sup> (n=30)</td>
+							<td>3.35 ± 5.53×10<sup>-5</sup> (n=20)</td>
+							<td>4.21 ± 9.90×10<sup>-5</sup> (n=30)</td>
+							<td>4.52 ± 1.14×10<sup>-5</sup> (n=30)</td>
+							<td>6.33 ± 2.26×10<sup>-5</sup> (n=20)</td>
 						</tr>
 						<tr>
 							<td>Ender-3 Method Error</td>
 							<td>2.14 (n=5)</td>
 							<td>2.64 (n=5)</td>
-							<td>&mdash;</td>
+							<td>—</td>
 							<td>1.86 (n=5)</td>
 							<td>1.90 (n=5)</td>
 							<td>2.28 (n=5)</td>
@@ -379,12 +270,12 @@
 					<tbody>
 						<tr>
 							<td>Bambu: raw error (mm)</td>
-							<td>2.77 &plusmn; 5.06&times;10<sup>-5</sup> (n=30)</td>
-							<td>2.49 &plusmn; 2.73&times;10<sup>-5</sup> (n=30)</td>
-							<td>2.65 &plusmn; 3.39&times;10<sup>-5</sup> (n=30)</td>
-							<td>2.27 &plusmn; 3.94&times;10<sup>-5</sup> (n=30)</td>
-							<td>2.49 &plusmn; 4.45&times;10<sup>-5</sup> (n=30)</td>
-							<td>2.18 &plusmn; 5.33&times;10<sup>-5</sup> (n=30)</td>
+							<td>2.77 ± 5.06×10<sup>-5</sup> (n=30)</td>
+							<td>2.49 ± 2.73×10<sup>-5</sup> (n=30)</td>
+							<td>2.65 ± 3.39×10<sup>-5</sup> (n=30)</td>
+							<td>2.27 ± 3.94×10<sup>-5</sup> (n=30)</td>
+							<td>2.49 ± 4.45×10<sup>-5</sup> (n=30)</td>
+							<td>2.18 ± 5.33×10<sup>-5</sup> (n=30)</td>
 						</tr>
 						<tr>
 							<td>Bambu Method Error</td>
@@ -408,12 +299,12 @@
 					<tbody>
 						<tr>
 							<td>Resin: raw error (mm)</td>
-							<td>2.48 &plusmn; 7.67&times;10<sup>-5</sup> (n=20)</td>
-							<td>3.94 &plusmn; 1.51&times;10<sup>-5</sup> (n=20)</td>
-							<td>2.84 &plusmn; 7.62&times;10<sup>-5</sup> (n=20)</td>
-							<td>2.50 &plusmn; 2.99&times;10<sup>-5</sup> (n=12)</td>
-							<td>2.42 &plusmn; 1.24&times;10<sup>-5</sup> (n=20)</td>
-							<td>3.00 &plusmn; 6.54&times;10<sup>-5</sup> (n=20)</td>
+							<td>2.48 ± 7.67×10<sup>-5</sup> (n=20)</td>
+							<td>3.94 ± 1.51×10<sup>-5</sup> (n=20)</td>
+							<td>2.84 ± 7.62×10<sup>-5</sup> (n=20)</td>
+							<td>2.50 ± 2.99×10<sup>-5</sup> (n=12)</td>
+							<td>2.42 ± 1.24×10<sup>-5</sup> (n=20)</td>
+							<td>3.00 ± 6.54×10<sup>-5</sup> (n=20)</td>
 						</tr>
 						<tr>
 							<td>Resin Method Error</td>
@@ -437,48 +328,29 @@
 				</table>
 			</div>
 			<figcaption>
-				<strong>Table 2.</strong> Difference calculations for the Ender-3 (PLA+), Bambu Lab (PLA-) and Formlabs Form 3 resin printer (Grey V4.1), per texture. Raw error is the mean distance &plusmn; standard deviation between six repeat prints after ICP alignment; Method Error is the noise floor from repeated scans of a single, unmoved block; the T-test row reports the p-value for whether the raw error significantly exceeds this noise floor. All values are in mm (raw error and method error reported to matching order of magnitude).
+				<strong>Table 2.</strong> Difference calculations for the Ender-3 (PLA+), Bambu Lab (PLA-) and Formlabs Form 3 resin printer (Grey V4.1), per texture. Raw error is the mean distance ± standard deviation between six repeat prints after ICP alignment; Method Error is the noise floor from repeated scans of a single, unmoved block; the T-test row reports the p-value for whether the raw error significantly exceeds this noise floor. All values are in mm (raw error and method error reported to matching order of magnitude).
 			</figcaption>
-		</figure>
-
-		<p>
-			Overall, the Ender-3 is the worst-performing printer, showing a larger difference between print batches than the Bambu or Resin. The Bambu and Resin have similar, smaller differences, both lying close to the noise floor of the scanning method itself &mdash; in most cases the t-test does not show the physical difference between prints clearly breaking through this noise floor. Because both printers' geometric deviations sit within, or close to, the optical scanner's noise floor, we treat the scan-based ranking between Bambu and Resin as unreliable for distinguishing the two, and instead look to the tactile classification results below.
-		</p>
-
-		<h3>Tactile Image Evaluation</h3>
-		<p>
+		</figure><p>
+			Overall, the Ender-3 is the worst-performing printer, showing a larger difference between print batches than the Bambu or Resin. The Bambu and Resin have similar, smaller differences, both lying close to the noise floor of the scanning method itself — in most cases the t-test does not show the physical difference between prints clearly breaking through this noise floor. Because both printers' geometric deviations sit within, or close to, the optical scanner's noise floor, we treat the scan-based ranking between Bambu and Resin as unreliable for distinguishing the two, and instead look to the tactile classification results below.
+		</p><h3>Tactile Image Evaluation</h3><p>
 			To assess variability between tactile images, we collected TacTip readings from the 25 grid positions described above, with 2 readings per position, across each repeat sample. For each position, texture and printer/filament combination we calculated the mean pixel-level difference between unique pairs of repeats, using the mean-squared error between successive frames:
-		</p>
-		<p>
+		</p><p>
 			\[
 			\mathrm{diff} = \frac{\sum^{n-1}_{i=0}(\mathrm{Frame}_{i}-\mathrm{Frame}_{i+1})^2}{n}
 			\]
-		</p>
-		<p>
+		</p><p>
 			This same calculation, applied to a stationary, unpressed TacTip, gives an estimate of background sensor noise, while applying it across the two repeat trials of the same block gives a method error. There were some corruptions in the dataset where LED power fluctuated and the image was too dark to use; this affected two samples (PLA+ Texture 6 batch 1 and Resin Texture 1 batch 1), removing a combined 100 images and leaving those particular texture/printer combinations with five batches instead of six (still six for the Bambu).
-		</p>
-		<p>
-			Looking at the per-texture, per-printer pixel differences, the Ender-3 shows the most overlap between images, including a high difference between print batches of the same texture. The Bambu and Resin both show a clearer trend of lower variance for the same texture, with Textures 3 and 4, and Textures 2 and 3, tending to show lower variance between each other. The Bambu additionally shows more crossover between Textures 1, 5 and 6, which are structurally related as they are all protruding, single-direction waves, while Textures 2, 3 and 4 are all grids of shapes. From a sensor perspective, only the highest points of a block are touched; if Texture 2 or 3 is not as smooth or pointed as intended &mdash; as can happen with cheaper printer accuracy &mdash; it becomes more likely to be misclassified. From the filament-fed printers, the Bambu led to the least variance between prints, followed by the Ender-3; the resin printer had the lowest variance overall.
-		</p>
-
-		<h2 class="headerText">Results</h2>
-		<!-- From our experiments outlined in the paper, we found that the resin printer lead to the least variance across prints. This makes resin printers the ideal choice for physical dataset replication.  -->
-
-		<section id="printer-classification">
-			<p>
+		</p><p>
+			Looking at the per-texture, per-printer pixel differences, the Ender-3 shows the most overlap between images, including a high difference between print batches of the same texture. The Bambu and Resin both show a clearer trend of lower variance for the same texture, with Textures 3 and 4, and Textures 2 and 3, tending to show lower variance between each other. The Bambu additionally shows more crossover between Textures 1, 5 and 6, which are structurally related as they are all protruding, single-direction waves, while Textures 2, 3 and 4 are all grids of shapes. From a sensor perspective, only the highest points of a block are touched; if Texture 2 or 3 is not as smooth or pointed as intended — as can happen with cheaper printer accuracy — it becomes more likely to be misclassified. From the filament-fed printers, the Bambu led to the least variance between prints, followed by the Ender-3; the resin printer had the lowest variance overall.
+		</p><h2>Results</h2><!-- From our experiments outlined in the paper, we found that the resin printer lead to the least variance across prints. This makes resin printers the ideal choice for physical dataset replication.  --><section id="printer-classification"><p>
 				To assess whether print variability affects downstream classification, we trained classifiers on textures gathered from the Ender-3 (PLA+), Bambu Lab (PLA-) and Resin printer-filament combinations. To mitigate time-varying sensor artifacts such as marker tracking noise or transient illumination fluctuations, two independent readings were recorded at each relative texture position, and a single TacTip sensor profile was used under identical robotic displacement constraints throughout, so that variations in the signal reflect physical manufacturing differences rather than sensor drift.
-			</p>
-			<p>
+			</p><p>
 				We trained both a Random Forest Classifier (RFC) and a feedforward artificial neural network (ANN), following our earlier work on tactile texture classification. The RFC used default scikit-learn hyperparameters: 50 decision trees, Gini impurity for splitting, unrestricted tree depth, \(\sqrt{n}\) features considered per split, and bootstrap sampling enabled. The ANN used a single hidden layer of size 50 and an output layer of 6, trained with cross-entropy loss and the Adam optimizer at a learning rate of 0.001 for 1500 epochs.
-			</p>
-
-			<p>
+			</p><p>
 				The dataset consisted of all six textures produced across the three selected printer-filament combinations, resulting in a total of 5,400 images. To reduce memory requirements, all images were converted to greyscale and downsampled to 40% of their original resolution, a preprocessing step previously shown not
 				to affect classification performance. Data augmentation was applied to the
 				training datasets to account for LED noise and global lighting variation.
-			</p>
-
-			<p>
+			</p><p>
 				Gaussian noise with a mean of 0 and standard deviation of 5 was added to
 				each pixel to create an additional noisy image. Brightness variation was
 				introduced by adding and subtracting 10 intensity values from each pixel,
@@ -486,9 +358,7 @@
 				augmentation did not improve accuracy, while noise injection provided a
 				substantial improvement. Therefore, only noise augmentation was used for
 				subsequent experiments.
-			</p>
-
-			<p>
+			</p><p>
 				Principal Component Analysis (PCA) was then applied to reduce image
 				dimensionality while retaining important tactile features. Preliminary
 				analysis showed a sudden drop in explained variance after approximately 15
@@ -496,25 +366,17 @@
 				PCA was fitted only on the training split, with the test split transformed
 				using the fitted PCA model. The resulting components were used as input for
 				both the Random Forest Classifier and the ANN.
-			</p>
-
-			<figure>
+			</p><figure>
 				<!-- TODO: replace the placeholder URL below with the real hosted path of PCA_Explained.png -->
-				<img class="wide" src="https://YOUR_SERVER/path/PCA_Explained.png"
-					 alt="Cumulative explained variance from PCA for Bambu, Resin and Ender printers">
+				<img alt="Cumulative explained variance from PCA for Bambu, Resin and Ender printers" class="wide" src="https://YOUR_SERVER/path/PCA_Explained.png"/>
 				<figcaption>
 					Cumulative explained variance of PCA for tactile images collected from
 					the Bambu, Resin and Ender-3 printers, against the number of
 					principal components required to represent each dataset. Dashed lines mark the 95% and 99% explained-variance thresholds. Differences between the curves reflect the intrinsic variability of tactile features produced by each printing process.
 				</figcaption>
-			</figure>
-
-			<h3>Data Augmentation Ablation Study</h3>
-			<p>
+			</figure><h3>Data Augmentation Ablation Study</h3><p>
 				To assess whether augmentation helped a classifier generalise across print batches, we trained a Random Forest Classifier on one batch of prints and tested it on a separate batch, repeating this over 20 trials per printer.
-			</p>
-
-			<div class="table-scroll">
+			</p><div class="table-scroll">
 				<table>
 					<thead>
 						<tr>
@@ -581,19 +443,12 @@
 						</tr>
 					</tbody>
 				</table>
-			</div>
-			<p class="caption-text">
+			</div><p class="caption-text">
 				<strong>Table 3.</strong> Data augmentation ablation study across different 3D printers, from the Random Forest Classifier, averaged over 20 trials. The classifier was trained on one batch of prints and tested on a separate, unseen batch to assess whether augmentation helps with variability across prints. Data shown for the Ender-3 (PLA+), Bambu Lab (PLA-), and Formlabs Form 3 resin printer (Grey V4.1).
-			</p>
-
-			<p>
+			</p><p>
 				Each classifier was also trained using a single printer–filament
 				combination and evaluated on physically separate, held-out print batches from the same printer and filament, this time using a larger 5,400-image dataset (70% train split: 420 training samples, 180 same-batch test samples, and 5,100 unseen samples), across 20 trials.
-			</p>
-
-			<h3>Classification Performance</h3>
-
-			<div class="table-scroll">
+			</p><h3>Classification Performance</h3><div class="table-scroll">
 				<table>
 					<thead>
 						<tr>
@@ -642,25 +497,15 @@
 						</tr>
 					</tbody>
 				</table>
-			</div>
-			<p class="caption-text">
+			</div><p class="caption-text">
 				<strong>Table 4.</strong> Model classification performance across 20 trials. "Unseen Print Accuracy" shows performance when evaluated on physically distinct print batches held out entirely from training, using the same printer and filament configuration.
-			</p>
-
-			<p>
+			</p><p>
 				Models trained on a single print configuration achieved high accuracy on similar prints but showed
 				reduced performance when evaluated on unseen manufacturing conditions. The resin printer produced the highest cross-print accuracy of the three (95.70% with the Random Forest Classifier), with the Bambu Lab a competitive lower-cost alternative (93.56%), while the Ender-3 generalised the least well across separate print batches (80.13%).
-			</p>
-
-			<h3>Confusion Matrices</h3>
-
-			<figure>
-				<img class="half" src="https://raw.githubusercontent.com/shepai/3D-textures/main/assets/confusion_RFC_bambu.png"
-					 alt="Confusion matrix for the Random Forest classifier trained on Bambu prints">
-				<img class="half" src="https://raw.githubusercontent.com/shepai/3D-textures/main/assets/confusion_RFC_resin.png"
-					 alt="Confusion matrix for the Random Forest classifier trained on Resin prints">
-				<img class="half" src="https://raw.githubusercontent.com/shepai/3D-textures/main/assets/confusion_RFC_ender.png"
-					 alt="Confusion matrix for the Random Forest classifier trained on Ender-3 prints">
+			</p><h3>Confusion Matrices</h3><figure>
+				<img alt="Confusion matrix for the Random Forest classifier trained on Bambu prints" class="half" src="https://raw.githubusercontent.com/shepai/3D-textures/main/assets/confusion_RFC_bambu.png"/>
+				<img alt="Confusion matrix for the Random Forest classifier trained on Resin prints" class="half" src="https://raw.githubusercontent.com/shepai/3D-textures/main/assets/confusion_RFC_resin.png"/>
+				<img alt="Confusion matrix for the Random Forest classifier trained on Ender-3 prints" class="half" src="https://raw.githubusercontent.com/shepai/3D-textures/main/assets/confusion_RFC_ender.png"/>
 
 				<figcaption>
 					Confusion matrices for the Random Forest classifier trained on Bambu,
@@ -669,47 +514,27 @@
 					chance level (16.7% for six classes), demonstrating that transferable
 					tactile features exist across different printing processes.
 				</figcaption>
-			</figure>
-
-			<p>
+			</figure><p>
 				Misclassifications consistently revolve around specific geometric similarities. Textures 2 and 3, and Textures 1 and 5,
 				show increased confusion, likely due to small
 				variations in the printed geometry, where subtle differences in peak shape
 				or surface defects influence the tactile response. Interestingly, the confusion between Textures 1 and 5 is a one-way relationship, suggesting a learned bias between similar patterns rather than symmetric ambiguity.
-			</p>
-
-			<p>
+			</p><p>
 				On the Ender-3, classification accuracy for Texture 1 degrades substantially to 61%, with 33% of its data mass leaking into Texture 5. This suggests that the fine micro-geometrical detail distinguishing Texture 1 sits close to the operational noise floor of the tactile sensor: on coarser extrusion systems such as the Ender-3, these faint signals are easily masked by macro-scale manufacturing noise such as layer shifts and extrusion variation, causing the model to confuse it with the more pronounced features of Texture 5. The much cleaner separation of Texture 1 on the high-fidelity resin platform shows that, once these baseline manufacturing artifacts are minimised, the tactile sensor's physical compliance can successfully extract the underlying texture signature. This suggests that cross-print generalisation is heavily influenced by printer-node variability, where manufacturing inconsistencies act as a confounding variable rather than a robust tactile trait. The classifier therefore learns both the intended texture structure and manufacturing-specific
 				variations within the printed samples.
-			</p>
-
-		</section>
-
-		<h2 class="headerText">Discussion</h2>
-		<p>
+			</p></section><h2>Discussion</h2><p>
 			It is worth noting that the geometric scan-based ranking of printers (Bambu marginally ahead of Resin, Section on 3D Scan Evaluation) and the tactile classification-based ranking (Resin substantially ahead of Bambu) disagree. Given that both printers' geometric deviations sit within, or close to, the optical scanner's noise floor, we treat the scan-based ordering as unreliable for distinguishing the two, and instead rely on the classification-based result, where the contact-based TacTip sensor is able to leverage localised physical surface compliance to pick up on micro-geometrical differences that a non-contact optical scanner cannot reliably resolve.
-		</p>
-
-		<h2 class="headerText">Conclusions</h2>
-		<p>
+		</p><h2>Conclusions</h2><p>
 			This paper introduces a method for generating geometrically patterned, rigid 3D printed textures that can be reliably reproduced across different research teams, enabling fair and consistent comparisons between sensors on texture classification tasks. Our investigations highlight that filament type and printer quality can significantly influence the resulting texture fidelity. Among the filament-fed printer models, the Bambu Lab showed less difference between print batches than the Ender-3, which also experienced more stringing and messier prints overall. The resin printer was best overall, showing the lowest difference between prints and the strongest classification generalisation to unseen prints.
-		</p>
-		<p>
+		</p><p>
 			To assess how variance affects classification accuracy, we evaluated classification performance across multiple printer–filament combinations. The resin printer led to improved classification performance on unseen data and tended to show lower variance within tactile image comparisons; however, the 3D scan results did not show clear evidence of the resin printer outperforming the Bambu geometrically, and we consider that comparison to sit at the resolution limit of the scanning method. Among filament-based systems, higher-end printers such as the Bambu Lab performed competitively, while lower-cost systems such as the Ender-3 exhibited greater variability. Our evaluation suggests that high-resolution resin printing is a highly capable baseline, while the Bambu Lab paired with PLA provides a strong lower-cost alternative. Importantly, by introducing a variance-based evaluation methodology by which other researchers can compare their own prints to our dataset, we have provided a repeatable method that can be applied to assess other printer and filament combinations.
-		</p>
-		<p>
+		</p><p>
 			Although the 3D scanning analysis quantifies the geometric fidelity of the printed textures, manufacturing imperfections remain a potential source of confounding: classifiers may exploit subtle print-induced artifacts in addition to the intended texture geometry, particularly for lower-fidelity fabrication methods such as FDM printing. While we cannot completely exclude the possibility that such artifacts contribute to classification performance, our results indicate that using a resin printer could largely eliminate this source of noise.
-		</p>
-		<p>
+		</p><p>
 			A limitation of this study is that evaluations were conducted using a single physical unit per printer model, so observed variation reflects both localised unit-level maintenance state and model-level performance capability. Future cross-lab studies are required to isolate machine-specific wear from broader technology-class constraints. This work also did not explore slicer-level optimisation or printer calibration, which offer clear opportunities to further reduce variability, particularly for lower-cost systems. In summary, this study provides a reproducible dataset, a methodology for producing such datasets, and a structured evaluation framework for quantifying and comparing the effects of 3D printing parameters on texture consistency, supporting future work in texture analysis and fair tactile sensor benchmarking.
-		</p>
-		<p class="caption-text">
+		</p><p class="caption-text">
 			<strong>Acknowledgments.</strong> DS was funded by a be.AI Leverhulme Trust Doctoral Scholarship. We thank Nashil Sowaruth for 3D printing the resin models.
-		</p>
-
-		<h2 class="headerText">Appendix: Intel RealSense D405 Configuration</h2>
-		<p>The following tables detail the exact camera configuration used for the 3D scan evaluation described above, to aid reproducibility.</p>
-		<div class="table-scroll">
+		</p><h2>Appendix: Intel RealSense D405 Configuration</h2><p>The following tables detail the exact camera configuration used for the 3D scan evaluation described above, to aid reproducibility.</p><div class="table-scroll">
 			<table class="compact">
 				<caption><strong>Table A1:</strong> Intel RealSense D405 configuration used in our experiments.</caption>
 				<thead>
@@ -726,9 +551,7 @@
 					<tr><td>Schema Version</td><td>1</td></tr>
 				</tbody>
 			</table>
-		</div>
-		<br>
-		<div class="table-scroll">
+		</div><div class="table-scroll">
 			<table class="compact small">
 				<caption><strong>Table A2:</strong> Intel RealSense D405 camera parameters.</caption>
 				<thead>
@@ -761,200 +584,116 @@
 					<tr><td>Robbins-Monro Decrement</td><td>10</td><td>Ignore SAD</td><td>0</td></tr>
 				</tbody>
 			</table>
-		</div>
-
-		<h2 class="headerText">Possible Extensions of Datasets</h2>
-		<p>
+		</div><h2>Possible Extensions of Datasets</h2><p>
 			Though this dataset is designed to be scalable like the USAF resolution tests in the 1950s, we did work on further 3D patterns generated from geometric functions. This extension serves as a greater challenge for tactile surface classification.
-		</p>
-		<div class="viewer-wrap">
-			<p id="ext-stl-label" class="viewer-label">Loading...</p>
-			<div id="stl-viewer-ext" class="viewer-box"></div>
+		</p><div class="viewer-wrap">
+			<p class="viewer-label" id="ext-stl-label">Loading...</p>
+			<div class="viewer-box" id="stl-viewer-ext"></div>
 			<div class="viewer-btns">
-				<button id="ext-stl-prev">&laquo; Back</button>
-				<button id="ext-stl-next">Next &raquo;</button>
+				<button id="ext-stl-prev">« Back</button>
+				<button id="ext-stl-next">Next »</button>
 			</div>
-		</div>
-
-		<h3><strong>Texture Seven</strong></h3>
-		<p>
+		</div><h3><strong>Texture Seven</strong></h3><p>
 			This texture uses a sine and cosine combination to make a higher frequency continuous pointed pattern.
-		</p>
-		<p>
+		</p><p>
 			\[
 			z_7 = \sin(x + y) + 0.5 \cos(2x - 2y)
 			\]
-		</p>
-
-		<h3><strong>Texture Eight</strong></h3>
-		<p>
+		</p><h3><strong>Texture Eight</strong></h3><p>
 			This texture calculates the hypotenuse of the sine of \(x\) and cosine of \(y\), scaling it by pi inside an outer sine function.
-		</p>
-		<p>
+		</p><p>
 			\[
 			z_8 = \sin\left(\pi \sqrt{\sin^2(x) + \cos^2(y)}\right)
 			\]
-		</p>
-
-		<h3><strong>Texture Nine</strong></h3>
-		<p>
+		</p><h3><strong>Texture Nine</strong></h3><p>
 			This texture sums the absolute values of the sine of \(x\) and cosine of \(y\) to create a grid of round ridges.
-		</p>
-		<p>
+		</p><p>
 			\[
 			z_9 = |\sin(x)| + |\cos(y)|
 			\]
-		</p>
-
-		<h3><strong>Texture Ten</strong></h3>
-		<p>
+		</p><h3><strong>Texture Ten</strong></h3><p>
 			This texture overlays a primary grid of intersecting sine waves with a higher frequency modulation pattern.
-		</p>
-		<p>
+		</p><p>
 			\[
 			z_{10} = \sin(x)\sin(y) + 0.3\cos(3x)\cos(3y)
 			\]
-		</p>
-
-		<h3><strong>Texture Eleven</strong></h3>
-		<p>
+		</p><h3><strong>Texture Eleven</strong></h3><p>
 			This texture combines three directional cosine waves to create a pattern with a triangular symmetry.
-		</p>
-		<p>
+		</p><p>
 			\[
 			C(x,y) = \cos\left(0.5x + \frac{\sqrt{3}}{2}y\right)
 			\]
-		</p>
-		<p>
+		</p><p>
 			\[
 			D(x,y) = \cos\left(0.5x - \frac{\sqrt{3}}{2}y\right)
 			\]
-		</p>
-		<p>
+		</p><p>
 			\[
 			z_{11} = \cos(x) + C(x,y) + D(x,y)
 			\]
-		</p>
-
-		<h3><strong>Texture Twelve</strong></h3>
-		<p>
+		</p><h3><strong>Texture Twelve</strong></h3><p>
 			This texture subtracts the absolute product of sine and cosine components from a flat plane to generate inverted peaks.
-		</p>
-		<p>
+		</p><p>
 			\[
 			z_{12} = 1.0 - |\sin(x)\cos(y)|
 			\]
-		</p>
-
-		<h3><strong>Texture Thirteen</strong></h3>
-		<p>
+		</p><h3><strong>Texture Thirteen</strong></h3><p>
 			This texture evaluates the maximum envelope of two primary waves and adds a scaled down minimum of their double frequencies.
-		</p>
-		<p>
+		</p><p>
 			\[
 			z_{13} = \max(\sin(x), \cos(y)) + 0.5\min(\sin(2x), \cos(2y))
 			\]
-		</p>
-
-		<h3><strong>Texture Fourteen</strong></h3>
-		<p>
+		</p><h3><strong>Texture Fourteen</strong></h3><p>
 			This texture modulates a cosine wave over \(y\) using an exponential growth scale driven by the sine of \(x\).
-		</p>
-		<p>
+		</p><p>
 			\[
 			z_{14} = e^{\sin(x)}\cos(y)
 			\]
-		</p>
-
-		<h3><strong>Texture Fifteen</strong></h3>
-		<p>
+		</p><h3><strong>Texture Fifteen</strong></h3><p>
 			This texture maps the negative magnitude of half-angle sine and cosine products to form an inverted grid pattern.
-		</p>
-		<p>
+		</p><p>
 			\[
 			z_{15} = -\left(\sin^2\left(\frac{x}{2}\right)\cos^2\left(\frac{y}{2}\right)\right)^{0.5}
 			\]
-		</p>
-
-		<h3><strong>Texture Sixteen</strong></h3>
-		<p>
+		</p><h3><strong>Texture Sixteen</strong></h3><p>
 			This texture feeds a nested sine function into a primary sine wave, modulated by an overarching cosine component.
-		</p>
-		<p>
+		</p><p>
 			\[
 			z_{16} = \sin(x + \sin(y))\cos(y)
 			\]
-		</p>
-
-		<h3><strong>Texture Seventeen</strong></h3>
-		<p>
+		</p><h3><strong>Texture Seventeen</strong></h3><p>
 			This texture computes the arcsine of interacting sine and cosine waves to produce a restricted domain heightmap.
-		</p>
-		<p>
+		</p><p>
 			\[
 			z_{17} = \arcsin(\sin(x)\cos(y))
 			\]
-		</p>
-
-		<h3><strong>Texture Eighteen</strong></h3>
-		<p>
+		</p><h3><strong>Texture Eighteen</strong></h3><p>
 			This texture creates complex interference by adding cross-nested phase modulations between the \(x\) and \(y\) axes.
-		</p>
-		<p>
+		</p><p>
 			\[
 			z_{18} = \sin(x + \cos(y)) + \cos(y + \sin(x))
 			\]
-		</p>
-
-		<h3><strong>Texture Nineteen</strong></h3>
-		<p>
+		</p><h3><strong>Texture Nineteen</strong></h3><p>
 			This texture calculates a restricted boundary pattern using a nested combination of arccosine, cosine, arcsine, and sine functions.
-		</p>
-		<p>
+		</p><p>
 			\[
 			z_{19} = \arccos(\cos(x + \arcsin(\sin(y))))
 			\]
-		</p>
-
-		<h3><strong>Texture Twenty</strong></h3>
-		<p>
+		</p><h3><strong>Texture Twenty</strong></h3><p>
 			This texture blends three layers of harmonic frequencies with varied weights and phase shifts to build a rich composite surface.
-		</p>
-		<p>
+		</p><p>
 			\[
 			A(x,y) = \sin(x)\cos(y) + 0.25\sin(4x)\sin(4y)
 			\]
-		</p>
-		<p>
+		</p><p>
 			\[
 			B(x,y) = 0.5\sin\left(2x + \frac{\pi}{4}\right)\cos(2y)
 			\]
-		</p>
-		<p>
+		</p><p>
 			\[
 			z_{20} = A(x,y) + B(x,y)
 			\]
-		</p>
-
-		<div align="center"><a href="https://github.com/shepai/3D-textures" target="_blank" style="text-decoration: none;">
-			<button class="ghbtn">
-				<!-- GitHub SVG Logo -->
-				<svg height="20" width="20" viewBox="0 0 16 16" fill="white" xmlns="http://www.w3.org/2000/svg">
-					<path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38
-					0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13
-					-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87
-					2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95
-					0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21
-					2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04
-					2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82
-					1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54
-					1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013
-					8.013 0 0016 8c0-4.42-3.58-8-8-8z"/>
-				</svg>
-				See Repo
-			</button>
-		</a></div>
-	</div>
+		</p></div>
 
 	<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 	<script src="https://cdn.jsdelivr.net/npm/three@0.128/examples/js/loaders/STLLoader.js"></script>
@@ -1113,5 +852,5 @@ document.addEventListener("DOMContentLoaded", function () {
 });
 	</script>
 	<script src="../code/JS_Package.js"></script>
-</body>
-</html>
+
+</body></html>

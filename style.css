@@ -236,9 +236,65 @@ section { margin-bottom: 2rem; }
 }
 
 /* table of contents built by code/JS_Package.js */
-#table-of-contents h2 { margin-top: 1.5rem; }
-#table-of-contents ul { margin: .4rem 0 0 1.2rem; padding: 0; }
+#table-of-contents {
+  margin: 1.5rem 0 2rem;
+  padding: .9rem 1.25rem 1rem;
+  background: #f9fafb;
+  border-left: 4px solid var(--accent);
+}
+#table-of-contents h2 {
+  margin: 0 0 .35rem;
+  padding: 0;
+  border: 0;
+  font-size: 1.1rem;
+}
+#table-of-contents ul { margin: .3rem 0 0 1.2rem; padding: 0; }
 #table-of-contents li { margin: .15rem 0; }
+#table-of-contents:not(:has(li)) { display: none; }    /* hide the box until the list is built */
+
+/* project and tutorial pages: date line, figures, centred blocks */
+.page-meta,
+:where(.main) .page-meta {
+  margin: -.3rem 0 1rem;
+  color: var(--muted);
+  font-size: .85rem;
+  font-weight: bold;
+}
+.fig {
+  margin: 1.5rem auto 1.75rem;
+  text-align: center;
+}
+.fig img,
+.fig video { border-radius: 6px; vertical-align: middle; }
+.fig img.imageCircle,
+.fig img.imageCircle2,
+.fig img.miniImage { border-radius: 50%; }
+.fig .image-row { margin: 0; align-items: center; }
+.fig figcaption,
+.main figcaption {
+  margin-top: .55rem;
+  color: var(--muted);
+  font-size: .9rem;
+  line-height: 1.5;
+}
+.center { text-align: center; }
+.main button.buttonF {
+  display: block;
+  width: auto;
+  height: auto;
+  margin: .5rem auto 1.5rem;
+  padding: 7px 14px;
+  border: 2px solid var(--ink);
+  border-radius: 6px;
+  background: var(--ink);
+  color: #fff;
+  font: inherit;
+  font-size: .9rem;
+  font-weight: bold;
+  cursor: pointer;
+}
+.main button.buttonF:hover { background: #fff; color: var(--ink); }
+.main .button-row { margin: 0 0 1.25rem; }
 
 
 /* ---------- 4. Images, video, tables and code inside pages ---------- */
@@ -1431,6 +1487,11 @@ ol.refs a.link { word-break: break-all; }
   .mobileTable { display: block; }
 
   .contactHero .imageCircle { width: 140px; }
+  /* photos inside project pages stay big enough to see */
+  .fig .imageCircle2,
+  .fig .imageCircle2:hover { width: min(42vw, 220px); }
+  .fig .imageCircle,
+  .fig .imageCircle:hover { width: min(48vw, 250px); }
 
   .projectTable tr { height: auto; }
   .projectTable th { padding: 12px 8px; }

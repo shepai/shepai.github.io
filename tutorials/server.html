@@ -1,52 +1,38 @@
 <!DOCTYPE html>
-<html>
-<head>
-	<meta charset="utf-8">
+<html><head>
+	<meta charset="utf-8"/>
 	<title>Setting up an AI server | Dexter Shepherd</title>
-	<link rel="stylesheet" type="text/css" href="https://shepai.github.io/style.css">
-	<meta name="viewport" content="width=device-width, initial-scale=1">
-	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
-	<link rel="shortcut icon" href="https://shepai.github.io/assets/test1.ico" type="favicon/ico">
-	<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
+	<link href="https://shepai.github.io/style.css" rel="stylesheet" type="text/css"/>
+	<meta content="width=device-width, initial-scale=1" name="viewport"/>
+	<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css" rel="stylesheet"/>
+	<link href="https://shepai.github.io/assets/test1.ico" rel="shortcut icon" type="favicon/ico"/>
+	<link href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css" rel="stylesheet"/>
 </head>
 <body class="backgroundC">
 <div class="topnav">
 <p class="title">Dexter Shepherd</p>
 <div class="topnav-bar">
-	<a class="topnavlogo" href="../index.html"><img src="../assets/eyeT.png" width="50" height="50" alt="Home"></a>
-	<nav class="topnav-links" aria-label="Main">
+	<a class="topnavlogo" href="../index.html"><img alt="Home" height="50" src="../assets/eyeT.png" width="50"/></a>
+	<nav aria-label="Main" class="topnav-links">
 		<a href="../index.html">Home</a>
 		<a href="../index.html#about">About</a>
 		<a href="../publications.html">Publications</a>
 		<a href="../contact.html">Contact</a>
 	</nav>
 	<div class="topnav-social">
-		<a href="https://www.linkedin.com/in/dexter-shepherd-1a4a991b8/" class="fa fa-linkedin" aria-label="LinkedIn"></a>
-		<a href="https://scholar.google.com/citations?hl=en&amp;user=hJSy6CYAAAAJ" class="ai ai-google-scholar" aria-label="Google Scholar"></a>
-		<a href="https://github.com/shepai" class="fa fa-github" aria-label="GitHub"></a>
+		<a aria-label="LinkedIn" class="fa fa-linkedin" href="https://www.linkedin.com/in/dexter-shepherd-1a4a991b8/"></a>
+		<a aria-label="Google Scholar" class="ai ai-google-scholar" href="https://scholar.google.com/citations?hl=en&amp;user=hJSy6CYAAAAJ"></a>
+		<a aria-label="GitHub" class="fa fa-github" href="https://github.com/shepai"></a>
 	</div>
 </div>
 </div>
-<script src="https://shepai.github.io/search.js">
 
-</script>
 	<!-- the main content -->
-	<div class="main">
-		<h1 class="headerText">Setting up an AI server</h1>
-		<h5>Posted 26/August/2020</h5>
-		<h2 class="headerText">Overview</h2>
-	<p>In this tutorial we will be setting up an AI server where you will be able to communicate with
+	<div class="main page-text"><h1>Setting up an AI server</h1><p class="page-meta">Posted 26/August/2020</p><h2>Overview</h2><p>In this tutorial we will be setting up an AI server where you will be able to communicate with
 	your AI via a network. This could be used for a <a href="https://shepai.github.io/library.html">chatbot</a> or the <a href="AIlib.html">self-learning AI chatbot</a>.
 	For simplicity we will be using the self-learning AI, however the networking principles are the same.
-	</p>
-	<h2 class="headerText">Preparing the hardware</h2>
-<p>You will need two devices connected on the same network. This can be either wired or wireless. </p>
-<h2 class="headerText">Setting up software</h2>
-
-<p>Firstly you will need to download the SHEP software of your choosing. Once this is done we will start to write some basic network code. We will want the AI to be constantly there to receive requests and answer them. As the AI bases responses on individual conversation we will want to create a new AI for each client. Lets open up an AI on port 5000.
-<div width="80%" class="codeBox">
-<pre>
-import asyncio
+	</p><h2>Preparing the hardware</h2><p>You will need two devices connected on the same network. This can be either wired or wireless. </p><h2>Setting up software</h2><p>Firstly you will need to download the SHEP software of your choosing. Once this is done we will start to write some basic network code. We will want the AI to be constantly there to receive requests and answer them. As the AI bases responses on individual conversation we will want to create a new AI for each client. Lets open up an AI on port 5000.
+</p><pre>import asyncio
 import websockets
 
 async def client(websocket, path):
@@ -60,13 +46,9 @@ print("Starting server")
 asyncio.get_event_loop().run_until_complete(
 websockets.serve(client, port=5000)) #listen for clients
 
-</pre>
-</div>
-This code will simply run and look for client requests. When the client connects an object is created in the memory. We could create a dictionary to hold user client objects and the AI which is connected.
+</pre><p>This code will simply run and look for client requests. When the client connects an object is created in the memory. We could create a dictionary to hold user client objects and the AI which is connected.
 This can be done like the following:
-<div width="80%" class="codeBox">
-<pre>
-import asyncio
+</p><pre>import asyncio
 import websockets
 from AI import CB
 
@@ -87,15 +69,9 @@ async def client(websocket, path):
 asyncio.get_event_loop().run_until_complete(
 websockets.serve(client, port=5000)) #listen for clients
 
-</pre>
-</div>
-
-<h2 class="headerText">Setting up a client</h2>
-This can be done in many ways, you could use python, or you could also use html and JavaScript. In this tutorial we will use JavaScript. You will want to design a webpage which has an input box, and an output label. This is the simplest form  of the user interface, but you can edit it with CSS to make it perfect for your application.
+</pre><h2>Setting up a client</h2><p>This can be done in many ways, you could use python, or you could also use html and JavaScript. In this tutorial we will use JavaScript. You will want to design a webpage which has an input box, and an output label. This is the simplest form  of the user interface, but you can edit it with CSS to make it perfect for your application.
 I have written the code for you using the WebSocket library for JavaScript.
-<div width="80%" class="codeBox">
-<pre>
-var con=new WebSocket("ws://your.local.ip/:5000");
+</p><pre>var con=new WebSocket("ws://your.local.ip/:5000");
 con.onmessage = function(event) {
   alert(event.data);
 };
@@ -103,19 +79,16 @@ function send(value)
 {
 	con.send(value);
 }
-</pre>
-</div>
-All what is left is to make it so when you enter your message, it invokes the send function with the value of your data.
+</pre><p>All what is left is to make it so when you enter your message, it invokes the send function with the value of your data.
 You can edit the code where it says “alert” to instead post the message from the AI elsewhere. It is up to you how you wish to modify this code and make your own web app.
-<h2 class="headerText">Taking it further</h2>
-If you want to make it so you can access it outside your home network, you will have to go into your router by putting http://192.168.0.1/ in your URL. You will then sign into your router using the code which is likely written on the side. Once in you will want to find port forwarding, for me using the Virgin media hub that is under advanced settings, and security. Here you can simply make a new rule which is linked to the local IP address of your device. This means when you are not on the network you can still access your device. This is done by typing your public IP into the URL. You can find out your public IP by asking the google search engine.
+</p><h2>Taking it further</h2><p>If you want to make it so you can access it outside your home network, you will have to go into your router by putting http://192.168.0.1/ in your URL. You will then sign into your router using the code which is likely written on the side. Once in you will want to find port forwarding, for me using the Virgin media hub that is under advanced settings, and security. Here you can simply make a new rule which is linked to the local IP address of your device. This means when you are not on the network you can still access your device. This is done by typing your public IP into the URL. You can find out your public IP by asking the google search engine.
 
-</p>
-	</div>
-</body>
+</p><p></p></div>
+
 <script>
 
 
 </script>
 
-</html>
+
+</body></html>

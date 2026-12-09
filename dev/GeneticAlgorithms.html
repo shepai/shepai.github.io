@@ -1,101 +1,68 @@
 <!DOCTYPE html>
-<html>
-<head>
-	<meta charset="utf-8">
+<html><head>
+	<meta charset="utf-8"/>
 	<title>GA self learning robot | Dexter Shepherd</title>
-	<link rel="stylesheet" type="text/css" href="https://shepai.github.io/style.css">
-	<meta name="viewport" content="width=device-width, initial-scale=1">
-	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
-	<link rel="shortcut icon" href="https://shepai.github.io/assets/test1.ico" type="favicon/ico">
-	<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
+	<link href="https://shepai.github.io/style.css" rel="stylesheet" type="text/css"/>
+	<meta content="width=device-width, initial-scale=1" name="viewport"/>
+	<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css" rel="stylesheet"/>
+	<link href="https://shepai.github.io/assets/test1.ico" rel="shortcut icon" type="favicon/ico"/>
+	<link href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css" rel="stylesheet"/>
 </head>
 <body class="backgroundC">
 <div class="topnav">
 <p class="title">Dexter Shepherd</p>
 <div class="topnav-bar">
-	<a class="topnavlogo" href="../index.html"><img src="../assets/eyeT.png" width="50" height="50" alt="Home"></a>
-	<nav class="topnav-links" aria-label="Main">
+	<a class="topnavlogo" href="../index.html"><img alt="Home" height="50" src="../assets/eyeT.png" width="50"/></a>
+	<nav aria-label="Main" class="topnav-links">
 		<a href="../index.html">Home</a>
 		<a href="../index.html#about">About</a>
 		<a href="../publications.html">Publications</a>
 		<a href="../contact.html">Contact</a>
 	</nav>
 	<div class="topnav-social">
-		<a href="https://www.linkedin.com/in/dexter-shepherd-1a4a991b8/" class="fa fa-linkedin" aria-label="LinkedIn"></a>
-		<a href="https://scholar.google.com/citations?hl=en&amp;user=hJSy6CYAAAAJ" class="ai ai-google-scholar" aria-label="Google Scholar"></a>
-		<a href="https://github.com/shepai" class="fa fa-github" aria-label="GitHub"></a>
+		<a aria-label="LinkedIn" class="fa fa-linkedin" href="https://www.linkedin.com/in/dexter-shepherd-1a4a991b8/"></a>
+		<a aria-label="Google Scholar" class="ai ai-google-scholar" href="https://scholar.google.com/citations?hl=en&amp;user=hJSy6CYAAAAJ"></a>
+		<a aria-label="GitHub" class="fa fa-github" href="https://github.com/shepai"></a>
 	</div>
 </div>
 </div>
-<script src="https://shepai.github.io/search.js">
 
-</script>
 	<!-- the main content -->
-	<div class="main">
-	<div align="center" class="iconPage">
-			<img class="imageCircle" src="https://shepai.github.io/assets/biped.jpg">
-		</div>
-	<h1 class="headerText">GA self learning robot</h1>
-		<hr class="break">
-	<div class="contentText">
-	The following are extracts of the paper I am writing. For implementation please see the <a href="https://shepai.github.io/tutorials.html">tutorials</a> page.
-	<br><br>
-		One of difficulties in robotics and nature is walking. There are countless videos of young children falling over on the internet.
+	<div class="main page-text"><figure class="fig"><img class="imageCircle" src="https://shepai.github.io/assets/biped.jpg"/></figure><h1>GA self learning robot</h1><p class="lead">The following are extracts of the paper I am writing. For implementation please see the <a href="https://shepai.github.io/tutorials.html">tutorials</a> page.
+	</p><p>One of difficulties in robotics and nature is walking. There are countless videos of young children falling over on the internet.
 		Learning to walk is a form of optimization. Some animals learn quicker than others, which we will explore more in this paper.
 Within Robotics, it would take too much time to program every terrain type and what to do with every sensor reading.
 This is why self training and optimization is key for successful robotics which can be deployed to a range of tasks.
 Genetic Algorithms use random mutations to within a Genotype which is assessed using a fitness function.
 In this case fitness being the Genotype which walks the best.
 
-<br>
-<br>
-The shorter the distance between the robot and the wall in front, the better the fitness score will be.
+</p><p>The shorter the distance between the robot and the wall in front, the better the fitness score will be.
 The angle at which the robot stands will effect its score.
-<br>
-<br>
-Bob the biped is a 3D printed chassis. It uses 4 servos, and has inner dimensions of 58x54x54 mm.
+</p><p>Bob the biped is a 3D printed chassis. It uses 4 servos, and has inner dimensions of 58x54x54 mm.
 Hardware will be constricted to a smaller area, therefore the choice of controller will be the Adafruit Feather M0 for its Python running abilities.
 This chassis was chosen for its cheap and low energy consumption, which allowed more time to focus on the algorithm itself.
-<br>
-<br>
-The Adafruit Feather M0 had limited memory therefore unable to use the servo and gyroscope libraries together.
+</p><p>The Adafruit Feather M0 had limited memory therefore unable to use the servo and gyroscope libraries together.
 This left only the range finder to measure fitness.
-<br>
-<br>
-When implementing a genetic algorithm for simulation such as the hill climber problem, we can try numerous genotypes and reset every-time it goes wrong. We do not have this luxury with robotics as when it falls over we will be stuck until it is prop-ed back in position. We will have pre-programmed a stand up function to revert it to its start position.
+</p><p>When implementing a genetic algorithm for simulation such as the hill climber problem, we can try numerous genotypes and reset every-time it goes wrong. We do not have this luxury with robotics as when it falls over we will be stuck until it is prop-ed back in position. We will have pre-programmed a stand up function to revert it to its start position.
 Ideally a robot would need to optimize its own stand-up function, however, for the sake of this experiment we will only focus on walking.
-<br>
-<br>
-The implementation of the algorithm is genetic algorithms in their simplest form.
+</p><p>The implementation of the algorithm is genetic algorithms in their simplest form.
 The algorithm will define an array of motor angles and a genotype defining whether to move the angles at the same time.
 These instructions will be in an array of a set size, and will randomly mutate sequential steps, and randomly mutate servo usage within these steps.
 For simplicity the Motors will have a set rotating angle of either 10 or -10 degrees. The algorithm will mutate these to switch around too.
 
 This algorithm may not be the quickest, and is likely to find sub-optimal solutions due to its simplistic design.
 It will be better for size capacity and run well on a micro-controller.
-<br>
-<br>
-</div>
-<h4>Results</h4>
-<div class="contentText">
-The experiment resulted in the robot falling over, but learning. It was tested using a mutation rate of 3, and a mutation rate of 1. We found that the mutation rate of 1 led to a more stable walking pattern. The bot did learn to take small steps. The final recorded experiment used 18 generations and a mutation rate of 1.
+</p><h4>Results</h4><p>The experiment resulted in the robot falling over, but learning. It was tested using a mutation rate of 3, and a mutation rate of 1. We found that the mutation rate of 1 led to a more stable walking pattern. The bot did learn to take small steps. The final recorded experiment used 18 generations and a mutation rate of 1.
 
-<a href="https://www.youtube.com/watch?v=MM1W35kvx5c">Here is a link to a speed run of the robot walking and improving its walk. It starts off with a randomized sequence. </a>
-
-<img style="display: block;margin-left: auto;
-  margin-right: auto;"
-  width="80%" src="https://shepai.github.io/assets/BobBipedGraph.PNG">
+<a href="https://www.youtube.com/watch?v=MM1W35kvx5c">Here is a link to a speed run of the robot walking and improving its walk. It starts off with a randomized sequence. </a></p><figure class="fig"><img src="https://shepai.github.io/assets/BobBipedGraph.PNG" width="80%"/></figure><p>The y-axis shows the measure of fitness by the advancement of the robot in millimeters. From the graph we see fitness peaked at advancing 28mm. By the end, some less fit mutations occurred resulting in the final mutation only advancing 20mm.
 
 
-The y-axis shows the measure of fitness by the advancement of the robot in millimeters. From the graph we see fitness peaked at advancing 28mm. By the end, some less fit mutations occurred resulting in the final mutation only advancing 20mm.
+	</p></div>
 
-
-	</div>
-</div>
-</body>
 <script>
 
 
 </script>
 
-</html>
+
+</body></html>

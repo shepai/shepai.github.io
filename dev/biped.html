@@ -1,87 +1,66 @@
 <!DOCTYPE html>
-<html>
-<head>
-	<meta charset="utf-8">
+<html><head>
+	<meta charset="utf-8"/>
 	<title>Tactile Biped: Sensing, Simulation and Gaits | Dexter Shepherd</title>
-	<link rel="stylesheet" type="text/css" href="https://shepai.github.io/style.css">
-	<meta name="viewport" content="width=device-width, initial-scale=1">
-	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
-	<link rel="shortcut icon" href="https://shepai.github.io/assets/test1.ico" type="favicon/ico">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
+	<link href="https://shepai.github.io/style.css" rel="stylesheet" type="text/css"/>
+	<meta content="width=device-width, initial-scale=1" name="viewport"/>
+	<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css" rel="stylesheet"/>
+	<link href="https://shepai.github.io/assets/test1.ico" rel="shortcut icon" type="favicon/ico"/>
+  <link href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css" rel="stylesheet"/>
 </head>
 <body class="backgroundC">
 <div class="topnav">
 <p class="title">Dexter Shepherd</p>
 <div class="topnav-bar">
-	<a class="topnavlogo" href="../index.html"><img src="../assets/eyeT.png" width="50" height="50" alt="Home"></a>
-	<nav class="topnav-links" aria-label="Main">
+	<a class="topnavlogo" href="../index.html"><img alt="Home" height="50" src="../assets/eyeT.png" width="50"/></a>
+	<nav aria-label="Main" class="topnav-links">
 		<a href="../index.html">Home</a>
 		<a href="../index.html#about">About</a>
 		<a href="../publications.html">Publications</a>
 		<a href="../contact.html">Contact</a>
 	</nav>
 	<div class="topnav-social">
-		<a href="https://www.linkedin.com/in/dexter-shepherd-1a4a991b8/" class="fa fa-linkedin" aria-label="LinkedIn"></a>
-		<a href="https://scholar.google.com/citations?hl=en&amp;user=hJSy6CYAAAAJ" class="ai ai-google-scholar" aria-label="Google Scholar"></a>
-		<a href="https://github.com/shepai" class="fa fa-github" aria-label="GitHub"></a>
+		<a aria-label="LinkedIn" class="fa fa-linkedin" href="https://www.linkedin.com/in/dexter-shepherd-1a4a991b8/"></a>
+		<a aria-label="Google Scholar" class="ai ai-google-scholar" href="https://scholar.google.com/citations?hl=en&amp;user=hJSy6CYAAAAJ"></a>
+		<a aria-label="GitHub" class="fa fa-github" href="https://github.com/shepai"></a>
 	</div>
 </div>
 </div>
-<script src="https://shepai.github.io/search.js">
 
-</script>
 <script src="../code/JS_Package.js">
 
  </script>
 	<!-- the main content -->
-	<div class="main">
-        <h1 class="headerText">Tactile Biped: Sensing, Simulation and Gaits</h1>
-        This page covers three strands of work on a small four-motor biped with tactile feet: using the foot sensors to detect the robot's orientation and the edges beneath it, a MuJoCo simulator of the robot with simulated tactile feet, and learning walking and turning gaits.
-        <br><br>
-          <div id="table-of-contents">
+	<div class="main page-text"><h1>Tactile Biped: Sensing, Simulation and Gaits</h1><p class="lead">This page covers three strands of work on a small four-motor biped with tactile feet: using the foot sensors to detect the robot's orientation and the edges beneath it, a MuJoCo simulator of the robot with simulated tactile feet, and learning walking and turning gaits.
+        </p><p class="button-row"><a class="link-button" href="https://github.com/shepai/Sim-Biped-Walker" target="_blank"><i aria-hidden="true" class="fa fa-github"></i> Code on GitHub</a>
+</p><div id="table-of-contents">
     <h2>Contents</h2>
-</div>
-        <h1 class="headerText" id="sensing">Orientation and Edge Detection</h1>
-        Much of this work is published in <a href="https://doi.org/10.1109/AIRC61399.2024.10671677">this paper</a> and my PhD thesis. This is a brief extract from parts of the chapter, for full details check out the thesis.
-        <br>
-        Navigating and adapting to diverse environments is a critical challenge for robots, especially when it comes to maintaining stability and adjusting behaviours based on real-time information. We used an MPU6050 as it is cheap and simple to integrate into an embedded system. While the MPU6050 accelerometer can detect tilt in a robot, its capabilities are limited in capturing nuanced attributes of the environment. In contrast, tactile feet sensors establish direct contact with the ground, offering a rich source of real-time data about the surface and potential variations in terrain, including slope. This information is useful for ensuring stability in complex environments and enabling the robot to respond effectively to different surroundings. By precisely determining the distribution of weight on each foot, tactile sensors can play a crucial role in optimising the robot's balance and facilitating adjustments in motor responses.
+</div><h2 id="sensing">Orientation and Edge Detection</h2><p>Much of this work is published in <a href="https://doi.org/10.1109/AIRC61399.2024.10671677">this paper</a> and my PhD thesis. This is a brief extract from parts of the chapter, for full details check out the thesis.
+        </p><p>Navigating and adapting to diverse environments is a critical challenge for robots, especially when it comes to maintaining stability and adjusting behaviours based on real-time information. We used an MPU6050 as it is cheap and simple to integrate into an embedded system. While the MPU6050 accelerometer can detect tilt in a robot, its capabilities are limited in capturing nuanced attributes of the environment. In contrast, tactile feet sensors establish direct contact with the ground, offering a rich source of real-time data about the surface and potential variations in terrain, including slope. This information is useful for ensuring stability in complex environments and enabling the robot to respond effectively to different surroundings. By precisely determining the distribution of weight on each foot, tactile sensors can play a crucial role in optimising the robot's balance and facilitating adjustments in motor responses.
         The methods outline two experiments, edge detection and orientation of the robot detection. In the first subsection we look at the data gathering process for both of the tasks, using the PressTip foot sensor.
-        <h2 class="headerText">Methods</h2>
-        <h3 class="headerText">Data gathering</h3>
-        The orientation data gathering process used an MPU6050 (gyroscope and acceleration sensor) attached to the top of the robot chassis. The robot chassis had foot sensors on both the feet and motors that would rotate the pose angle. Our aim was to detect the orientation of the robot based entirely on data from the feet. Although a standard gyroscope can be used for this task, we wanted to demonstrate the versatility and sensitivity of PressTip sensors. 
-        <br><br><div style="text-align: center;">
-        <img style="width:100%;" src="https://raw.githubusercontent.com/shepai/shepai.github.io/refs/heads/master/assets/development/schematicFoot.png">
-        </div><br><br>
-        A data set was gathered while the robot tilted on one foot, left and right, between 30 and 130 degrees in the outer direction of the leg, while recording the data from the MPU6050 at that time. Only one foot would turn at a time, which is what would cause the tilt in that direction. All tactile sensor readings were recorded and placed in a comma separated values (csv) file. The robot itself used a Raspberry Pi Pico microcontroller costing approximately £4 and requiring a low amount of energy. 
+        </p><h3>Methods</h3><h4>Data gathering</h4><p>The orientation data gathering process used an MPU6050 (gyroscope and acceleration sensor) attached to the top of the robot chassis. The robot chassis had foot sensors on both the feet and motors that would rotate the pose angle. Our aim was to detect the orientation of the robot based entirely on data from the feet. Although a standard gyroscope can be used for this task, we wanted to demonstrate the versatility and sensitivity of PressTip sensors. 
+        </p><figure class="fig"><img src="https://raw.githubusercontent.com/shepai/shepai.github.io/refs/heads/master/assets/development/schematicFoot.png" style="width:100%"/></figure><p>A data set was gathered while the robot tilted on one foot, left and right, between 30 and 130 degrees in the outer direction of the leg, while recording the data from the MPU6050 at that time. Only one foot would turn at a time, which is what would cause the tilt in that direction. All tactile sensor readings were recorded and placed in a comma separated values (csv) file. The robot itself used a Raspberry Pi Pico microcontroller costing approximately £4 and requiring a low amount of energy. 
         Tactile feet sensors provide far richer environmental information than an MPU6050 alone. Through direct contact with the ground, they offer real-time information about the surface and potential variations in terrain, as well as the distribution of weight on each foot. As we shall see, this information can also be used to accurately predict pose angles. 
         The orientation was gathered across multiple textures. Varnished wood, smooth concrete, rough concrete and carpet.
-        <br><br>
-        Edge data was gathered by repeatedly placing the sensor over a flat hard surface, where there would always be an edge underneath the sensor. We labelled each of these classes using a straightforward binary code. The output is the classification of the model representing which class is most likely. 
+        </p><p>Edge data was gathered by repeatedly placing the sensor over a flat hard surface, where there would always be an edge underneath the sensor. We labelled each of these classes using a straightforward binary code. The output is the classification of the model representing which class is most likely. 
         We gathered pressure on both a soft material (cushion) and a hard material (wood). The soft material has less defined edges than the wood; the classification model is required to generalise to either material. Other textural properties were seen as irrelevant for this task as if you put the sensor on a slippery or coarse surface, this does not affect the edge reading. 
-        <br><br>
-        Before starting the experiments, we gathered the average of each tactile pad (without contact) over a calibration period of 100 iterations, then subtracted this from the sensor values in the future. This method was only applied to the edge detection model to zero out the inherent noise. We used mean scaling to scale the data for the classification models. 
+        </p><p>Before starting the experiments, we gathered the average of each tactile pad (without contact) over a calibration period of 100 iterations, then subtracted this from the sensor values in the future. This method was only applied to the edge detection model to zero out the inherent noise. We used mean scaling to scale the data for the classification models. 
 
 For orientation, the dataset was segmented into temporal windows of size T frames. Within each window, all sensor readings from that time interval were concatenated and formed a single vector for the model. Each frame represented a single iteration of sensor readings. 
 
-        <h3 class="headerText">Training models</h3>
-        To classify the data gathered we need machine learning models. Tailoring models to accommodate the diversity in gathered data is imperative, recognising that a one-size-fits-all approach falls short  and there are a wide variety of models out there from deep networks with millions of parameters to perceptrons. Specifically, in handling time series data, such as tilt detection, a nuanced strategy is crucial so choosing a model is key. Drawing inspiration from the efficiency exhibited by insects in executing comparable tasks with very low resolution, our objective is to design models that perform well at classifying various tactile tasks, but could also ideally transferred onto the microcontroller devices. This meant deep learning was not an option and smaller neural networks or regression models were preferred. This not only aligns with the resource constraints often faced in robotic systems but also facilitates seamless transferability onto small, low power microcontroller devices. This emphasis on compactness is pivotal for enabling real-time detection capabilities on robots, contributing to their agility and responsiveness in dynamic environments.
-        <br><br>
-        For the orientation data our initial approach involved the application of regression models to map the tactile information onto the tilt data gathered from the accelerometer. The dataset was split to an 80% train size and 20% test size. Using regression we trained a model to take in each of the fourteen sensors on each foot and map it to tilt acceleration values. We chose Ridge regression for its simple implementation. We also used a random forest regression model to compare a model known for being better with noise.  
+        </p><h4>Training models</h4><p>To classify the data gathered we need machine learning models. Tailoring models to accommodate the diversity in gathered data is imperative, recognising that a one-size-fits-all approach falls short  and there are a wide variety of models out there from deep networks with millions of parameters to perceptrons. Specifically, in handling time series data, such as tilt detection, a nuanced strategy is crucial so choosing a model is key. Drawing inspiration from the efficiency exhibited by insects in executing comparable tasks with very low resolution, our objective is to design models that perform well at classifying various tactile tasks, but could also ideally transferred onto the microcontroller devices. This meant deep learning was not an option and smaller neural networks or regression models were preferred. This not only aligns with the resource constraints often faced in robotic systems but also facilitates seamless transferability onto small, low power microcontroller devices. This emphasis on compactness is pivotal for enabling real-time detection capabilities on robots, contributing to their agility and responsiveness in dynamic environments.
+        </p><p>For the orientation data our initial approach involved the application of regression models to map the tactile information onto the tilt data gathered from the accelerometer. The dataset was split to an 80% train size and 20% test size. Using regression we trained a model to take in each of the fourteen sensors on each foot and map it to tilt acceleration values. We chose Ridge regression for its simple implementation. We also used a random forest regression model to compare a model known for being better with noise.  
         Each regression model took in an input of N X T where T is the temporal window and N is the number of sensors (28). This was trained to an output of size three representing the x, y and z accelerations. The ridge regression model used default parameters of alpha at 1. The Random forest regression model used 50 estimators with a squared error criterion metric. 
         Exploring neural models for comparison, in an attempt to improve the performance further, we employed an artificial neural network (ANN). After some preliminary investigation of various architectures and ANN types, we settled on a ANN with an input layer of size N X T in the same format as the regression model input. This is followed by a single layer of size 500  and 50 (based on hyper-parameter searching). Each layer had ReLU activation other than the output layer. Our output layer was size three which represented the acceleration in the x, y and z axis accelerations. Our ANN used a learning rate of 0.01, mean squared error loss metric, stochastic gradient descent optimizer for training, and a standard logistic function transfer function at each node. The model was trained for 2000 epochs on each trial.
         We used the same parameters for an Long-short-term-memory (LSTM) network. This model had two layers and a hidden size of 500 on both layers. ANNs are simpler than LSTMs thus more memory efficient to implement on a Microcontroller device. Though LSTMs are meant for temporal data, making it a better choice for this task. We investigate both to see if we can still yield competitive performance on a simpler neural architecture.  
         We performed a series of experiments to determine the best T values for the models, by training with values over the range 1-50. The regression model would receive the same loss each time so only one trial was conducted for each T size, hence we randomized the starting state and conducted experiments over five trials. The ANN would start from randomly generated weights, we conducted five trials on each T size and averaged the loss. 
 
-        <br><br>
-        For the Edge data, we employed a ridge classification model with alpha as 1 for the classification of tactile data. In addition to the Ridge model, we also used a Random Forest classifier which is better at handling noisy data. The Random forest model used 25 estimators chose arbitrarily. In this case, the pressures across a tactile foot sensor is made up of class representations, making classification a natural choice. The input consisted of a 14-dimensional pressure map for each foot, while the output comprised a binary encoding of the most likely edge classification. The primary objective was to discern the direction of the edge with respect to the foot. Rather than using complex deep learning models that require lots of memory and space, we focused on models that are memory efficient and simple to implement, so that we could deploy them on a small microcontroller device such as a Raspberry Pi Pico. 
+        </p><p>For the Edge data, we employed a ridge classification model with alpha as 1 for the classification of tactile data. In addition to the Ridge model, we also used a Random Forest classifier which is better at handling noisy data. The Random forest model used 25 estimators chose arbitrarily. In this case, the pressures across a tactile foot sensor is made up of class representations, making classification a natural choice. The input consisted of a 14-dimensional pressure map for each foot, while the output comprised a binary encoding of the most likely edge classification. The primary objective was to discern the direction of the edge with respect to the foot. Rather than using complex deep learning models that require lots of memory and space, we focused on models that are memory efficient and simple to implement, so that we could deploy them on a small microcontroller device such as a Raspberry Pi Pico. 
 
-        <h2 class="headerText">Results</h2>
-        To determine the accuracy of the PressTip sensor we tested out our edge classification models to see whether the sensor could determine the relationship between sensor reading and edge direction. The sensor itself demonstrated good sensitivity given its size, discerning the abstract shapes of obstacles it encountered during its movement.
+        </p><h3>Results</h3><p>To determine the accuracy of the PressTip sensor we tested out our edge classification models to see whether the sensor could determine the relationship between sensor reading and edge direction. The sensor itself demonstrated good sensitivity given its size, discerning the abstract shapes of obstacles it encountered during its movement.
 Secondly we investigate the orientation detection which is a continuous temporal scale, making it a harder task than the classification. We were able to determine the orientation of the robot with very low difference between predictions and truth values. We further investigate, using the orientation dataset, the minimal time window a model needs before it loses accuracy and further how the models perform on unseen textures. 
-<h3 class="headerText">Orientation Detection</h3>
-The robot would tilt left and right over its feet, providing a temporal reading of 32 channels. To convert the image data to a vector that could be used in non temporal models such as Ridge regression, Random forest regression, and an ANN, the sensor inputs were concatenated over a window of size <i>T</i> that helped improve performance (partly by smoothing effects of noise). To begin with we chose 60 as our number of frames. We mapped the values of the tactile sensors to the output of the accelerometer, which measures acceleration in a particular direction, which is proportional to tilt.
-<br><br>
-<div class="table-scroll"><table style="border-collapse: collapse; margin: 0 auto;">
+</p><h4>Orientation Detection</h4><p>The robot would tilt left and right over its feet, providing a temporal reading of 32 channels. To convert the image data to a vector that could be used in non temporal models such as Ridge regression, Random forest regression, and an ANN, the sensor inputs were concatenated over a window of size <i>T</i> that helped improve performance (partly by smoothing effects of noise). To begin with we chose 60 as our number of frames. We mapped the values of the tactile sensors to the output of the accelerometer, which measures acceleration in a particular direction, which is proportional to tilt.
+</p><div class="table-scroll"><table style="border-collapse: collapse; margin: 0 auto;">
     <caption style="caption-side: bottom; padding-top: 8px;">
       Results of the models using mean squared error of all axis as a metric for performance.
       Each value rounded to two decimal places.
@@ -115,97 +94,43 @@ The robot would tilt left and right over its feet, providing a temporal reading 
         <td style="border: 1px solid black; padding: 6px;">0.01</td>
       </tr>
     </tbody>
-  </table></div>
-  
-<h3 class="headerText">Edge Detection</h3>
-The ridge regression model average accuracy on the unseen data set was 66.59% and training set 66.9% across the 8 classes. The random forest classifier model achieved a training accuracy of 100% and an accuracy of 98.8% on unseen test data. Random forest models are better at handling noise, which is more prevalent in our dataset.
+  </table></div><h4>Edge Detection</h4><p>The ridge regression model average accuracy on the unseen data set was 66.59% and training set 66.9% across the 8 classes. The random forest classifier model achieved a training accuracy of 100% and an accuracy of 98.8% on unseen test data. Random forest models are better at handling noise, which is more prevalent in our dataset.
 
-<h1 class="headerText" id="simulator">The Simulator</h1>
-Learning to walk on the physical robot is slow, and every fall risks the hardware, so I built a simulator of the biped. It started life in PyBullet, loading a URDF exported from the SolidWorks assembly, and has now been rebuilt as a Python package on top of <a href="https://mujoco.org/">MuJoCo</a> with a <a href="https://gymnasium.farama.org/">Gymnasium</a> environment, so standard reinforcement learning tools can be used with it.
-<br><br><div style="text-align: center;">
-<img style="width:60%;" src="https://raw.githubusercontent.com/shepai/Sim-Biped-Walker/main/docs/simulation.png">
-</div><br>
+</p><h2 id="simulator">The Simulator</h2><p>Learning to walk on the physical robot is slow, and every fall risks the hardware, so I built a simulator of the biped. It started life in PyBullet, loading a URDF exported from the SolidWorks assembly, and has now been rebuilt as a Python package on top of <a href="https://mujoco.org/">MuJoCo</a> with a <a href="https://gymnasium.farama.org/">Gymnasium</a> environment, so standard reinforcement learning tools can be used with it.
+</p><figure class="fig"><img src="https://raw.githubusercontent.com/shepai/Sim-Biped-Walker/main/docs/simulation.png" style="width:60%"/></figure><h4>The robot model</h4><p>The robot has four motors, two per leg. Each hip turns the leg about the vertical axis, and each ankle tilts the foot from side to side. Walking comes from rocking the weight onto one foot with the ankles and then swinging the free foot forward with the hips. The model is generated procedurally from the CAD meshes, with the masses and inertias taken from the CAD export. The motors are modelled as hobby servos: they are given a target angle and have a limited torque, some damping and the inertia of the gearbox, which keeps the simulated motors closer to what the real servos can do.
 
-<h3 class="headerText">The robot model</h3>
-The robot has four motors, two per leg. Each hip turns the leg about the vertical axis, and each ankle tilts the foot from side to side. Walking comes from rocking the weight onto one foot with the ankles and then swinging the free foot forward with the hips. The model is generated procedurally from the CAD meshes, with the masses and inertias taken from the CAD export. The motors are modelled as hobby servos: they are given a target angle and have a limited torque, some damping and the inertia of the gearbox, which keeps the simulated motors closer to what the real servos can do.
+</p><h4>Simulated tactile feet</h4><p>The key feature of the simulator is that the feet can feel the ground, just like the PressTip sensors on the real robot. The flat sole of each foot is covered by a 3×5 grid of thin pads, three across the width of the foot and five from heel to toe. Each pad is the foot's contact surface at that point and has its own MuJoCo touch sensor, which reports the normal force on that pad in newtons. This gives a 30-value pressure map across the two feet at every time step, showing how the robot's weight is spread over each foot as it rocks and steps. The grid size is a parameter, so the layout can be changed to match a different sensor design.
 
-<h3 class="headerText">Simulated tactile feet</h3>
-The key feature of the simulator is that the feet can feel the ground, just like the PressTip sensors on the real robot. The flat sole of each foot is covered by a 3&times;5 grid of thin pads, three across the width of the foot and five from heel to toe. Each pad is the foot's contact surface at that point and has its own MuJoCo touch sensor, which reports the normal force on that pad in newtons. This gives a 30-value pressure map across the two feet at every time step, showing how the robot's weight is spread over each foot as it rocks and steps. The grid size is a parameter, so the layout can be changed to match a different sensor design.
+</p><h4>The environment</h4><p>The Gymnasium environment gives the robot a velocity command at the start of each episode, a forward speed and a turning rate, and rewards it for following that command. There are three versions: walking straight forward, turning on the spot, and a mixed task that combines walking, turning and walking in arcs.
+</p><p>In keeping with the rest of this work, the robot senses the world mainly through its feet. Its observation is the tactile pressure map from both feet together with the four motor positions, stacked over the last few control steps so that the policy can pick up how the pressure changes over time, together with the current command. Unlike many locomotion benchmarks, there is no camera, no body velocity and no IMU in the observation. The motors are controlled 50 times per second.
+</p><p>Optional noise on the tactile and joint readings, and randomisation of the floor friction and body masses each episode, help policies trained in simulation cope with the differences they will meet on the real robot.
 
-<h3 class="headerText">The environment</h3>
-The Gymnasium environment gives the robot a velocity command at the start of each episode, a forward speed and a turning rate, and rewards it for following that command. There are three versions: walking straight forward, turning on the spot, and a mixed task that combines walking, turning and walking in arcs.
-<br><br>
-In keeping with the rest of this work, the robot senses the world mainly through its feet. Its observation is the tactile pressure map from both feet together with the four motor positions, stacked over the last few control steps so that the policy can pick up how the pressure changes over time, together with the current command. Unlike many locomotion benchmarks, there is no camera, no body velocity and no IMU in the observation. The motors are controlled 50 times per second.
-<br><br>
-Optional noise on the tactile and joint readings, and randomisation of the floor friction and body masses each episode, help policies trained in simulation cope with the differences they will meet on the real robot.
+</p><h2 id="gaits">Gaits</h2><h4>Evolved gaits</h4><p>The first approach to gaits used evolutionary algorithms in the PyBullet version of the simulator. Two types of controller were evolved. The first was a sinusoidal pattern generator, in which each motor follows a sine wave and the genotype sets the amplitude, frequency, offset and phase of the hips and ankles. The second was a six-neuron continuous-time recurrent neural network (CTRNN), whose oscillating neuron activity drives the motors, giving a richer central pattern generator.
+</p><p>Controllers were evolved with a microbial genetic algorithm and with hill climbers. In each round of the microbial algorithm, two individuals from the population are compared; the winner's genotype is copied over the loser's and mutated. Several fitness functions were tried. These rewarded the distance travelled along the walking direction and penalised drifting to the side, jerky motion and tilting of the body. Any controller that let the robot fall over was given a large penalty. Gaits were also evolved across a sweep of floor frictions to see how the surface changes the walk that evolution finds.
 
-<h1 class="headerText" id="gaits">Gaits</h1>
-<h3 class="headerText">Evolved gaits</h3>
-The first approach to gaits used evolutionary algorithms in the PyBullet version of the simulator. Two types of controller were evolved. The first was a sinusoidal pattern generator, in which each motor follows a sine wave and the genotype sets the amplitude, frequency, offset and phase of the hips and ankles. The second was a six-neuron continuous-time recurrent neural network (CTRNN), whose oscillating neuron activity drives the motors, giving a richer central pattern generator.
-<br><br>
-Controllers were evolved with a microbial genetic algorithm and with hill climbers. In each round of the microbial algorithm, two individuals from the population are compared; the winner's genotype is copied over the loser's and mutated. Several fitness functions were tried. These rewarded the distance travelled along the walking direction and penalised drifting to the side, jerky motion and tilting of the body. Any controller that let the robot fall over was given a large penalty. Gaits were also evolved across a sweep of floor frictions to see how the surface changes the walk that evolution finds.
-
-<h3 class="headerText">Learning efficient walking and turning</h3>
-The MuJoCo simulator moves from evolving open-loop rhythms to closed-loop policies that react to what the feet feel. The aim is efficient locomotion: following the commanded forward speed and turning rate while using as little energy as possible. The reward is made up of:
-<ul>
+</p><h4>Learning efficient walking and turning</h4><p>The MuJoCo simulator moves from evolving open-loop rhythms to closed-loop policies that react to what the feet feel. The aim is efficient locomotion: following the commanded forward speed and turning rate while using as little energy as possible. The reward is made up of:
+</p><ul>
   <li>a reward for matching the commanded forward speed,</li>
   <li>a reward for matching the commanded turning rate,</li>
   <li>a penalty on the mechanical power used by the servos, which drives the efficiency of the gait,</li>
   <li>smaller penalties for jerky motor commands, drifting sideways and tilting the body,</li>
   <li>a penalty for falling over.</li>
-</ul>
-The environment also reports the cost of transport (the energy used per unit weight per metre travelled), so gaits can be compared by efficiency as well as speed.
-<br><br>
-Two learning algorithms are included, both built on a shared base class that handles training, evaluation, saving and loading, and visualisation, including recording videos of the learned gait:
-<ul>
+</ul><p>The environment also reports the cost of transport (the energy used per unit weight per metre travelled), so gaits can be compared by efficiency as well as speed.
+</p><p>Two learning algorithms are included, both built on a shared base class that handles training, evaluation, saving and loading, and visualisation, including recording videos of the learned gait:
+</p><ul>
   <li><b>PPO</b> (proximal policy optimisation) using Stable-Baselines3, trained over many simulations in parallel.</li>
   <li><b>Evolution strategies</b>, written in plain NumPy. This follows on from the evolved gaits above: a population of perturbed policies is evaluated in parallel, and the policy is moved in the direction of the better ones. It needs no deep learning framework.</li>
-</ul>
-Training and watching a policy is a couple of commands:
-<pre style="background-color:#24292e; color:#f0f0f0; padding:12px; border-radius:6px; overflow-x:auto; text-align:left;">
-pip install -e ".[ppo]"
+</ul><p>Training and watching a policy is a couple of commands:
+</p><pre>pip install -e ".[ppo]"
 python examples/train.py --algo ppo --task mixed --timesteps 3000000
 python examples/visualize.py runs/ppo_mixed/latest --command 0.05 0 --record
-</pre>
-Because the policy's inputs are foot pressures and motor angles, the same signals as on the physical robot, the next step is to bring these gaits back onto the hardware and to study how tactile feedback helps the robot walk on different surfaces and slopes.
+</pre><p>Because the policy's inputs are foot pressures and motor angles, the same signals as on the physical robot, the next step is to bring these gaits back onto the hardware and to study how tactile feedback helps the robot walk on different surfaces and slopes.
 
-<br><br>
-<div align="center"><a href="https://github.com/shepai/Sim-Biped-Walker" target="_blank" style="text-decoration: none;">
-  <button style="
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    padding: 10px 16px;
-    background-color: #24292e;
-    color: white;
-    border: none;
-    border-radius: 6px;
-    font-size: 14px;
-    font-weight: 500;
-    cursor: pointer;
-  ">
-    <!-- GitHub SVG Logo -->
-    <svg height="20" width="20" viewBox="0 0 16 16" fill="white" xmlns="http://www.w3.org/2000/svg">
-      <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38
-      0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13
-      -.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87
-      2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95
-      0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21
-      2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04
-      2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82
-      1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54
-      1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013
-      8.013 0 0016 8c0-4.42-3.58-8-8-8z"/>
-    </svg>
+</p></div>
 
-    See Repo
-  </button>
-</a></div>
-	</div>
-</body>
 <script>
 
 
 </script>
 
-</html>
+</body></html>

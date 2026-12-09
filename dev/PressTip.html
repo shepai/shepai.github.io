@@ -1,114 +1,58 @@
 <!DOCTYPE html>
-<html>
-<head>
-	<meta charset="utf-8">
+<html><head>
+	<meta charset="utf-8"/>
 	<title>PressTip construction | Dexter Shepherd</title>
-	<link rel="stylesheet" type="text/css" href="https://shepai.github.io/style.css">
-	<meta name="viewport" content="width=device-width, initial-scale=1">
-	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
-	<link rel="shortcut icon" href="https://shepai.github.io/assets/test1.ico" type="favicon/ico">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
+	<link href="https://shepai.github.io/style.css" rel="stylesheet" type="text/css"/>
+	<meta content="width=device-width, initial-scale=1" name="viewport"/>
+	<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css" rel="stylesheet"/>
+	<link href="https://shepai.github.io/assets/test1.ico" rel="shortcut icon" type="favicon/ico"/>
+    <link href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css" rel="stylesheet"/>
 </head>
 <body class="backgroundC">
 <div class="topnav">
 <p class="title">Dexter Shepherd</p>
 <div class="topnav-bar">
-	<a class="topnavlogo" href="../index.html"><img src="../assets/eyeT.png" width="50" height="50" alt="Home"></a>
-	<nav class="topnav-links" aria-label="Main">
+	<a class="topnavlogo" href="../index.html"><img alt="Home" height="50" src="../assets/eyeT.png" width="50"/></a>
+	<nav aria-label="Main" class="topnav-links">
 		<a href="../index.html">Home</a>
 		<a href="../index.html#about">About</a>
 		<a href="../publications.html">Publications</a>
 		<a href="../contact.html">Contact</a>
 	</nav>
 	<div class="topnav-social">
-		<a href="https://www.linkedin.com/in/dexter-shepherd-1a4a991b8/" class="fa fa-linkedin" aria-label="LinkedIn"></a>
-		<a href="https://scholar.google.com/citations?hl=en&amp;user=hJSy6CYAAAAJ" class="ai ai-google-scholar" aria-label="Google Scholar"></a>
-		<a href="https://github.com/shepai" class="fa fa-github" aria-label="GitHub"></a>
+		<a aria-label="LinkedIn" class="fa fa-linkedin" href="https://www.linkedin.com/in/dexter-shepherd-1a4a991b8/"></a>
+		<a aria-label="Google Scholar" class="ai ai-google-scholar" href="https://scholar.google.com/citations?hl=en&amp;user=hJSy6CYAAAAJ"></a>
+		<a aria-label="GitHub" class="fa fa-github" href="https://github.com/shepai"></a>
 	</div>
 </div>
 </div>
-<script src="https://shepai.github.io/search.js">
 
-</script>
 	<!-- the main content -->
-	<div class="main">
-        <h1 class="headerText">PressTip construction</h1>
-            Much of this work is published in <a href="https://doi.org/10.3390/s25164971">this paper</a> and my PhD thesis. 
-            <br>
-        This section outlines the development of the PressTip sensor, an electrical multi-modal sensor that works at a much lower resolution than an optical tactile sensor. We discuss various prototypes and the final result which comes in the form of two designs. A tip that matches the size of the optical sensor, and a larger robotic foot. We finally look at initial processing of this sensor and discuss some of the hardware limitations. We initially experimented with force-sensitive resistors embedded in a silicone body to create low-resolution skin sensors with soft compliance. Our first prototype used pre-made force sensors infused in a silicone block. Therefore allowing us to read different pressures across a surface area.
+	<div class="main page-text"><h1>PressTip construction</h1><p class="lead">Much of this work is published in <a href="https://doi.org/10.3390/s25164971">this paper</a> and my PhD thesis. 
+            </p><p class="button-row"><a class="link-button" href="https://github.com/shepai/TactileSensor" target="_blank"><i aria-hidden="true" class="fa fa-github"></i> Code on GitHub</a>
+</p><p>This section outlines the development of the PressTip sensor, an electrical multi-modal sensor that works at a much lower resolution than an optical tactile sensor. We discuss various prototypes and the final result which comes in the form of two designs. A tip that matches the size of the optical sensor, and a larger robotic foot. We finally look at initial processing of this sensor and discuss some of the hardware limitations. We initially experimented with force-sensitive resistors embedded in a silicone body to create low-resolution skin sensors with soft compliance. Our first prototype used pre-made force sensors infused in a silicone block. Therefore allowing us to read different pressures across a surface area.
         The flat surfaces of the sensors had to be bent to fit into the silicone, which lead to inconsistent readings. Furthermore, the silicone would not fuse to the pressure sensor strips, which meant some were not physically constrained enough. 
         We attempted to update the design in a larger surface area of contact body, with only sensors fused within high contact areas. This was the sides of the feet. 
-        <br>
-        <div align="center"align="center">
-            <img class="imageCircle2" width="100px" height="100px" src="https://raw.githubusercontent.com/shepai/shepai.github.io/refs/heads/master/assets/development/vibFoot.jpeg">
-            <img class="imageCircle2" width="100px" height="100px" src="https://raw.githubusercontent.com/shepai/shepai.github.io/refs/heads/master/assets/development/pro-yfEtXKLL.jpeg">
-        </div>
-        <br>
-        The prototypes did demonstrate reactional readings to stimuli showing us that infused force sensors showed further promise. However, aside from the inconsistency issues, there were a large number of wires in the prototypes. When these wires were moved it could disrupt signals coming from the sensor. This added too much noise, therefore we developed these prototypes into a PCB that combined force and vibration sensing. 
-        <br>
-        We developed the PressTip, a novel sensor combining multiple aspects of electrical tactile sensing. By using different combinations of the accelerometer, piezoelectric and pressure signals available from the PressTip, we can effectively provide different kinds of electrical sensors in our comparative study. The PressTip has a vibration-sensitive piezoelectric sensor, 3-axis accelerometers and an array of 15 force sensors on the bottom side of the PCB.
+        </p><figure class="fig"><div class="image-row"><img class="imageCircle2" height="100px" src="https://raw.githubusercontent.com/shepai/shepai.github.io/refs/heads/master/assets/development/vibFoot.jpeg" width="100px"/><img class="imageCircle2" height="100px" src="https://raw.githubusercontent.com/shepai/shepai.github.io/refs/heads/master/assets/development/pro-yfEtXKLL.jpeg" width="100px"/></div></figure><p>The prototypes did demonstrate reactional readings to stimuli showing us that infused force sensors showed further promise. However, aside from the inconsistency issues, there were a large number of wires in the prototypes. When these wires were moved it could disrupt signals coming from the sensor. This added too much noise, therefore we developed these prototypes into a PCB that combined force and vibration sensing. 
+        </p><p>We developed the PressTip, a novel sensor combining multiple aspects of electrical tactile sensing. By using different combinations of the accelerometer, piezoelectric and pressure signals available from the PressTip, we can effectively provide different kinds of electrical sensors in our comparative study. The PressTip has a vibration-sensitive piezoelectric sensor, 3-axis accelerometers and an array of 15 force sensors on the bottom side of the PCB.
 
 Piezoelectric sensors detect vibrations and mechanical strain using the piezoresistive effect, where a material’s electrical resistance changes under mechanical stress. These sensors typically feature a piezoresistive material (often silicon) bonded to a flexible substrate. Vibrations deform the material, altering its resistance, which is then converted into a proportional electrical signal.
-<br>
-Accelerometers measure vibration by detecting changes in acceleration. They contain a mass suspended by a spring inside a casing. Vibration causes the mass to move, deforming the spring and generating an electrical signal proportional to the acceleration. Due to their compact size and high sensitivity, accelerometers are widely used across electronics, machinery, and vehicles.
-<br>
-The force sensors were constructed using a conductive material (velostat) which changes resistance based on force, these are the black squares seen in figure. Previous work showed that these force sensors are useful for a range of classification tasks, including under-foot edge detection. However, after performing preliminary experiments, we discovered that the information from the force sensor array was not suited to the texture classification task addressed in later chapters. Overlaid is a silicone pad taken from a pack of door pads. It was the perfect fit and very cheap. 
+</p><p>Accelerometers measure vibration by detecting changes in acceleration. They contain a mass suspended by a spring inside a casing. Vibration causes the mass to move, deforming the spring and generating an electrical signal proportional to the acceleration. Due to their compact size and high sensitivity, accelerometers are widely used across electronics, machinery, and vehicles.
+</p><p>The force sensors were constructed using a conductive material (velostat) which changes resistance based on force, these are the black squares seen in figure. Previous work showed that these force sensors are useful for a range of classification tasks, including under-foot edge detection. However, after performing preliminary experiments, we discovered that the information from the force sensor array was not suited to the texture classification task addressed in later chapters. Overlaid is a silicone pad taken from a pack of door pads. It was the perfect fit and very cheap. 
 	
-<div align="center"align="center">
-    <img class="imageCircle2" width="100px" height="100px" src="https://raw.githubusercontent.com/shepai/shepai.github.io/refs/heads/master/assets/development/presstip.jpeg">
-    <img class="imageCircle2" width="100px" height="100px" src="https://raw.githubusercontent.com/shepai/shepai.github.io/refs/heads/master/assets/development/presstip (copy).jpeg">
-</div>
-<br>
-Along with the rounded PressTip, we constructed a larger foot sensor. We designed and printed a PCB with 14 tactile pads. The tactile pads were approximately 15mm X 15mm split by a thin gap vertically through the middle.   One side of the pad is connected to the positive supply of the board. 
+</p><figure class="fig"><div class="image-row"><img class="imageCircle2" height="100px" src="https://raw.githubusercontent.com/shepai/shepai.github.io/refs/heads/master/assets/development/presstip.jpeg" width="100px"/><img class="imageCircle2" height="100px" src="https://raw.githubusercontent.com/shepai/shepai.github.io/refs/heads/master/assets/development/presstip (copy).jpeg" width="100px"/></div></figure><p>Along with the rounded PressTip, we constructed a larger foot sensor. We designed and printed a PCB with 14 tactile pads. The tactile pads were approximately 15mm X 15mm split by a thin gap vertically through the middle.   One side of the pad is connected to the positive supply of the board. 
 The sensor we present in this paper is on a hard base to cover the foot of a simple bipedal robot. 
-<br>
-Limitations of this sensor is the size and I2C buses involved. Each presstip has two ADS7830I working on different I2C buses. These buses can have their channels changed using two binary address inputs to the ADS7830I, thus 4 on one device. This adds a constraint on how many physical pads we could have across a sensor. To go to a higher resolution (more pads) we would need to deploy more sensors on one board. Assuming that the sensors can all fit on the board, this means we can only have a total of 32 pads. 
+</p><p>Limitations of this sensor is the size and I2C buses involved. Each presstip has two ADS7830I working on different I2C buses. These buses can have their channels changed using two binary address inputs to the ADS7830I, thus 4 on one device. This adds a constraint on how many physical pads we could have across a sensor. To go to a higher resolution (more pads) we would need to deploy more sensors on one board. Assuming that the sensors can all fit on the board, this means we can only have a total of 32 pads. 
 
 But is this higher resolution required? Can we use lower resolutions and still be able to infer information about the robots state. 
 Even for the larger tactile foot that uses a digital selection method for analogue reading (CD4067), we are limited to a number of pins. it still requires four digital pins to select the analogue channel. This is not a significant issue if you are using an Arduino Mega with 54 digital pins and 15 analogue pins, however it still increases the amount of wires going to feet, causing more complexity 
-<br>
-<div align="center"align="center">
-    <img class="imageCircle2" width="100px" height="100px" src="https://raw.githubusercontent.com/shepai/shepai.github.io/refs/heads/master/assets/development/schematicFoot.png">
-   </div>
+</p><figure class="fig"><img class="imageCircle2" height="100px" src="https://raw.githubusercontent.com/shepai/shepai.github.io/refs/heads/master/assets/development/schematicFoot.png" width="100px"/></figure></div>
 
-<br><br>
-<div align="center"><a href="https://github.com/shepai/TactileSensor" target="_blank" style="text-decoration: none;">
-    <button style="
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 10px 16px;
-      background-color: #24292e;
-      color: white;
-      border: none;
-      border-radius: 6px;
-      font-size: 14px;
-      font-weight: 500;
-      cursor: pointer;
-    ">
-      <!-- GitHub SVG Logo -->
-      <svg height="20" width="20" viewBox="0 0 16 16" fill="white" xmlns="http://www.w3.org/2000/svg">
-        <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38
-        0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13
-        -.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87
-        2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95
-        0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21
-        2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04
-        2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82
-        1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54
-        1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013
-        8.013 0 0016 8c0-4.42-3.58-8-8-8z"/>
-      </svg>
-  
-      See Repo
-    </button>
-  </a></div>
-      </div>
-</div>
-</body>
+
 <script>
 
 
 </script>
 
-</html>
+
+</body></html>
