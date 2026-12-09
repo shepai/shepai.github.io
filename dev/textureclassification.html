@@ -1,7 +1,8 @@
 <!DOCTYPE html>
 <html>
 <head>
-	<title>SHEP AI</title>
+	<meta charset="utf-8">
+	<title>Texture classification | Dexter Shepherd</title>
 	<link rel="stylesheet" type="text/css" href="https://shepai.github.io/style.css">
 	<meta name="viewport" content="width=device-width, initial-scale=1">
 	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
@@ -10,29 +11,28 @@
 </head>
 <body class="backgroundC">
 <div class="topnav">
-<p class="title" align="center">Dexter Shepherd</p>
-<a align="left" class="topnavlogo"><img src="https://shepai.github.io/assets/eyeT.png" width="50px" height="50px"></a>
-<a class="topnavleft" href="https://shepai.github.io/index.html">Home</a>
-<a class="topnavleft" href="https://shepai.github.io/index.html#about">About</a>
-<a class="topnavleft" href="https://shepai.github.io/downloads.html">Downloads</a>
-<a class="topnavleft" href="https://shepai.github.io/contact.html">Contact</a><br>
-<!-- <a align="right" href="https://www.facebook.com/SHEP-AI-101118428133298/" class="fa fa-facebook"></a>
-<a align="right" href="https://twitter.com/ai_shep" class="fa fa-twitter"></a>
-<a align="right" href="https://www.instagram.com/shep.ai/" class="fa fa-instagram"></a>
-<a align="right" href="https://www.youtube.com/channel/UCQr_MHaJ53feVK19lDKDxCQ?view_as=subscriber" class="fa fa-youtube"></a> -->
-<a align="right" href="https://www.linkedin.com/in/dexter-shepherd-1a4a991b8/" class="fa fa-linkedin"></a>
-<a align="right" href="https://scholar.google.com/citations?hl=en&user=hJSy6CYAAAAJ" class="ai ai-google-scholar ai-2x"></a>
-<a align="right" href="https://github.com/shepai" class="fa fa-github"></a>
-<a class="topnavright" class="search-container"><input id="searchbar" type="text" placeholder="Search.." name="search"></a>
-<a href="#" class="topnavright"><i onclick="search()" class="icon fa fa-search"></i></a>
+<p class="title">Dexter Shepherd</p>
+<div class="topnav-bar">
+	<a class="topnavlogo" href="../index.html"><img src="../assets/eyeT.png" width="50" height="50" alt="Home"></a>
+	<nav class="topnav-links" aria-label="Main">
+		<a href="../index.html">Home</a>
+		<a href="../index.html#about">About</a>
+		<a href="../publications.html">Publications</a>
+		<a href="../contact.html">Contact</a>
+	</nav>
+	<div class="topnav-social">
+		<a href="https://www.linkedin.com/in/dexter-shepherd-1a4a991b8/" class="fa fa-linkedin" aria-label="LinkedIn"></a>
+		<a href="https://scholar.google.com/citations?hl=en&amp;user=hJSy6CYAAAAJ" class="ai ai-google-scholar" aria-label="Google Scholar"></a>
+		<a href="https://github.com/shepai" class="fa fa-github" aria-label="GitHub"></a>
+	</div>
+</div>
+</div>
 <script src="https://shepai.github.io/search.js">
 
 </script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-
 <script src="https://cdn.jsdelivr.net/npm/three@0.128/examples/js/loaders/STLLoader.js"></script>
 <script src="https://shepai.github.io//tex-mml-chtml.js"></script>
-</div>
 	<!-- the main content -->
 	<div class="main">
 		<h1 class="headerText">Texture classification</h1>
@@ -52,7 +52,7 @@
 		Each axis is driven by a stepper motor:
 		<br><br>
 		<div align="center">
-		<table border="1" style="border-collapse: collapse; text-align: center;">
+		<div class="table-scroll"><table border="1" style="border-collapse: collapse; text-align: center;">
 		  <caption><strong>Table:</strong> The rig's axes.</caption>
 		  <thead>
 			<tr><th>Axis</th><th>What moves</th></tr>
@@ -63,7 +63,7 @@
 			<tr><td>z</td><td>the sensor, up and down onto the sample</td></tr>
 			<tr><td>a (tilt)</td><td>the angle of the plate</td></tr>
 		  </tbody>
-		</table>
+		</table></div>
 		</div>
 		<br>
 		A Raspberry Pi Pico runs the motors through two Adafruit stepper motor boards on an I2C bus. Limit switches on the axes let the rig home itself: each axis is driven until its switch is pressed, giving a fixed reference position to count steps from. This also clears any steps a motor may have missed. A force-sensing pad from our <a href="https://github.com/shepai/TactileSensor">tactile sensor work</a> can sit on top of the plate, recording the force on the sample as an extra label gathered automatically during each recording.
@@ -114,7 +114,7 @@
 
 		<h3 class="headerText">The simulated rig</h3>
 		The simulated TacTip is a soft skin made of linked nodes with markers on its inside, mounted on the same three axes as the real rig, above the same 3D-printed texture blocks (29.3 × 30 × 7 mm). The simulator gives several readings of the sensor, any of which can be chosen as an input in the gym:
-		<table border="1" style="border-collapse: collapse; text-align: center;">
+		<div class="table-scroll"><table border="1" style="border-collapse: collapse; text-align: center;">
 		  <caption><strong>Table:</strong> Readings of the simulated TacTip.</caption>
 		  <thead><tr><th>Reading</th><th>What it is</th></tr></thead>
 		  <tbody>
@@ -123,7 +123,7 @@
 			<tr><td>Depth image</td><td>How far the inside of the skin is from a camera in the tip, as the real depth camera measures it</td></tr>
 			<tr><td>Real TacTip (learned)</td><td>The simulated reading passed through a learned mapping, giving what the real sensor would show</td></tr>
 		  </tbody>
-		</table>
+		</table></div>
 		<br>
 
 		<h3 class="headerText">Calibrating the real rig to the simulated one</h3>
@@ -170,7 +170,7 @@
 
 		<strong>The marker map.</strong> On the re-simulated session, a small network maps the 71 simulated markers' movement to the 132 real pins' movement, and back. It was tested on whole motions held out from training.
 		<br><br>
-		<table border="1" style="border-collapse: collapse; text-align: center;">
+		<div class="table-scroll"><table border="1" style="border-collapse: collapse; text-align: center;">
 		  <caption><strong>Table:</strong> Results on motions held out from training. The score is the error relative to always guessing the average: 1 is no better than guessing, 0 is perfect.</caption>
 		  <thead><tr><th>Approach</th><th>Sim &#8594; real</th><th>Real &#8594; sim</th><th>Notes</th></tr></thead>
 		  <tbody>
@@ -179,7 +179,7 @@
 			<tr><td>Markers, small network</td><td><b>0.42</b></td><td>0.74</td><td>Pins off by 0.62 px (pins are 12.5 px apart) and 0.29 mm in depth</td></tr>
 			<tr><td>Contact depth images (below)</td><td>0.67</td><td><b>0.42</b></td><td>Real image (Sobel edges) &#8596; Tactile Gym 2.0-style contact depth</td></tr>
 		  </tbody>
-		</table>
+		</table></div>
 		<br>
 
 		<div align="center" style="margin:14px 0;"><img src="https://raw.githubusercontent.com/shepai/shepai.github.io/refs/heads/master/assets/sim2real/pins_measured_vs_predicted.png" style="max-width:100%;width:900px;" alt="A held-out press"><br><span style="font-size:0.9em;"><strong>Figure:</strong> A held-out press. Left: how the real pins actually moved. Right: how the marker map predicted they would move, from the simulated sensor alone.</span></div>
@@ -266,7 +266,7 @@ Perhaps understandably, most papers on tactile sensing for texture classificatio
 	The TacTip employing the new marker morphology performs slightly worse than with the original marker morphology, but is still very accurate. Overall, the best performing sensor is the silicone-filled TacTip, particularly in combination with CNN or LSTM classifiers. While SVM classifiers performed well, they took much longer to train than the other methods.
 	</p>
 	<div align="center">
-	<table border="1" style="border-collapse: collapse; text-align: center;">
+	<div class="table-scroll"><table border="1" style="border-collapse: collapse; text-align: center;">
 	  <caption>
 		<strong>Table 1:</strong> Results of the comparative texture classification experiments using the TacTip (TT), with standard silicone tip (Sil), and the new morphology (NM), and the various PressTip (PT) configurations – piezoelectric denoted by P and accelerometer by A. The table shows the average accuracy for training and unseen test data across 20 trials, along with the maximum and standard deviation (std) of the results. Results for the optical sensors are for full image resolution. Additionally included are results for the TacTip using point prediction as a preprocessing step (PP), using the silicone tip with 133 markers.
 	  </caption>
@@ -310,7 +310,7 @@ Perhaps understandably, most papers on tactile sensing for texture classificatio
 		<tr><td>PT A</td><td>LSTM</td><td>38.53%</td><td>42.1%</td><td>2.6</td><td>42%</td></tr>
 		<tr><td>PT A&amp;P</td><td>LSTM</td><td>85.5%</td><td>90%</td><td>0.67</td><td>86.5%</td></tr>
 	  </tbody>
-	</table>
+	</table></div>
 </div>
 
 		<h2 class="headerText">Friction Prediction</h2>
@@ -334,7 +334,7 @@ Perhaps understandably, most papers on tactile sensing for texture classificatio
 			The LSTM and CNN classifiers both used hidden layers of 350 nodes. The neural models had one output node and were trained with the Adam optimizer with a learning rate of 0.001. The results are shown in Table 1. The Random Forest was the highest performing model.
 			</p>
 			<div align="center">
-			<table border="1" style="border-collapse: collapse; text-align: center;">
+			<div class="table-scroll"><table border="1" style="border-collapse: collapse; text-align: center;">
 			  <caption>
 				<strong>Table 1:</strong> Model Performance Across Different Sensors (averaged over 20 trials)
 			  </caption>
@@ -355,11 +355,11 @@ Perhaps understandably, most papers on tactile sensing for texture classificatio
 				<tr><td>Random Forest</td><td>Electrical</td><td>0.0030</td><td>0.0003</td></tr>
 				<tr><td>Random Forest</td><td>Optical</td><td>0.0002</td><td>0.0000</td></tr>
 			  </tbody>
-			</table>
+			</table></div>
 			</div>
 			<br>
 			<div align="center">
-			<table border="1" style="border-collapse: collapse; text-align: center;">
+			<div class="table-scroll"><table border="1" style="border-collapse: collapse; text-align: center;">
 			  <caption>
 				<strong>Table 2:</strong> Friction prediction results showing mean squared error (MSE) between actual values and Random Forest regression model (RFR) predictions on the test data. Piezoelectric sensors are denoted as Piez and accelerometers as Acc. Results for the TacTip were gathered using the original image size. Each model was trialled 10 times.
 			  </caption>
@@ -377,7 +377,7 @@ Perhaps understandably, most papers on tactile sensing for texture classificatio
 				<tr><td>Acc &amp; Piez</td><td>RFR</td><td>0.018</td><td>0.021</td></tr>
 				<tr><td>TacTip</td><td>RFR</td><td>0.0043</td><td>0.0049</td></tr>
 			  </tbody>
-			</table>
+			</table></div>
 </div>
 
 <h2>Morphology Experiments</h2>
@@ -397,7 +397,7 @@ We used a Convolutional neural network (CNN) we adopted a network with hidden la
 We used Saliancy maps to analyse what was going on inside the CNNs to help distinguish useful features. Saliency maps are a technique for visualizing which parts of an input most influence a model’s prediction, effectively highlighting the pixels where small changes would cause the largest change in the output. In our implementation, we first prepared and normalised the input images, enabled gradient tracking, and ran them through the trained model to obtain the predicted class. We then performed a backward pass on the output corresponding to that predicted class, which gave us the gradient of the class score with respect to each input pixel. Taking the absolute value of these gradients produced a saliency tensor showing pixel-level importance. Finally, we collapsed the channels, visualized the resulting 2D saliency map with a heat-map, revealing which parts of the tactile image the model relied on most strongly for its decision.
 <br><br>
 <figure>
-    <table id="morphology-accuracy">
+    <div class="table-scroll"><table id="morphology-accuracy">
         <thead>
             <tr>
                 <th>Morphology</th>
@@ -450,7 +450,7 @@ We used Saliancy maps to analyse what was going on inside the CNNs to help disti
                 <td>0.003</td>
             </tr>
         </tbody>
-    </table>
+    </table></div>
 
     <figcaption>
         Model average Accuracy by Morphology. All these models were averaged over 20 trials.

@@ -389,7 +389,11 @@ window.onload = function(){
 
     let toc = document.getElementById("table-of-contents");
 
-    let headings = document.querySelectorAll("h2, h3, h4");
+    if(!toc){ return; }
+
+    // skip the "Contents" heading itself
+    let headings = Array.from(document.querySelectorAll(".main h2, .main h3, .main h4"))
+        .filter(function(h){ return !toc.contains(h); });
 
     let rootList = document.createElement("ul");
 

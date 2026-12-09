@@ -1,7 +1,8 @@
 <!DOCTYPE html>
 <html>
 <head>
-	<title>SHEP AI</title>
+	<meta charset="utf-8">
+	<title>GA self learning robot | Dexter Shepherd</title>
 	<link rel="stylesheet" type="text/css" href="https://shepai.github.io/style.css">
 	<meta name="viewport" content="width=device-width, initial-scale=1">
 	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
@@ -10,27 +11,25 @@
 </head>
 <body class="backgroundC">
 <div class="topnav">
-<p class="title" align="center">Dexter Shepherd</p>
-<a align="left" class="topnavlogo"><img src="https://shepai.github.io/assets/eyeT.png" width="50px" height="50px"></a>
-<a class="topnavleft" href="https://shepai.github.io/index.html">Home</a>
-<a class="topnavleft" href="https://shepai.github.io/index.html#about">About</a>
-<a class="topnavleft" href="https://shepai.github.io/downloads.html">Downloads</a>
-<a class="topnavleft" href="https://shepai.github.io/contact.html">Contact</a><br>
-
-<!-- <a align="right" href="https://www.facebook.com/SHEP-AI-101118428133298/" class="fa fa-facebook"></a>
-<a align="right" href="https://twitter.com/ai_shep" class="fa fa-twitter"></a>
-<a align="right" href="https://www.instagram.com/shep.ai/" class="fa fa-instagram"></a>
-<a align="right" href="https://www.youtube.com/channel/UCQr_MHaJ53feVK19lDKDxCQ?view_as=subscriber" class="fa fa-youtube"></a> -->
-<a align="right" href="https://www.linkedin.com/in/dexter-shepherd-1a4a991b8/" class="fa fa-linkedin"></a>
-<a align="right" href="https://scholar.google.com/citations?hl=en&user=hJSy6CYAAAAJ" class="ai ai-google-scholar ai-2x"></a>
-<a align="right" href="https://github.com/shepai" class="fa fa-github"></a>
-<a class="topnavright" class="search-container"><input id="searchbar" type="text" placeholder="Search.." name="search"></a>
-<a href="#" class="topnavright"><i onclick="search()" class="icon fa fa-search"></i></a>
+<p class="title">Dexter Shepherd</p>
+<div class="topnav-bar">
+	<a class="topnavlogo" href="../index.html"><img src="../assets/eyeT.png" width="50" height="50" alt="Home"></a>
+	<nav class="topnav-links" aria-label="Main">
+		<a href="../index.html">Home</a>
+		<a href="../index.html#about">About</a>
+		<a href="../publications.html">Publications</a>
+		<a href="../contact.html">Contact</a>
+	</nav>
+	<div class="topnav-social">
+		<a href="https://www.linkedin.com/in/dexter-shepherd-1a4a991b8/" class="fa fa-linkedin" aria-label="LinkedIn"></a>
+		<a href="https://scholar.google.com/citations?hl=en&amp;user=hJSy6CYAAAAJ" class="ai ai-google-scholar" aria-label="Google Scholar"></a>
+		<a href="https://github.com/shepai" class="fa fa-github" aria-label="GitHub"></a>
+	</div>
+</div>
+</div>
 <script src="https://shepai.github.io/search.js">
 
 </script>
-
-</div>
 	<!-- the main content -->
 	<div class="main">
 	<div align="center" class="iconPage">
@@ -38,7 +37,7 @@
 		</div>
 	<h1 class="headerText">GA self learning robot</h1>
 		<hr class="break">
-	<h3 class="contentText">
+	<div class="contentText">
 	The following are extracts of the paper I am writing. For implementation please see the <a href="https://shepai.github.io/tutorials.html">tutorials</a> page.
 	<br><br>
 		One of difficulties in robotics and nature is walking. There are countless videos of young children falling over on the internet.
@@ -76,9 +75,9 @@ This algorithm may not be the quickest, and is likely to find sub-optimal soluti
 It will be better for size capacity and run well on a micro-controller.
 <br>
 <br>
-</h3>
+</div>
 <h4>Results</h4>
-<h3 class="contentText">
+<div class="contentText">
 The experiment resulted in the robot falling over, but learning. It was tested using a mutation rate of 3, and a mutation rate of 1. We found that the mutation rate of 1 led to a more stable walking pattern. The bot did learn to take small steps. The final recorded experiment used 18 generations and a mutation rate of 1.
 
 <a href="https://www.youtube.com/watch?v=MM1W35kvx5c">Here is a link to a speed run of the robot walking and improving its walk. It starts off with a randomized sequence. </a>
@@ -91,7 +90,7 @@ The experiment resulted in the robot falling over, but learning. It was tested u
 The y-axis shows the measure of fitness by the advancement of the robot in millimeters. From the graph we see fitness peaked at advancing 28mm. By the end, some less fit mutations occurred resulting in the final mutation only advancing 20mm.
 
 
-	</h3>
+	</div>
 </div>
 </body>
 <script>

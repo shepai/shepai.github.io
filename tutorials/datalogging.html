@@ -2,7 +2,8 @@
 <!DOCTYPE html>
 <html>
 <head>
-	<title>SHEP AI</title>
+	<meta charset="utf-8">
+	<title>Datalogging device | Dexter Shepherd</title>
 	<link rel="stylesheet" type="text/css" href="https://shepai.github.io/style.css">
 	<meta name="viewport" content="width=device-width, initial-scale=1">
 	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
@@ -11,27 +12,25 @@
 </head>
 <body class="backgroundC">
 <div class="topnav">
-<p class="title" align="center">Dexter Shepherd</p>
-<a align="left" class="topnavlogo"><img src="https://shepai.github.io/assets/eyeT.png" width="50px" height="50px"></a>
-<a class="topnavleft" href="https://shepai.github.io/index.html">Home</a>
-<a class="topnavleft" href="https://shepai.github.io/index.html#about">About</a>
-<a class="topnavleft" href="https://shepai.github.io/downloads.html">Downloads</a>
-<a class="topnavleft" href="https://shepai.github.io/contact.html">Contact</a><br>
-
-<!-- <a align="right" href="https://www.facebook.com/SHEP-AI-101118428133298/" class="fa fa-facebook"></a>
-<a align="right" href="https://twitter.com/ai_shep" class="fa fa-twitter"></a>
-<a align="right" href="https://www.instagram.com/shep.ai/" class="fa fa-instagram"></a>
-<a align="right" href="https://www.youtube.com/channel/UCQr_MHaJ53feVK19lDKDxCQ?view_as=subscriber" class="fa fa-youtube"></a> -->
-<a align="right" href="https://www.linkedin.com/in/dexter-shepherd-1a4a991b8/" class="fa fa-linkedin"></a>
-<a align="right" href="https://scholar.google.com/citations?hl=en&user=hJSy6CYAAAAJ" class="ai ai-google-scholar ai-2x"></a>
-<a align="right" href="https://github.com/shepai" class="fa fa-github"></a>
-<a class="topnavright" class="search-container"><input id="searchbar" type="text" placeholder="Searchhttps://github.com/shepai/datalogger_education/" name="search"></a>
-<a href="#" class="topnavright"><i onclick="search()" class="icon fa fa-search"></i></a>
+<p class="title">Dexter Shepherd</p>
+<div class="topnav-bar">
+	<a class="topnavlogo" href="../index.html"><img src="../assets/eyeT.png" width="50" height="50" alt="Home"></a>
+	<nav class="topnav-links" aria-label="Main">
+		<a href="../index.html">Home</a>
+		<a href="../index.html#about">About</a>
+		<a href="../publications.html">Publications</a>
+		<a href="../contact.html">Contact</a>
+	</nav>
+	<div class="topnav-social">
+		<a href="https://www.linkedin.com/in/dexter-shepherd-1a4a991b8/" class="fa fa-linkedin" aria-label="LinkedIn"></a>
+		<a href="https://scholar.google.com/citations?hl=en&amp;user=hJSy6CYAAAAJ" class="ai ai-google-scholar" aria-label="Google Scholar"></a>
+		<a href="https://github.com/shepai" class="fa fa-github" aria-label="GitHub"></a>
+	</div>
+</div>
+</div>
 <script src="https://shepai.github.io/search.js">
 
 </script>
-
-</div>
 	<!-- the main content -->
 	<div class="main">
 		<h1 class="headerText">Datalogging device</h1>
@@ -140,7 +139,7 @@ use a power bank and gather your dataset manually. Ideally in datalogging for la
   <img src="https://raw.githubusercontent.com/shepai/datalogger_education/refs/heads/main/Assets/Screenshot from 2026-02-06 17-15-32.png" width="70%">
 </div>
 
-<table>
+<div class="table-scroll"><table>
 <tr><th>SD Pin</th><th>Pico Pin</th></tr>
 <tr><td>MOSI</td><td>GP3</td></tr>
 <tr><td>MISO</td><td>GP4</td></tr>
@@ -148,7 +147,7 @@ use a power bank and gather your dataset manually. Ideally in datalogging for la
 <tr><td>5V/3.3</td><td>See table below</td></tr>
 <tr><td>SCK</td><td>GP2</td></tr>
 <tr><td>CS</td><td>GP1</td></tr>
-</table>
+</table></div>
 
 <p>Different SD readers may have different power requirements:</p>
 
@@ -175,13 +174,13 @@ to gather human movement datasets.
   <img src="https://raw.githubusercontent.com/shepai/datalogger_education/refs/heads/main/Assets/MPU6050-Gyroscope-Accelerometer-Raspberry-Pi-Pico.png" width="30%" style="transform: rotate(90deg);">
 </div>
 
-<table>
+<div class="table-scroll"><table>
 <tr><th>MPU6050 Pin</th><th>Pico Pin</th></tr>
 <tr><td>GND</td><td>GND</td></tr>
 <tr><td>VCC</td><td>3.3</td></tr>
 <tr><td>SDA</td><td>GP20</td></tr>
 <tr><td>SCL</td><td>GP21</td></tr>
-</table>
+</table></div>
 
 <h3>Push button</h3>
 

@@ -26,7 +26,7 @@ const SITE_DATA = {
     },
     {
       "year": 2026,
-      "type": "dataset",
+      "type": "Dataset",
       "title": "Multi-Robot Tactile Dataset From 3D-Printable Texture Benchmark",
       "authors": "Contributors: Mateus Nazario Coelho, Frederico Martins de Sousa, Dexter Shepherd, Andrew Philippides, Thiago Eustaquio Alves de Oliveira, Vinicius Prado da Fonseca",
       "venue": "Mendeley Data",
@@ -154,6 +154,19 @@ const SITE_DATA = {
   "events": [
     {
       "year": 2026,
+      "event": "Brighton Astro",
+      "city": "Brighton",
+      "country": "United Kingdom",
+      "role": "Public talk on robotics for hazardous environments",
+      "links": [
+        {
+          "label": "Slides (PowerPoint)",
+          "url": "downloads/presentation/brighton astro.pptx"
+        }
+      ]
+    },
+    {
+      "year": 2026,
       "event": "ICRA",
       "city": "Vienna",
       "country": "Austria",
@@ -169,6 +182,10 @@ const SITE_DATA = {
         {
           "label": "Extended abstract (PDF)",
           "url": "downloads/Robosoft_extended_abstract (3).pdf"
+        },
+        {
+          "label": "Slides (PowerPoint, 47 MB)",
+          "url": "downloads/presentation/09_EA80_SHEPHERD.pptx"
         }
       ]
     },
@@ -192,7 +209,13 @@ const SITE_DATA = {
       "country": "Egypt",
       "role": "Oral presentation",
       "award": "Best Presenter Award",
-      "doi": "10.1109/AIRC61399.2024.10671677"
+      "doi": "10.1109/AIRC61399.2024.10671677",
+      "links": [
+        {
+          "label": "Slides (PowerPoint, 55 MB)",
+          "url": "downloads/presentation/Versatility of Low-Resolution Tactile Sensing for.pptx"
+        }
+      ]
     },
     {
       "year": 2023,
@@ -241,6 +264,10 @@ const SITE_DATA = {
         {
           "label": "Paper (PDF)",
           "url": "downloads/Bio_Inspired_Paper (1).pdf"
+        },
+        {
+          "label": "Slides (PowerPoint, 20 MB)",
+          "url": "downloads/presentation/Bio-Inspired Navigation on Varied Terrain.pptx"
         }
       ]
     }

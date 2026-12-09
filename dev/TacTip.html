@@ -1,7 +1,8 @@
 <!DOCTYPE html>
 <html>
 <head>
-	<title>SHEP AI</title>
+	<meta charset="utf-8">
+	<title>TacTip construction | Dexter Shepherd</title>
 	<link rel="stylesheet" type="text/css" href="https://shepai.github.io/style.css">
 	<meta name="viewport" content="width=device-width, initial-scale=1">
 	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
@@ -11,30 +12,28 @@
 </head>
 <body class="backgroundC">
 <div class="topnav">
-<p class="title" align="center">Dexter Shepherd</p>
-<a align="left" class="topnavlogo"><img src="https://shepai.github.io/assets/eyeT.png" width="50px" height="50px"></a>
-<a class="topnavleft" href="https://shepai.github.io/index.html">Home</a>
-<a class="topnavleft" href="https://shepai.github.io/index.html#about">About</a>
-<a class="topnavleft" href="https://shepai.github.io/downloads.html">Downloads</a>
-<a class="topnavleft" href="https://shepai.github.io/contact.html">Contact</a><br>
-<!-- <a align="right" href="https://www.facebook.com/SHEP-AI-101118428133298/" class="fa fa-facebook"></a>
-<a align="right" href="https://twitter.com/ai_shep" class="fa fa-twitter"></a>
-<a align="right" href="https://www.instagram.com/shep.ai/" class="fa fa-instagram"></a>
-<a align="right" href="https://www.youtube.com/channel/UCQr_MHaJ53feVK19lDKDxCQ?view_as=subscriber" class="fa fa-youtube"></a> -->
-<a align="right" href="https://www.linkedin.com/in/dexter-shepherd-1a4a991b8/" class="fa fa-linkedin"></a>
-<a align="right" href="https://scholar.google.com/citations?hl=en&user=hJSy6CYAAAAJ" class="ai ai-google-scholar ai-2x"></a>
-<a align="right" href="https://github.com/shepai" class="fa fa-github"></a>
-<a class="topnavright" class="search-container"><input id="searchbar" type="text" placeholder="Search.." name="search"></a>
-<a href="#" class="topnavright"><i onclick="search()" class="icon fa fa-search"></i></a>
+<p class="title">Dexter Shepherd</p>
+<div class="topnav-bar">
+	<a class="topnavlogo" href="../index.html"><img src="../assets/eyeT.png" width="50" height="50" alt="Home"></a>
+	<nav class="topnav-links" aria-label="Main">
+		<a href="../index.html">Home</a>
+		<a href="../index.html#about">About</a>
+		<a href="../publications.html">Publications</a>
+		<a href="../contact.html">Contact</a>
+	</nav>
+	<div class="topnav-social">
+		<a href="https://www.linkedin.com/in/dexter-shepherd-1a4a991b8/" class="fa fa-linkedin" aria-label="LinkedIn"></a>
+		<a href="https://scholar.google.com/citations?hl=en&amp;user=hJSy6CYAAAAJ" class="ai ai-google-scholar" aria-label="Google Scholar"></a>
+		<a href="https://github.com/shepai" class="fa fa-github" aria-label="GitHub"></a>
+	</div>
+</div>
+</div>
 <script src="https://shepai.github.io/search.js">
 
 </script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-
 <script src="https://cdn.jsdelivr.net/npm/three@0.128/examples/js/loaders/STLLoader.js"></script>
 <script src="https://shepai.github.io//tex-mml-chtml.js"></script>
-
-</div>
 	<!-- the main content -->
 	<div class="main">
         <h1 class="headerText">TacTip construction</h1>
@@ -137,7 +136,7 @@ We labelled and trained a regression model to predict the location of optical ma
     Images were converted to greyscale as a preprocessing step, and a Sobel filter was applied to highlight the markers and reduce noise <cite>yergibay2024nusense</cite>. Results of this experiment are shown in Table 1.
     </p>
     <div align="center">
-    <table border="1" style="border-collapse: collapse; text-align: center;">
+    <div class="table-scroll"><table border="1" style="border-collapse: collapse; text-align: center;">
       <caption><strong>Table 1:</strong> Comparison of regression models where test and training accuracy is averaged over 20 trials using the normalized accuracy metric and standard deviation.</caption>
       <thead>
         <tr>
@@ -167,7 +166,7 @@ We labelled and trained a regression model to predict the location of optical ma
           <td>1.55%</td>
         </tr>
       </tbody>
-    </table>
+    </table></div>
 </div>
     <p>
     The Ridge regression model performed the best out of the three models. We suspect some of the issues may stem from the large dimensionality of the input data, which also caused some of the models to take hours to train. We therefore employed Principal Component Analysis (PCA) to reduce the high-dimensional image data to 150 components. This smaller dataset was then passed into the models.
@@ -177,7 +176,7 @@ We labelled and trained a regression model to predict the location of optical ma
     Results of this experiment are shown in Table 2. This approach led to increased accuracy for the RFR model, but little difference in test accuracy for the other models.
     </p>
     <div align="center">
-    <table border="1" style="border-collapse: collapse; text-align: center;">
+    <div class="table-scroll"><table border="1" style="border-collapse: collapse; text-align: center;">
       <caption><strong>Table 2:</strong> Comparison of regression models with PCA applied to the image data. Testing and training accuracy are averaged over 20 trials using the normalized accuracy metric and standard deviation.</caption>
       <thead>
         <tr>
@@ -207,7 +206,7 @@ We labelled and trained a regression model to predict the location of optical ma
           <td>1.13%</td>
         </tr>
       </tbody>
-    </table>
+    </table></div>
 </div>
     <p>
     Although the regression models show strong accuracy in point prediction, it raises questions as to whether this dimensionality reduction step provides benefits for classification tasks. There is an additional processing layer from image to point extraction. Furthermore, slight prediction errors may impact the accuracy of subsequent classification tasks.

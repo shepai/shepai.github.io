@@ -2,7 +2,8 @@
 <!DOCTYPE html>
 <html>
 <head>
-	<title>SHEP AI</title>
+	<meta charset="utf-8">
+	<title>GA self learning robot | Dexter Shepherd</title>
 	<link rel="stylesheet" type="text/css" href="https://shepai.github.io/style.css">
 	<meta name="viewport" content="width=device-width, initial-scale=1">
 	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
@@ -11,27 +12,25 @@
 </head>
 <body class="backgroundC">
 <div class="topnav">
-<p class="title" align="center">Dexter Shepherd</p>
-<a align="left" class="topnavlogo"><img src="https://shepai.github.io/assets/eyeT.png" width="50px" height="50px"></a>
-<a class="topnavleft" href="https://shepai.github.io/index.html">Home</a>
-<a class="topnavleft" href="https://shepai.github.io/index.html#about">About</a>
-<a class="topnavleft" href="https://shepai.github.io/downloads.html">Downloads</a>
-<a class="topnavleft" href="https://shepai.github.io/contact.html">Contact</a><br>
-
-<!-- <a align="right" href="https://www.facebook.com/SHEP-AI-101118428133298/" class="fa fa-facebook"></a>
-<a align="right" href="https://twitter.com/ai_shep" class="fa fa-twitter"></a>
-<a align="right" href="https://www.instagram.com/shep.ai/" class="fa fa-instagram"></a>
-<a align="right" href="https://www.youtube.com/channel/UCQr_MHaJ53feVK19lDKDxCQ?view_as=subscriber" class="fa fa-youtube"></a> -->
-<a align="right" href="https://www.linkedin.com/in/dexter-shepherd-1a4a991b8/" class="fa fa-linkedin"></a>
-<a align="right" href="https://scholar.google.com/citations?hl=en&user=hJSy6CYAAAAJ" class="ai ai-google-scholar ai-2x"></a>
-<a align="right" href="https://github.com/shepai" class="fa fa-github"></a>
-<a class="topnavright" class="search-container"><input id="searchbar" type="text" placeholder="Search.." name="search"></a>
-<a href="#" class="topnavright"><i onclick="search()" class="icon fa fa-search"></i></a>
+<p class="title">Dexter Shepherd</p>
+<div class="topnav-bar">
+	<a class="topnavlogo" href="../index.html"><img src="../assets/eyeT.png" width="50" height="50" alt="Home"></a>
+	<nav class="topnav-links" aria-label="Main">
+		<a href="../index.html">Home</a>
+		<a href="../index.html#about">About</a>
+		<a href="../publications.html">Publications</a>
+		<a href="../contact.html">Contact</a>
+	</nav>
+	<div class="topnav-social">
+		<a href="https://www.linkedin.com/in/dexter-shepherd-1a4a991b8/" class="fa fa-linkedin" aria-label="LinkedIn"></a>
+		<a href="https://scholar.google.com/citations?hl=en&amp;user=hJSy6CYAAAAJ" class="ai ai-google-scholar" aria-label="Google Scholar"></a>
+		<a href="https://github.com/shepai" class="fa fa-github" aria-label="GitHub"></a>
+	</div>
+</div>
+</div>
 <script src="https://shepai.github.io/search.js">
 
 </script>
-
-</div>
 	<!-- the main content -->
 	<div class="main">
 		<h1 class="headerText">GA self learning robot</h1>
@@ -40,15 +39,15 @@
     <h2>Contents</h2>
 </div>
 		<h2 class="headerText">Overview</h2>
-		<h3 class="contentText">
+		<div class="contentText">
 		In this tutorial we will explore genetic algorithms in robotics and how to make a robot learn to walk.
 		There are several hardware choices you can make with this, as the aim is for the robot to learn.
 		I have used the Bob the Biped chassis as it is simple and cheap.
 
 
-		</h3>
+		</div>
 		<h2 class="headerText">Implementation</h2>
-		<h3 class="contentText">
+		<div class="contentText">
 		To implement this, I used 4 AAA batteries to provide enough current to each of the micro servos. Of course, this will depend on your servos and the amount. A good way to think about it is the maximum draw of your servos multiplied by the number of servos. This is for a worst-case scenario that all servos are drawing from the battery. With the MG996R servos the maximum is 900ma and having a spider biped of 8 servos will require a battery of minimum 7200ma (8*900). We aren’t using anything near that with 4 micro servos.
 <br><br>
 The biped used the feather M0 from Adafruit, 8-channel servo controller from Adafruit and an ultrasound sensor. All screwed into each other and a small bit of glue.
@@ -70,7 +69,7 @@ You can find out more about the algorithm <a href="https://shepai.github.io/Gene
 		<h2 class="headerText">Appendix</h2>
 		<h3 class="contentText">
 			<a href="https://shepai.github.io/downloads/main.py"> Download code </a>
-		</h3>
+		</div>
 		<h3 class="contentText">
 			<a href="https://shepai.github.io/downloads/robot_walking_code.py"> Download alternative code </a>
 		</h3>
