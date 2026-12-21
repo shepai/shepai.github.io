@@ -27,8 +27,21 @@ const SITE_DATA = {
     {
       "year": 2026,
       "type": "Dataset",
+      "title": "TacTip images and depth point clouds of printed texture dataset",
+      "authors": "Shepherd D., Herzig N., Husbands P., et al.",
+      "venue": "Figshare",
+      "links": [
+        {
+          "label": "dataset",
+          "url": "https://doi.org/10.25377/sussex.34691403"
+        }
+      ]
+    },
+    {
+      "year": 2026,
+      "type": "Dataset",
       "title": "Multi-Robot Tactile Dataset From 3D-Printable Texture Benchmark",
-      "authors": "Contributors: Mateus Nazario Coelho, Frederico Martins de Sousa, Dexter Shepherd, Andrew Philippides, Thiago Eustaquio Alves de Oliveira, Vinicius Prado da Fonseca",
+      "authors": "Contributors: Mateus Nazario Coelho., Frederico Martins de Sousa., Dexter Shepherd., et al.",
       "venue": "Mendeley Data",
       "links": [
         {
