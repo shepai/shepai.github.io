@@ -115,6 +115,11 @@
   /* ---- modes ---- */
   #mode { font-size: 14px; padding: 5px 8px; }
   .tier { font-size: 12px; color: var(--muted); white-space: nowrap; }
+  .chip small { color: var(--muted); margin-left: 4px; }
+  .chip.failed { border-color: var(--err); }
+  .modetag.working { color: var(--accent); border-color: var(--accent); animation: pulse 1.6s ease-in-out infinite; }
+  @keyframes pulse { 50% { opacity: .45; } }
+  .reconnect { font-size: 13px; color: var(--muted); margin: 4px 0 0; }
   .tier.warn { color: var(--err); }
   .modetag { font-size: 11px; color: var(--muted); border: 1px solid var(--line); border-radius: 6px; padding: 0 5px; flex: none; }
   .renders { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; margin: 10px 0 4px; }
@@ -413,6 +418,7 @@
   (() => {
     const h = new URLSearchParams(location.hash.slice(1));
     let used = false;
+    if (h.get("chat")) { window.__openChat = h.get("chat"); used = true; }
     if (REMOTE && h.get("connect")) { try { const a = parseAddress(h.get("connect")); useServer(a.base, a.key); used = true; } catch {} }
     else if (!REMOTE && h.get("key")) { local.set("ponder-token", h.get("key")); used = true; }
     if (used) history.replaceState(null, "", location.pathname + location.search);
@@ -732,7 +738,8 @@
       if (g !== group) { group = g; const h = document.createElement("div"); h.className = "group"; h.textContent = g; nav.appendChild(h); }
       const item = document.createElement("div");
       item.className = "chatitem" + (c.id === chatId ? " active" : "");
-      const tag = c.mode && c.mode !== defaultMode && modeById[c.mode] ? `<span class="modetag">${esc(modeById[c.mode].name)}</span>` : "";
+      const tag = (runningChats.has(c.id) ? `<span class="modetag working" title="SHEP is still working on this">working…</span>` : "") +
+        (c.mode && c.mode !== defaultMode && modeById[c.mode] ? `<span class="modetag">${esc(modeById[c.mode].name)}</span>` : "");
       item.innerHTML = `<span class="t" title="${esc(c.title)}">${esc(c.title)}</span>${tag}` +
         `<button type="button" title="Rename" data-act="rename">✎</button><button type="button" title="Delete" data-act="delete">✕</button>`;
       item.onclick = async (e) => {
@@ -941,7 +948,13 @@
     if (info.auth && !local.get("ponder-token")) { needKey("This address has no key. Paste the whole address, including the #key=… part."); return false; }
     try { await api("api/chats"); } catch { return false; }
     showEmpty();
-    loadSettings(); loadChats();
+    loadSettings(); await loadChats();
+    hasJobs = !!info.jobs; pushServer = !!info.push;
+    uploadsOn = !!info.uploads; maxFileMB = info.max_upload_mb || 5;
+    const wanted = window.__openChat; window.__openChat = null;
+    if (wanted) await openChat(wanted);
+    resumeRunning(wanted);
+    if (notifyOn && pushOn) enablePush(true);
     return true;
   }
 
@@ -981,40 +994,156 @@
   start();
 
   // ---------- notifications ----------
+  // Pages can only show notifications while they're running, and phones pause pages you switch
+  // away from, so SHEP's server sends them instead (Web Push), through a service worker.
   const canNotify = "Notification" in window && window.isSecureContext;
+  const canPush = canNotify && "serviceWorker" in navigator && "PushManager" in window;
+  let swReg = null, hasJobs = false, pushServer = false;
   let notifyOn = canNotify && local.get("shep-notify") === "1" && Notification.permission === "granted";
+  let pushOn = local.get("shep-push") === "1";
+  if (canPush) navigator.serviceWorker.register("shep-sw.js").then(r => { swReg = r; }).catch(() => {});
   function paintBell() {
     $("bell").textContent = notifyOn ? "🔔" : "🔕";
     $("bell").classList.toggle("on", notifyOn);
     $("bell").title = !canNotify ? "This browser can't show notifications here"
-      : notifyOn ? "You'll get a notification when an answer is ready (click to turn off)"
+      : notifyOn ? (pushOn ? "You'll get a notification when an answer is ready, even with this page closed (click to turn off)"
+                           : "You'll get a notification when an answer is ready while this page is open (click to turn off)")
       : "Notify me when an answer is ready";
   }
   paintBell();
+  const keyBytes = (b64) => {
+    const s = atob(b64.replace(/-/g, "+").replace(/_/g, "/") + "===".slice((b64.length + 3) % 4));
+    return Uint8Array.from(s, c => c.charCodeAt(0));
+  };
+  const sameKey = (buf, bytes) => { if (!buf) return false; const a = new Uint8Array(buf); return a.length === bytes.length && a.every((v, i) => v === bytes[i]); };
+  async function enablePush(quiet) {
+    if (!canPush || !pushServer) return false;
+    try {
+      const info = await api("api/push/key");
+      if (!info.available) return false;
+      const reg = swReg || await navigator.serviceWorker.ready;
+      const key = keyBytes(info.key);
+      let sub = await reg.pushManager.getSubscription();
+      if (sub && !sameKey(sub.options && sub.options.applicationServerKey, key)) { await sub.unsubscribe(); sub = null; }
+      sub = sub || await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: key });
+      await api("api/push/subscribe", { method: "POST", body: JSON.stringify({
+        subscription: sub.toJSON(), page: location.origin + location.pathname, icon: new URL(LOGO, location.href).href }) });
+      pushOn = true; local.set("shep-push", "1");
+      if (!quiet) await api("api/push/test", { method: "POST", body: JSON.stringify({ endpoint: sub.endpoint }) });
+      return true;
+    } catch (e) {
+      if (!quiet) alertInline(`Couldn't set up notifications from your SHEP server (${e.message || e}). You'll still get them while this page is open.`);
+      return false;
+    }
+  }
+  async function disablePush() {
+    try {
+      const reg = swReg || await navigator.serviceWorker.ready;
+      const sub = await reg.pushManager.getSubscription();
+      if (sub) { await api("api/push/unsubscribe", { method: "POST", body: JSON.stringify({ endpoint: sub.endpoint }) }).catch(() => {}); await sub.unsubscribe(); }
+    } catch {}
+    pushOn = false; local.set("shep-push", "");
+  }
   $("bell").onclick = async () => {
     if (!canNotify) return alertInline("Notifications need a secure page (https:// or http://localhost) in a browser that supports them.");
-    if (notifyOn) { notifyOn = false; local.set("shep-notify", ""); return paintBell(); }
+    if (notifyOn) { notifyOn = false; local.set("shep-notify", ""); await disablePush(); return paintBell(); }
     const perm = Notification.permission === "default" ? await Notification.requestPermission() : Notification.permission;
     if (perm !== "granted") { alertInline("Notifications are blocked for this site. Allow them in the browser's site settings (the icon left of the address)."); return; }
-    notifyOn = true; local.set("shep-notify", "1"); paintBell();
-    try { new Notification(`${botName} notifications are on`, { body: "You'll hear from me when an answer is ready.", icon: LOGO, silent: true }); } catch {}
+    notifyOn = true; local.set("shep-notify", "1");
+    const pushed = await enablePush(false);
+    paintBell();
+    if (!pushed) {
+      if (canPush && !pushServer) alertInline(`Notifications are on while this page is open. To get them with the page closed too, run  pip install cryptography  where ${botName} runs and restart it.`);
+      showNote(`${botName} notifications are on`, "You'll hear from me when an answer is ready.");
+    }
   };
+  async function showNote(title, body, id) {
+    const opts = { body: body.slice(0, 180), icon: LOGO, tag: id || "shep", data: { chat_id: id, page: location.origin + location.pathname } };
+    try {
+      const reg = swReg || (canPush ? await navigator.serviceWorker.getRegistration() : null);
+      if (reg) return reg.showNotification(title, opts);      // works on Android too
+      const n = new Notification(title, opts);
+      n.onclick = () => { window.focus(); n.close(); if (id && id !== chatId) openChat(id); };
+    } catch {}
+  }
   let unseen = 0;
   const baseTitle = () => botName;
   window.addEventListener("focus", () => { unseen = 0; document.title = baseTitle(); });
   function announce(title, body, id) {
     const away = document.hidden || !document.hasFocus();
     if (away) { unseen++; document.title = `(${unseen}) ${title}`; }
-    if (!notifyOn || !away) return;
-    try {
-      const n = new Notification(title, { body: body.slice(0, 180), icon: LOGO, tag: id || undefined });
-      n.onclick = () => { window.focus(); n.close(); if (id && id !== chatId) openChat(id); };
-    } catch {}
+    if (!notifyOn || !away || pushOn) return;    // with push on, the server sends it
+    showNote(title, body, id);
   }
+  if (canPush) navigator.serviceWorker.addEventListener("message", (e) => {
+    const m = e.data || {};
+    if (m.type === "open-chat" && m.chat_id && !busy) openChat(m.chat_id).then(() => resumeRunning(m.chat_id));
+    if (m.type === "shep-push") loadChats();
+  });
   const plain = (s) => String(s || "").replace(/```[\s\S]*?```/g, "[code]").replace(/[#*_`>\[\]]/g, "").replace(/\s+/g, " ").trim();
 
-  // ---------- lost connection: the run carries on and is saved, so wait for it ----------
+  // ---------- picking a running answer back up (refresh, tab switch, dropped connection) ----------
   const sleep = (ms) => new Promise(r => setTimeout(r, ms));
+  const visible = () => new Promise(r => { if (!document.hidden) return r(); const f = () => { if (!document.hidden) { document.removeEventListener("visibilitychange", f); r(); } }; document.addEventListener("visibilitychange", f); });
+  let runningChats = new Set();
+  let following = null;          // the answer view being streamed or resumed right now
+  async function refreshRunning() {
+    if (!hasJobs) return [];
+    let jobs = [];
+    try { jobs = await api("api/jobs"); } catch { return []; }
+    const running = jobs.filter(j => !j.done);
+    const before = [...runningChats].join();
+    runningChats = new Set(running.map(j => j.chat_id));
+    if ([...runningChats].join() !== before) loadChats();
+    return jobs;
+  }
+  async function resumeRunning(prefer) {
+    const jobs = await refreshRunning();
+    if (busy || following) return;
+    const running = jobs.filter(j => !j.done);
+    const job = running.find(j => j.chat_id === (prefer || chatId)) || (!prefer && !chatId ? running[0] : null);
+    if (!job) return;
+    if (chatId !== job.chat_id) await openChat(job.chat_id);
+    $("empty")?.remove();
+    renderUser(job.question, job.attachments || []);
+    const ctx = newView(job.question);
+    ctx.jobId = job.id;
+    ctx.bubble.innerHTML = `<div class="status">Picking up where ${esc(botName)} is: ${esc(job.last || "working…")}</div>`;
+    setBusy(true);
+    await resume(ctx);
+  }
+  async function resume(ctx) {
+    following = ctx;
+    let wait = 1000;
+    try {
+      for (let tries = 0; tries < 400 && !ctx.finished; tries++) {
+        await visible();                               // phones pause hidden pages: wait until we're back
+        try {
+          const resp = await net(`api/jobs/${encodeURIComponent(ctx.jobId)}/events?from=${ctx.seen}`, { headers: headers() });
+          if (resp.status === 404) { following = null; setBusy(false); return waitForAnswer(chatId, ctx.question, ctx.b); }
+          if (!resp.ok) throw new TypeError(`HTTP ${resp.status}`);
+          ctx.note?.remove(); ctx.note = null;
+          wait = 1000;
+          await follow(resp, ctx);
+        } catch (e) {
+          if (!(e instanceof TypeError)) throw e;
+        }
+        if (ctx.finished) break;
+        if (!ctx.note) { ctx.note = document.createElement("div"); ctx.note.className = "reconnect"; ctx.b.appendChild(ctx.note); }
+        ctx.note.textContent = `Reconnecting… ${botName} carries on working meanwhile.`;
+        await sleep(wait);
+        wait = Math.min(wait * 2, 15000);
+      }
+    } catch (e) {
+      ctx.bubble.innerHTML = `<div class="error">${esc(e.message || String(e))}</div>`;
+    } finally {
+      ctx.note?.remove();
+      if (following === ctx) following = null;
+      setBusy(false);
+      refreshRunning();
+    }
+  }
+  document.addEventListener("visibilitychange", () => { if (!document.hidden && !busy) resumeRunning(); else if (!document.hidden) refreshRunning(); });
   const answered = (chat, question) => {
     const m = chat.messages, n = m.length;
     return n >= 2 && m[n - 1].role === "assistant" && m[n - 2].role === "user" && m[n - 2].content === question;
@@ -1043,40 +1172,75 @@
 
   // ---------- attachments ----------
   const SKIP = /(^|\/)(\.[^/]*|node_modules|__pycache__|venv|dist|build)(\/|$)/;
-  const BINARY = /\.(png|jpe?g|gif|bmp|ico|webp|mp3|wav|mp4|mov|avi|zip|gz|tar|7z|rar|exe|dll|so|bin|pyc|o|stl|3mf|step|stp|obj|glb|npy|npz|pt|pth|onnx|h5|pkl|db|sqlite|woff2?|ttf|otf)$/i;
-  const MAX_TOTAL = 25e6, MAX_FILE = 5e6, MAX_COUNT = 200;
-  let attachments = [];   // [{name, file}]
+  const BINARY = /\.(gif|bmp|ico|webp|heic|heif|mp3|wav|mp4|mov|avi|zip|gz|tar|7z|rar|exe|dll|so|bin|pyc|o|3mf|step|stp|obj|glb|npy|npz|pt|pth|onnx|h5|pkl|db|sqlite|woff2?|ttf|otf)$/i;
+  const PICTURE = /\.(png|jpe?g|stl)$/i;    // kept as files: pictures and 3D models for 3D design mode
+  const MAX_COUNT = 200;
+  let uploadsOn = false, maxFileMB = 5;     // set from the server's /api/info
+  const maxFile = () => (uploadsOn ? maxFileMB : 5) * 1e6;
+  const maxTotal = () => uploadsOn ? 2e9 : 25e6;
+  let attachments = [];   // [{name, file, state: "uploading" | "ready" | "failed", id, promise, error}]
 
   function renderChips() {
     const box = $("chips");
     box.innerHTML = "";
     if (attachments.length > 6) {
       const total = attachments.reduce((n, a) => n + a.file.size, 0);
+      const busyUp = attachments.filter(a => a.state === "uploading").length;
       const c = document.createElement("span");
       c.className = "chip";
-      c.innerHTML = `<span>${attachments.length} files · ${fmtSize(total)}</span><button type="button" title="Remove all">×</button>`;
-      c.querySelector("button").onclick = () => { attachments = []; renderChips(); };
+      c.innerHTML = `<span>${attachments.length} files · ${fmtSize(total)}${busyUp ? ` · uploading ${busyUp}…` : ""}</span><button type="button" title="Remove all">×</button>`;
+      c.querySelector("button").onclick = () => { attachments.forEach(forget); attachments = []; renderChips(); };
       box.appendChild(c);
       return;
     }
     attachments.forEach((a, i) => {
       const c = document.createElement("span");
-      c.className = "chip";
-      c.innerHTML = `<span title="${esc(a.name)}">${esc(a.name)}</span><button type="button" title="Remove">×</button>`;
-      c.querySelector("button").onclick = () => { attachments.splice(i, 1); renderChips(); };
+      c.className = "chip" + (a.state === "failed" ? " failed" : "");
+      const mark = a.state === "uploading" ? "⏳ " : a.state === "failed" ? "⚠ " : "";
+      const info = a.state === "uploading" ? "uploading…" : a.state === "failed" ? (a.error || "upload failed") : fmtSize(a.file.size);
+      c.innerHTML = `<span title="${esc(a.name)} · ${esc(info)}">${mark}${esc(a.name)} <small>${esc(info)}</small></span><button type="button" title="Remove">×</button>`;
+      c.querySelector("button").onclick = () => { forget(a); attachments.splice(i, 1); renderChips(); };
       box.appendChild(c);
     });
   }
+  // Each file goes to the SHEP PC as soon as it's attached (into a temporary folder there), so big
+  // files don't have to squeeze into the question itself. Older servers get them with the question.
+  async function upload(a) {
+    try {
+      const resp = await net("api/uploads", { method: "POST", body: a.file,
+        headers: { ...headers(false), "Content-Type": "application/octet-stream", "X-File-Name": encodeURIComponent(a.name) } });
+      const data = await resp.json().catch(() => ({}));
+      if (!resp.ok) throw new Error(data.error || `HTTP ${resp.status}`);
+      a.id = data.id; a.state = "ready";
+    } catch (e) {
+      a.state = "failed"; a.error = e instanceof TypeError ? "couldn't reach SHEP" : (e.message || String(e));
+    }
+    renderChips();
+  }
+  function forget(a) {
+    if (a.id) net(`api/uploads/${encodeURIComponent(a.id)}`, { method: "DELETE", headers: headers(false) }).catch(() => {});
+  }
   function addFiles(list) {
-    let skipped = 0;
+    const skipped = { type: [], big: [], other: 0 };
     for (const f of list) {
       const name = f.webkitRelativePath || f.name;
-      if (SKIP.test(name) || BINARY.test(name) || f.size > MAX_FILE || attachments.length >= MAX_COUNT) { skipped++; continue; }
-      if (!attachments.some(a => a.name === name)) attachments.push({ name, file: f });
+      if (SKIP.test(name) || attachments.length >= MAX_COUNT) { skipped.other++; continue; }
+      if (BINARY.test(name) || (!uploadsOn && PICTURE.test(name))) { skipped.type.push(f.name); continue; }
+      if (f.size > maxFile()) { skipped.big.push(f.name); continue; }
+      if (attachments.some(a => a.name === name)) continue;
+      const a = { name, file: f, state: uploadsOn ? "uploading" : "ready" };
+      attachments.push(a);
+      if (uploadsOn) a.promise = upload(a);
     }
     const total = attachments.reduce((n, a) => n + a.file.size, 0);
-    if (total > MAX_TOTAL) { attachments = []; alertInline("Those files add up to more than 25 MB. Try a smaller folder."); }
-    else if (skipped) alertInline(`Skipped ${skipped} file${skipped > 1 ? "s" : ""} (images, binaries, hidden folders or over 5 MB).`);
+    if (total > maxTotal()) { attachments.forEach(forget); attachments = []; alertInline(`Those files add up to more than ${fmtSize(maxTotal())}. Try fewer at once.`); }
+    const notes = [];
+    if (skipped.type.length) notes.push(`${skipped.type.slice(0, 3).join(", ")}${skipped.type.length > 3 ? "…" : ""}: ` +
+      (uploadsOn ? "that kind of file can't be read. Pictures need to be PNG or JPEG." : "this SHEP is too old for pictures and models: update it."));
+    if (skipped.big.length) notes.push(`${skipped.big.slice(0, 3).join(", ")}: over ${Math.round(maxFile() / 1e6)} MB` +
+      (uploadsOn ? " (raise it with shep serve --max-upload-mb)" : ""));
+    if (skipped.other) notes.push(`${skipped.other} hidden or system file${skipped.other > 1 ? "s" : ""}`);
+    if (notes.length) alertInline("Skipped " + notes.join("; ") + ".");
     renderChips();
   }
   function alertInline(msg) {
@@ -1101,29 +1265,116 @@
   document.addEventListener("drop", (e) => { e.preventDefault(); if (e.dataTransfer?.files?.length) addFiles(e.dataTransfer.files); });
 
   // ---------- ask ----------
-  async function ask(question) {
-    setBusy(true);
-    const sending = attachments;
-    attachments = [];
-    renderChips();
-    renderUser(question, sending.map(s => s.name));
-
+  function newView(question) {
     const b = addMessage("bot");
     const bubble = b.querySelector(".bubble");
     bubble.innerHTML = `<div class="status">Thinking…</div>`;
     const steps = document.createElement("details");
     steps.className = "steps";
     steps.innerHTML = `<summary>How I worked this out</summary><ol></ol>`;
-    const stepList = steps.querySelector("ol");
-    let streamed = false, lost = null;
     scrollDown();
-
+    return { b, bubble, steps, stepList: steps.querySelector("ol"), question, live: null, seen: 0,
+             finished: false, jobId: null, note: null, warned: new Set() };
+  }
+  function handle(ctx, ev) {
+    const { b, bubble, steps, stepList, question } = ctx;
+    if (ev.type === "ping") return;
+    ctx.seen++;
+    if (ev.type === "chat") {
+      ctx.jobId = ev.job_id || ctx.jobId;
+      if (chatId !== ev.chat_id) { chatId = ev.chat_id; $("chattitle").textContent = question.slice(0, 60); }
+      runningChats.add(ev.chat_id);
+      loadChats();
+    } else if (ev.type === "queued") {
+      bubble.innerHTML = `<div class="status">Waiting for ${ev.position} other question${ev.position > 1 ? "s" : ""} to finish…</div>`;
+    } else if (ev.type === "progress") {
+      if (ctx.live) ctx.live.status.textContent = ev.message;
+      else bubble.innerHTML = `<div class="status">${esc(ev.message)}</div>`;
+      const li = document.createElement("li");
+      const tm = typeof ev.t === "number" ? `<span class="tm">${ev.t.toFixed(1)}s</span> ` : "";
+      li.innerHTML = `${tm}${esc(ev.stage)}: ${esc(ev.message)}`;
+      stepList.appendChild(li);
+      if (ev.stage === "models" && !ctx.warned.has(ev.message)) {
+        ctx.warned.add(ev.message);
+        const w = document.createElement("div"); w.className = "warnline"; w.textContent = ev.message; b.appendChild(w);
+      }
+    } else if (ev.type === "token") {
+      if (!ctx.live) {
+        ctx.live = { text: "", status: document.createElement("div"), queued: false };
+        ctx.live.status.className = "livestatus";
+        bubble.innerHTML = "";
+        b.insertBefore(ctx.live.status, bubble.nextSibling);
+      }
+      const L = ctx.live;
+      L.text = ev.reset ? ev.text : L.text + ev.text;
+      if (!L.queued) {
+        L.queued = true;
+        requestAnimationFrame(() => { L.queued = false; if (ctx.live !== L) return; bubble.innerHTML = markdown(L.text, b.id); scrollDown(); });
+      }
+      return;
+    } else if (ev.type === "result") {
+      ctx.finished = true;
+      if (ctx.live) { ctx.live.status.remove(); ctx.live = null; }
+      bubble.innerHTML = markdown(ev.answer, b.id);
+      renderSources(b, ev.sources);
+      renderOutFiles(b, ev.files, ev.files_id, ev.file_problems);
+      renderBib(b, ev.bibtex);
+      steps.querySelector("summary").textContent = `How I worked this out · ${ev.effort} effort · ${fmtTook(ev.elapsed)}`;
+      if (stepList.children.length) b.appendChild(steps);
+      runningChats.delete(ev.chat_id || chatId);
+      announce(`${botName} has answered`, `${question}\n${plain(ev.answer)}`, ev.chat_id || chatId);
+      loadChats();
+    } else if (ev.type === "error") {
+      ctx.finished = true;
+      if (ctx.live) { ctx.live.status.remove(); ctx.live = null; }
+      bubble.innerHTML = `<div class="error">${esc(ev.message)}</div>`;
+      if (stepList.children.length) b.appendChild(steps);
+      runningChats.delete(chatId);
+      announce(`${botName} hit a problem`, ev.message, chatId);
+      loadChats();
+    }
+    scrollDown();
+  }
+  async function follow(resp, ctx) {
+    const reader = resp.body.getReader();
+    const decoder = new TextDecoder();
+    let buf = "", done = false;
+    while (!done) {
+      const chunk = await reader.read();
+      done = chunk.done;
+      buf += decoder.decode(chunk.value || new Uint8Array(), { stream: !done });
+      let nl;
+      while ((nl = buf.indexOf("\n")) >= 0) {
+        const line = buf.slice(0, nl).trim();
+        buf = buf.slice(nl + 1);
+        if (line) handle(ctx, JSON.parse(line));
+      }
+    }
+    if (!ctx.finished) throw new TypeError("The connection closed before an answer arrived.");
+  }
+  async function ask(question) {
+    setBusy(true);
+    const sending = attachments;
+    attachments = [];
+    renderChips();
+    renderUser(question, sending.map(s => s.name));
+    const ctx = newView(question);
+    following = ctx;
+    let lost = false;
     try {
-      if (sending.length) bubble.innerHTML = `<div class="status">Uploading ${sending.length} file${sending.length > 1 ? "s" : ""}…</div>`;
-      const files = await Promise.all(sending.map(async s => ({ name: s.name, data: await toB64(s.file) })));
+      if (sending.some(s => s.state === "uploading")) {
+        ctx.bubble.innerHTML = `<div class="status">Finishing the upload…</div>`;
+        await Promise.all(sending.map(s => s.promise));
+      }
+      const failed = sending.filter(s => s.state === "failed");
+      if (failed.length) throw new Error(`Couldn't upload ${failed.map(s => s.name).join(", ")}: ${failed[0].error}. Attach ${failed.length > 1 ? "them" : "it"} again.`);
+      const uploaded = sending.filter(s => s.id).map(s => s.id);
+      const inline = sending.filter(s => !s.id);
+      if (inline.length) ctx.bubble.innerHTML = `<div class="status">Uploading ${inline.length} file${inline.length > 1 ? "s" : ""}…</div>`;
+      const files = await Promise.all(inline.map(async s => ({ name: s.name, data: await toB64(s.file) })));
       const resp = await net("api/ask", {
         method: "POST", headers: headers(), body: JSON.stringify({
-          question, chat_id: chatId, effort: $("effort").value, files, output: $("wantfiles").checked,
+          question, chat_id: chatId, effort: $("effort").value, files, uploads: uploaded, output: $("wantfiles").checked,
           mode: $("mode").value || undefined,
         }),
       });
@@ -1133,80 +1384,23 @@
           : "This server needs an access token. Enter it below and ask again.");
       }
       if (!resp.ok) { const err = await resp.json().catch(() => ({})); throw new Error(err.error || `Server error ${resp.status}`); }
-      streamed = true;
-      const reader = resp.body.getReader();
-      const decoder = new TextDecoder();
-      let buf = "", done = false, finished = false, live = null;
-      while (!done) {
-        const chunk = await reader.read();
-        done = chunk.done;
-        buf += decoder.decode(chunk.value || new Uint8Array(), { stream: !done });
-        let nl;
-        while ((nl = buf.indexOf("\n")) >= 0) {
-          const line = buf.slice(0, nl).trim();
-          buf = buf.slice(nl + 1);
-          if (!line) continue;
-          const ev = JSON.parse(line);
-          if (ev.type === "ping") continue;
-          if (ev.type === "chat") {
-            if (chatId !== ev.chat_id) { chatId = ev.chat_id; $("chattitle").textContent = question.slice(0, 60); loadChats(); }
-          } else if (ev.type === "queued") {
-            bubble.innerHTML = `<div class="status">Waiting for ${ev.position} other question${ev.position > 1 ? "s" : ""} to finish…</div>`;
-          } else if (ev.type === "progress") {
-            if (live) live.status.textContent = ev.message;
-            else bubble.innerHTML = `<div class="status">${esc(ev.message)}</div>`;
-            const li = document.createElement("li");
-            const tm = typeof ev.t === "number" ? `<span class="tm">${ev.t.toFixed(1)}s</span> ` : "";
-            li.innerHTML = `${tm}${esc(ev.stage)}: ${esc(ev.message)}`;
-            stepList.appendChild(li);
-            if (ev.stage === "models") {
-              const w = document.createElement("div"); w.className = "warnline"; w.textContent = ev.message; b.appendChild(w);
-            }
-          } else if (ev.type === "token") {
-            if (!live) {
-              live = { text: "", status: document.createElement("div"), queued: false };
-              live.status.className = "livestatus";
-              bubble.innerHTML = "";
-              b.insertBefore(live.status, bubble.nextSibling);
-            }
-            live.text = ev.reset ? ev.text : live.text + ev.text;
-            if (!live.queued) {
-              const L = live;
-              L.queued = true;
-              requestAnimationFrame(() => { L.queued = false; if (live !== L) return; bubble.innerHTML = markdown(L.text, b.id); scrollDown(); });
-            }
-            continue;
-          } else if (ev.type === "result") {
-            finished = true;
-            if (live) { live.status.remove(); live = null; }
-            bubble.innerHTML = markdown(ev.answer, b.id);
-            renderSources(b, ev.sources);
-            renderOutFiles(b, ev.files, ev.files_id, ev.file_problems);
-            renderBib(b, ev.bibtex);
-            steps.querySelector("summary").textContent = `How I worked this out · ${ev.effort} effort · ${fmtTook(ev.elapsed)}`;
-            if (stepList.children.length) b.appendChild(steps);
-            announce(`${botName} has answered`, `${question}\n${plain(ev.answer)}`, ev.chat_id || chatId);
-            loadChats();
-          } else if (ev.type === "error") {
-            throw new Error(ev.message);
-          }
-          scrollDown();
-        }
-      }
-      if (!finished) throw new TypeError("The connection closed before an answer arrived.");
+      await follow(resp, ctx);
     } catch (e) {
-      if (e instanceof TypeError && chatId && streamed) { lost = chatId; }
+      if (e instanceof TypeError && ctx.seen > 0) lost = true;      // the stream dropped: pick it back up
       else {
-        bubble.innerHTML = `<div class="error">${esc(e.message || String(e))}</div>`;
-        if (e instanceof TypeError && REMOTE) bubble.insertAdjacentHTML("beforeend", `<div class="muted">${esc(unreachable(BASE))}</div>`);
+        ctx.bubble.innerHTML = `<div class="error">${esc(e.message || String(e))}</div>`;
+        if (e instanceof TypeError && REMOTE) ctx.bubble.insertAdjacentHTML("beforeend", `<div class="muted">${esc(unreachable(BASE))}</div>`);
         announce(`${botName} hit a problem`, e.message || String(e), chatId);
       }
     } finally {
-      setBusy(false);
+      if (!lost) { following = null; setBusy(false); }
       scrollDown();
       q.focus();
     }
-    if (lost) waitForAnswer(lost, question, b);
+    if (lost) {
+      if (ctx.jobId) resume(ctx);
+      else { following = null; setBusy(false); waitForAnswer(chatId, question, ctx.b); }
+    }
   }
 
   $("form").addEventListener("submit", (e) => {

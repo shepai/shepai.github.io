@@ -152,10 +152,13 @@ shep --check                # check Ollama, and which models each mode uses</cod
 		With <code>--lan</code>, Windows may ask whether Python can use your network: allow it on private networks.</p>
 
 	<h2>Notifications</h2>
-	<p>Research and 3D designs can take a few minutes. Click the bell at the top of the chat and allow
-		notifications, and you'll get one when an answer is ready while you're in another tab or window. If the
-		connection drops part-way (a laptop going to sleep, or the tunnel restarting), SHEP keeps working and saves
-		the answer, and the page shows it as soon as it's saved.</p>
+	<p>Research and 3D designs can take a few minutes. You can switch tabs, lock your phone or refresh:
+		SHEP keeps working, and when you come back the page picks the answer up where it left off.</p>
+	<p>For notifications, run <code>pip install cryptography</code> where SHEP runs, then click the bell at the top
+		of the chat and allow them. A test one arrives straight away. After that SHEP's server sends one when each
+		answer is ready, even when this page is closed or your phone is locked, and tapping it opens that chat.
+		They're encrypted for your browser on the way. Without <code>cryptography</code>, they only arrive while
+		the page is open.</p>
 
 	<h2>Can't connect?</h2>
 	<ul>
