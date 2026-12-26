@@ -71,9 +71,11 @@
 	<table class="shep-table">
 		<tr><th>Mode</th><th>For</th></tr>
 		<tr><td>Chat</td><td>Everyday questions. It researches and cites when the question needs it.</td></tr>
-		<tr><td>3D design</td><td>3D-printable parts in OpenSCAD. It looks up real dimensions (servos, bearings, screws),
-			plans the part, renders it, checks the renders with a vision model, and hands back the
-			<code>.scad</code>, the <code>.stl</code> and pictures, with a 3D viewer.</td></tr>
+		<tr><td>3D design</td><td>3D-printable parts in OpenSCAD or Python, and edits to STL files you attach. It works from
+			reference pictures (yours, or ones it finds), looks up real dimensions (servos, bearings, screws),
+			breaks the object into parts, builds it, renders it, checks the renders
+			with a vision model, and hands back the <code>.scad</code> or <code>.py</code>, the <code>.stl</code> and
+			pictures, with a 3D viewer.</td></tr>
 		<tr><td>Coding</td><td>Writing, explaining and fixing code. Attach a folder and get files back.</td></tr>
 		<tr><td>Research</td><td>Literature reviews and paper writing, using real papers from Semantic Scholar and
 			arXiv, with BibTeX for your reference manager.</td></tr>
@@ -106,11 +108,13 @@ pip install -e .</code></pre>
 		</li>
 		<li>
 			<h3>Download the models</h3>
-<pre><code>shep models pull --lite     # the smaller, faster set
-shep models pull            # or the full set, for a powerful GPU
+<pre><code>shep models pull --mid      # sized for a 12 GB GPU such as an RTX 3060
+shep models pull --lite     # or the smallest, fastest set
+shep models pull            # or the full set, for a 24 GB GPU
 shep --check                # check Ollama, and which models each mode uses</code></pre>
-			<p><code>shep models pull --lite</code> needs several GB of downloads. For 3D design, also install
-				<a href="https://openscad.org/downloads.html">OpenSCAD</a>.</p>
+			<p>These are several GB of downloads. For 3D design, also install
+				<a href="https://openscad.org/downloads.html">OpenSCAD</a>, and run
+				<code>pip install manifold3d numpy</code> so SHEP can design in Python and edit STL files.</p>
 		</li>
 		<li>
 			<h3>Start SHEP</h3>
