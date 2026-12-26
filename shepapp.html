@@ -880,7 +880,8 @@
     $("mode").value = m.id;
     const tier = $("tier");
     tier.className = "tier" + (m.tier === "missing" ? " warn" : "");
-    tier.textContent = m.tier === "missing" ? "models missing" : (m.tier === "lite" || m.tier === "mixed") ? "lite" : m.tier === "mid" ? "mid" : "";
+    const main = m.main_tier || m.tier;   // the label follows the main model; the tooltip lists every role
+    tier.textContent = m.tier === "missing" ? "models missing" : main === "lite" ? "lite" : main === "mid" ? "mid" : "";
     tier.title = m.tier === "missing" ? "Run: shep models pull   (needs " + m.missing.join(", ") + ")"
       : "Using: " + Object.values(m.models).join(", ");
     q.placeholder = m.id === "cad" ? "Describe a part to design, or attach a .scad to edit…" : `Message ${botName}…`;
