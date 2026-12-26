@@ -189,6 +189,26 @@
   .preview .pv-btn { display: inline-block; border-radius: 7px; padding: 4px 10px; margin-left: 6px; }
   .row { display: flex; gap: 10px; align-items: center; justify-content: space-between; margin: 8px 0; font-size: 14px; }
   .dlg-foot { display: flex; justify-content: flex-end; gap: 8px; padding: 12px 20px; border-top: 1px solid var(--line); }
+  #settings { width: min(520px, 94vw); }
+  #settings .dlg { max-height: min(72vh, 680px); overflow-y: auto; }
+  .tabs { display: flex; gap: 4px; border-bottom: 1px solid var(--line); margin: 0 0 14px;
+    position: sticky; top: -18px; z-index: 1; background: var(--panel); padding-top: 4px; }
+  .tabs button { border: none; border-radius: 8px 8px 0 0; background: none; color: var(--muted); padding: 7px 12px; font-size: 14px; }
+  .tabs button[aria-selected=true] { color: var(--text); box-shadow: inset 0 -2px 0 var(--accent); font-weight: 600; }
+  .tabpane[hidden] { display: none; }
+  .field { display: block; font-size: 14px; margin: 0 0 12px; }
+  .field > span { display: block; margin-bottom: 4px; }
+  .field small { display: block; color: var(--muted); font-size: 12px; margin-top: 3px; }
+  .field input[type=text], .field textarea { width: 100%; font: inherit; font-size: 14px; }
+  .field textarea { min-height: 3.2em; color: var(--text); background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 7px 8px; }
+  .trait { margin: 0 0 14px; }
+  .trait-head { display: flex; justify-content: space-between; font-size: 14px; }
+  .trait-head b { font-weight: 600; }
+  .trait-head .val { font-variant-numeric: tabular-nums; color: var(--muted); }
+  .trait input[type=range] { width: 100%; accent-color: var(--accent); margin: 4px 0 0; }
+  .trait-ends { display: flex; justify-content: space-between; font-size: 12px; color: var(--muted); }
+  .trait-say { font-size: 12px; color: var(--muted); font-style: italic; margin-top: 2px; min-height: 1.2em; }
+  .changed { color: var(--accent); }
 
   /* ---- small screens: sidebar slides over ---- */
   @media (max-width: 760px) {
@@ -284,6 +304,12 @@
 <dialog id="settings">
   <form method="dialog" class="dlg" id="settingsform">
     <h2>Settings</h2>
+    <div class="tabs" role="tablist">
+      <button type="button" role="tab" data-tab="look" aria-selected="true">Look</button>
+      <button type="button" role="tab" data-tab="persona" aria-selected="false">Personality</button>
+      <button type="button" role="tab" data-tab="models" aria-selected="false">Models</button>
+    </div>
+    <div class="tabpane" data-pane="look">
     <h3>Theme</h3>
     <div class="seg" id="themeseg">
       <label><input type="radio" name="theme" value="system">System</label>
@@ -300,8 +326,22 @@
       <span class="pv-bubble" id="pvbubble">Your message</span>
       <span class="pv-btn" id="pvbtn">Send</span>
     </div>
+    </div>
+    <div class="tabpane" data-pane="persona" hidden>
+      <label class="field"><span>What should <span class="botname">SHEP</span> call you?</span>
+        <input type="text" id="username" maxlength="40" placeholder="Your name (optional)" autocomplete="off">
+        <small>It uses your name now and then. Leave it empty to skip names.</small></label>
+      <div id="traits"><div class="muted">Connect to see the personality settings.</div></div>
+      <label class="field"><span>Anything else about how it talks</span>
+        <textarea id="pextra" maxlength="500" rows="2" placeholder="e.g. Use robotics analogies where they help."></textarea></label>
+      <div class="muted" style="font-size:12px">Personality only changes how <span class="botname">SHEP</span> words things.
+        It never changes facts, drops citations or hides uncertainty. Discord uses these sliders too, but not your name.</div>
+      <p><button type="button" id="resetpersona">Reset to <span class="botname">SHEP</span>'s defaults</button></p>
+    </div>
+    <div class="tabpane" data-pane="models" hidden>
     <h3>Models for each mode</h3>
     <div class="models-list" id="modelslist">Loading…</div>
+    </div>
   </form>
   <div class="dlg-foot">
     <button type="button" id="cancelsettings">Cancel</button>
@@ -318,7 +358,9 @@
   let botName = "SHEP";
   let chatId = null;            // the open saved chat (null = new, unsaved)
   let modes = [], modeById = {}, defaultMode = "chat";
-  let settings = { theme: "system", primary: "#1e2a38", secondary: "#e8553e", effort: "medium", write_files: false };
+  let settings = { theme: "system", primary: "#1e2a38", secondary: "#e8553e", effort: "medium", write_files: false,
+    personality: { traits: {}, user_name: "", extra: "" } };
+  let traitInfo = [];           // sliders, from /api/info
 
   const local = {
     get(k) { try { return localStorage.getItem(k) || ""; } catch { return ""; } },
@@ -753,11 +795,55 @@
   const liveUpdate = () => { const s = formSettings(); $("colours").classList.toggle("show", s.theme === "custom"); applyTheme(s); };
   $("settingsform").addEventListener("input", liveUpdate);
   $("settingsform").addEventListener("change", liveUpdate);
-  $("opensettings").onclick = () => { fillSettingsForm(settings); applyTheme(settings); renderModelsList(); $("settings").showModal(); };
+  // ---------- personality ----------
+  const bandOf = (v) => v < 2 ? 0 : v < 4 ? 1 : v < 7 ? 2 : v < 9 ? 3 : 4;   // mirror of persona._band
+  function renderTraits() {
+    const box = $("traits");
+    if (!traitInfo.length) return;
+    box.innerHTML = traitInfo.map(tr => `<div class="trait" data-trait="${esc(tr.id)}">
+        <div class="trait-head"><b>${esc(tr.label)}</b><span class="val"></span></div>
+        <input type="range" min="0" max="10" step="1" aria-label="${esc(tr.label)}">
+        <div class="trait-ends"><span>${esc(tr.low)}</span><span>${esc(tr.high)}</span></div>
+        <div class="trait-say"></div></div>`).join("");
+    box.querySelectorAll(".trait").forEach(el => el.querySelector("input").addEventListener("input", () => paintTrait(el)));
+  }
+  function paintTrait(el) {
+    const tr = traitInfo.find(t => t.id === el.dataset.trait), v = +el.querySelector("input").value;
+    const val = el.querySelector(".val");
+    val.textContent = v === tr.default ? `${v}` : `${v} (default ${tr.default})`;
+    val.classList.toggle("changed", v !== tr.default);
+    el.querySelector(".trait-say").textContent = tr.bands[bandOf(v)] || "No instruction: the model's natural tone.";
+  }
+  function fillPersonality(p) {
+    p = p || {};
+    $("username").value = p.user_name || "";
+    $("pextra").value = p.extra || "";
+    document.querySelectorAll("#traits .trait").forEach(el => {
+      const tr = traitInfo.find(t => t.id === el.dataset.trait);
+      const v = (p.traits || {})[tr.id];
+      el.querySelector("input").value = v === undefined || v === null ? tr.default : v;
+      paintTrait(el);
+    });
+  }
+  function formPersonality() {
+    const traits = {};
+    document.querySelectorAll("#traits .trait").forEach(el => {
+      const tr = traitInfo.find(t => t.id === el.dataset.trait), v = +el.querySelector("input").value;
+      traits[tr.id] = v === tr.default ? null : v;      // null = follow the persona file
+    });
+    return { traits, user_name: $("username").value.trim(), extra: $("pextra").value.trim() };
+  }
+  $("resetpersona").onclick = () => fillPersonality({});
+  document.querySelectorAll(".tabs button").forEach(b => b.onclick = () => {
+    document.querySelectorAll(".tabs button").forEach(x => x.setAttribute("aria-selected", String(x === b)));
+    document.querySelectorAll(".tabpane").forEach(p => p.hidden = p.dataset.pane !== b.dataset.tab);
+  });
+
+  $("opensettings").onclick = () => { fillSettingsForm(settings); fillPersonality(settings.personality); applyTheme(settings); renderModelsList(); $("settings").showModal(); };
   $("cancelsettings").onclick = () => { applyTheme(settings); $("settings").close(); };
   $("settings").addEventListener("cancel", () => applyTheme(settings));
   $("savesettings").onclick = async () => {
-    const s = formSettings();
+    const s = { ...formSettings(), personality: formPersonality() };
     try { settings = await api("api/settings", { method: "POST", body: JSON.stringify(s) }); }
     catch (e) { settings = { ...settings, ...s }; alertInline("Couldn't save settings on the server: " + e.message); }
     local.set("ponder-settings", JSON.stringify(settings));
@@ -842,6 +928,9 @@
     }
     botName = info.name || "SHEP";
     document.title = botName;
+    document.querySelectorAll(".botname").forEach(e => e.textContent = botName);
+    traitInfo = info.traits || [];
+    renderTraits();
     $("name").textContent = botName;
     q.placeholder = `Message ${botName}…`;
     $("wantlabel").textContent = `${botName} can write files`;
