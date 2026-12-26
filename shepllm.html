@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<title>SHEP: a local AI assistant | Dexter Shepherd</title>
+	<link rel="stylesheet" type="text/css" href="style.css">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<meta name="description" content="SHEP is a research assistant that runs on your own PC with Ollama. It searches, cross-checks and cites, designs 3D-printable parts, writes code and helps with literature reviews.">
+	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+	<link rel="shortcut icon" href="assets/test1.ico" type="favicon/ico">
+	<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
+	<style>
+		.shep-steps { counter-reset: step; list-style: none; padding-left: 0; max-width: 78ch; }
+		.shep-steps > li { position: relative; padding: 0 0 .4rem 3rem; margin: 0 0 1.4rem; }
+		.shep-steps > li::before {
+			counter-increment: step; content: counter(step); position: absolute; left: 0; top: -.15rem;
+			width: 2rem; height: 2rem; border-radius: 50%; background: var(--ink); color: #fff;
+			display: flex; align-items: center; justify-content: center; font-weight: bold;
+		}
+		.shep-steps h3 { margin: 0 0 .4rem; }
+		.shep-steps pre { margin: .6rem 0 .4rem; }
+		.shep-table { border-collapse: collapse; margin: .8rem 0 1.4rem; font-size: .95rem; }
+		.shep-table th, .shep-table td { border: 1px solid var(--rule); padding: 7px 12px; text-align: left; vertical-align: top; }
+		.shep-table th { background: #f9fafb; }
+		.shep-shot { max-width: 100%; border: 1px solid var(--rule); border-radius: 8px; box-shadow: 0 6px 24px rgba(0,0,0,.08); }
+		.shep-note { max-width: 78ch; margin: 1rem 0 1.5rem; padding: .8rem 1.1rem; background: #f9fafb; border-left: 4px solid var(--accent); }
+		.shep-note p { margin: 0; }
+	</style>
+</head>
+<body class="backgroundC">
+<div class="topnav">
+<p class="title">Dexter Shepherd</p>
+<div class="topnav-bar">
+	<a class="topnavlogo" href="index.html"><img src="assets/eyeT.png" width="50" height="50" alt="Home"></a>
+	<nav class="topnav-links" aria-label="Main">
+		<a href="index.html">Home</a>
+		<a href="index.html#about">About</a>
+		<a href="publications.html">Publications</a>
+		<a href="contact.html">Contact</a>
+	</nav>
+	<div class="topnav-social">
+		<a href="https://www.linkedin.com/in/dexter-shepherd-1a4a991b8/" class="fa fa-linkedin" aria-label="LinkedIn"></a>
+		<a href="https://scholar.google.com/citations?hl=en&amp;user=hJSy6CYAAAAJ" class="ai ai-google-scholar" aria-label="Google Scholar"></a>
+		<a href="https://github.com/shepai" class="fa fa-github" aria-label="GitHub"></a>
+	</div>
+</div>
+</div>
+
+<div class="main tutorial">
+	<p class="page-meta"><a href="libraries.html">← Libraries and Tools</a></p>
+	<h1>SHEP: a local AI assistant</h1>
+	<p class="lead">SHEP is a research assistant that runs on your own PC, on models you download with
+		<a href="https://ollama.com">Ollama</a>. It decides whether a question needs research, searches the web,
+		reads the pages, has several drafts cross-checked against the sources, and answers with citations.
+		It's the newest of my SHEP chatbots, which started on an Arduino in 2016
+		(<a href="tutorials/build.html">the history is here</a>).</p>
+
+	<p class="button-row">
+		<a class="link-button" href="shepapp.html" target="_blank" rel="noopener"><i class="fa fa-comments" aria-hidden="true"></i> Try SHEP</a>
+		<a class="link-button" href="downloads/ponder.zip" download><i class="fa fa-download" aria-hidden="true"></i> Download (ponder.zip)</a>
+	</p>
+
+	<figure class="fig">
+		<img class="shep-shot" src="assets/shep/shep-app.png" alt="The SHEP chat page: a list of saved chats on the left, an answer in the middle, and a mode picker at the top." width="1280" height="800" loading="lazy">
+		<figcaption>The Try SHEP page, connected to SHEP running on a home PC.</figcaption>
+	</figure>
+
+	<h2>What it does</h2>
+	<p>Every chat has a <b>mode</b>, and each mode uses models suited to it. There's a full set of models
+		and a smaller "lite" set for less powerful PCs.</p>
+	<table class="shep-table">
+		<tr><th>Mode</th><th>For</th></tr>
+		<tr><td>Chat</td><td>Everyday questions. It researches and cites when the question needs it.</td></tr>
+		<tr><td>3D design</td><td>3D-printable parts in OpenSCAD. It looks up real dimensions (servos, bearings, screws),
+			plans the part, renders it, checks the renders with a vision model, and hands back the
+			<code>.scad</code>, the <code>.stl</code> and pictures, with a 3D viewer.</td></tr>
+		<tr><td>Coding</td><td>Writing, explaining and fixing code. Attach a folder and get files back.</td></tr>
+		<tr><td>Research</td><td>Literature reviews and paper writing, using real papers from Semantic Scholar and
+			arXiv, with BibTeX for your reference manager.</td></tr>
+	</table>
+	<p>You can attach files and folders, let SHEP write files back, pick how much effort it spends
+		(low, medium, high or extra), and change its look and personality. Chats are saved on your PC.
+		Besides this page, it works from the terminal, as a desktop app (<code>shep gui</code>), as a
+		Discord bot that answers when you @mention it (<code>shep discord</code>), and as a Python library.</p>
+
+	<h2>Set it up</h2>
+	<p>These steps are for Windows with PowerShell. On macOS and Linux they're the same apart from the
+		install commands and <code>source .venv/bin/activate</code>.</p>
+	<ol class="shep-steps">
+		<li>
+			<h3>Install Ollama</h3>
+			<p>Get it from <a href="https://ollama.com/download">ollama.com/download</a>, or:</p>
+			<pre><code>winget install Ollama.Ollama</code></pre>
+			<p>Then open a new PowerShell window so the <code>ollama</code> command is found.</p>
+		</li>
+		<li>
+			<h3>Install SHEP</h3>
+			<p>You need Python 3.9 or newer. <a href="downloads/ponder.zip" download>Download ponder.zip</a>, unzip it, open
+				PowerShell in the <code>ponder</code> folder, and run:</p>
+			<pre><code>py -m venv .venv
+.venv\Scripts\Activate.ps1
+pip install -e .</code></pre>
+			<p>If PowerShell won't run <code>Activate.ps1</code>, run
+				<code>Set-ExecutionPolicy -Scope CurrentUser RemoteSigned</code> once, then try again.
+				For the Discord bot too, use <code>pip install -e ".[discord]"</code>.</p>
+		</li>
+		<li>
+			<h3>Download the models</h3>
+<pre><code>shep models pull --lite     # the smaller, faster set
+shep models pull            # or the full set, for a powerful GPU
+shep --check                # check Ollama, and which models each mode uses</code></pre>
+			<p><code>shep models pull --lite</code> needs several GB of downloads. For 3D design, also install
+				<a href="https://openscad.org/downloads.html">OpenSCAD</a>.</p>
+		</li>
+		<li>
+			<h3>Start SHEP</h3>
+			<pre><code>shep serve</code></pre>
+			<p>It prints your <b>SHEP address</b>: the server's address with an access key on the end.</p>
+			<pre><code>  Your SHEP address. Paste it into https://shepai.github.io/shepapp.html
+      http://localhost:8000/#key=rkRtoxg3xhIJhirS1IS7fbtm
+  ...or click:  https://shepai.github.io/shepapp.html#connect=http%3A%2F%2Flocalhost...</code></pre>
+			<p>Leave this window open while you use SHEP. The address stays the same each time you start it.</p>
+		</li>
+		<li>
+			<h3>Connect</h3>
+			<p>Open <a href="shepapp.html" target="_blank" rel="noopener">Try SHEP</a>, paste the address and press
+				<b>Connect</b>, or click the second link SHEP printed. Your browser remembers the address, so next time
+				the page connects by itself. If Chrome or Edge asks to let the site reach devices on your network,
+				click <b>Allow</b>.</p>
+		</li>
+	</ol>
+
+	<div class="shep-note"><p>Your questions go straight from your browser to your own PC. Nothing passes
+		through this website: it only provides the page. Keep your SHEP address private, because the key in it lets
+		anyone who has it use your SHEP. <code>shep serve --new-key</code> makes a new key and logs everyone else out.</p></div>
+
+	<h2>From your phone or another computer</h2>
+	<table class="shep-table">
+		<tr><th>Where you are</th><th>Start SHEP with</th><th>Use the address on the line…</th></tr>
+		<tr><td>The same PC</td><td><code>shep serve</code></td><td>Your SHEP address</td></tr>
+		<tr><td>Same Wi-Fi, in Chrome or Edge</td><td><code>shep serve --lan</code></td><td>Home network</td></tr>
+		<tr><td>Anywhere: mobile data, Firefox, Safari</td><td><code>shep serve --tunnel</code></td><td>From anywhere</td></tr>
+	</table>
+	<p><code>--tunnel</code> gives SHEP a public https address through a free
+		<a href="https://developers.cloudflare.com/cloudflare-one/connections/connect-networks/do-more-with-tunnels/trycloudflare/">Cloudflare quick tunnel</a>.
+		No account is needed. Install it once with <code>winget install --id Cloudflare.cloudflared</code> and open a new
+		PowerShell window. The tunnel address changes every time it starts, so paste the new one into the page when it does.
+		With <code>--lan</code>, Windows may ask whether Python can use your network: allow it on private networks.</p>
+
+	<h2>Notifications</h2>
+	<p>Research and 3D designs can take a few minutes. Click the bell at the top of the chat and allow
+		notifications, and you'll get one when an answer is ready while you're in another tab or window. If the
+		connection drops part-way (a laptop going to sleep, or the tunnel restarting), SHEP keeps working and saves
+		the answer, and the page shows it as soon as it's saved.</p>
+
+	<h2>Can't connect?</h2>
+	<ul>
+		<li>Check the PowerShell window running <code>shep serve</code> is still open.</li>
+		<li>Chrome and Edge need you to click <b>Allow</b> when asked about devices on your network. If you clicked
+			Block, click the icon left of the address bar and allow it again.</li>
+		<li>Firefox and Safari block <code>http://</code> addresses on your network from https pages. Use
+			<code>shep serve --tunnel</code> and its https address.</li>
+		<li>"The key in this address is wrong": copy the address SHEP prints now. Someone may have run
+			<code>shep serve --new-key</code>.</li>
+		<li>The <code>README.md</code> in the download covers every option, including the Discord bot, personality
+			settings and making it faster on your GPU.</li>
+	</ul>
+</div>
+</body>
+</html>

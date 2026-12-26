@@ -1,5 +1,12 @@
 const projects = [
     {
+        title: "SHEP: Local AI Assistant",
+        description: "A research assistant that runs on your own PC with Ollama. Researches and cites, designs 3D parts, codes. Try it in your browser.",
+        image: "assets/shep/shep-tile.jpg",
+        link: "shepllm.html"
+    },
+
+    {
         title:"EasyLabel",
         description:"Simple labeller for dataset making",
         image:"https://github.com/shepai/EasyLabel/raw/main/Example%20assets/image.png",

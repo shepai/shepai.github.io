@@ -1,0 +1,1137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Try SHEP | Dexter Shepherd</title>
+<link rel="icon" type="image/png" href="assets/eyeT.png">
+<style>
+  /* Colours are set from JavaScript (applyTheme) so the same names work for every theme. */
+  :root {
+    --bg: #f6f5f2; --panel: #ffffff; --text: #1d1d1b; --muted: #6b6a66; --line: #e3e1db;
+    --accent: #2f6f5e; --accent-text: #ffffff; --user: #e8f0ed; --user-text: #1d1d1b;
+    --code: #f0efea; --err: #a33a2c; --link: #2f6f5e; --sidebar: #efede8;
+  }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; margin: 0; }
+  body {
+    background: var(--bg); color: var(--text);
+    font: 16px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+  #app { display: flex; height: 100%; }
+  button {
+    font: inherit; border: 1px solid var(--line); background: var(--panel); color: var(--text);
+    border-radius: 8px; padding: 6px 12px; cursor: pointer;
+  }
+  button.primary { background: var(--accent); color: var(--accent-text); border-color: var(--accent); }
+  button.ghost { border-color: transparent; background: transparent; }
+  button:disabled { opacity: 0.5; cursor: default; }
+  select, input[type=text], input[type=password] {
+    font: inherit; font-size: 14px; color: var(--text); background: var(--bg);
+    border: 1px solid var(--line); border-radius: 8px; padding: 7px 8px;
+  }
+
+  /* ---- sidebar ---- */
+  #sidebar {
+    width: 268px; flex: none; background: var(--sidebar); border-right: 1px solid var(--line);
+    display: flex; flex-direction: column; min-height: 0;
+  }
+  .brand { display: flex; align-items: center; gap: 10px; padding: 14px 14px 10px; }
+  .brand img { width: 34px; height: 34px; }
+  .brand .name { font-weight: 700; letter-spacing: 0.04em; font-size: 18px; }
+  .brand .sub { color: var(--muted); font-size: 12px; line-height: 1.3; }
+  #newchat { margin: 4px 12px 10px; text-align: left; }
+  #chatlist { flex: 1; overflow-y: auto; padding: 0 8px 8px; }
+  .group { color: var(--muted); font-size: 12px; margin: 12px 8px 4px; }
+  .chatitem {
+    display: flex; align-items: center; gap: 4px; padding: 7px 8px; border-radius: 8px; cursor: pointer;
+    font-size: 14px;
+  }
+  .chatitem:hover { background: var(--panel); }
+  .chatitem.active { background: var(--panel); box-shadow: inset 3px 0 0 var(--accent); }
+  .chatitem .t { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .chatitem button { padding: 0 5px; border: none; background: none; color: var(--muted); font-size: 14px; visibility: hidden; }
+  .chatitem:hover button, .chatitem.active button { visibility: visible; }
+  .side-foot { border-top: 1px solid var(--line); padding: 10px 12px; display: flex; gap: 8px; align-items: center; }
+  .side-foot .sub { color: var(--muted); font-size: 12px; flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  #nochats { color: var(--muted); font-size: 13px; padding: 8px; }
+
+  /* ---- main column ---- */
+  #main { flex: 1; display: flex; flex-direction: column; min-width: 0; }
+  header {
+    display: flex; align-items: center; gap: 10px; padding: 10px 16px; border-bottom: 1px solid var(--line);
+    background: var(--panel);
+  }
+  header h1 { font-size: 16px; margin: 0; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; flex: 1; }
+  #menu { display: none; padding: 4px 10px; }
+  .eye { width: 22px; height: 22px; flex: none; }
+  .eye.busy { animation: blink 1.6s infinite; }
+  @keyframes blink { 0%, 90%, 100% { transform: scaleY(1); } 95% { transform: scaleY(0.1); } }
+  main { flex: 1; overflow-y: auto; }
+  #log { max-width: 820px; margin: 0 auto; padding: 20px 18px 8px; }
+  .msg { margin: 0 0 18px; }
+  .msg.user .bubble {
+    background: var(--user); color: var(--user-text); border-radius: 12px; padding: 10px 14px; margin-left: auto;
+    max-width: 85%; width: fit-content; white-space: pre-wrap;
+  }
+  .msg.bot .bubble { padding: 2px 2px; }
+  .bubble p { margin: 0 0 10px; }
+  .bubble p:last-child { margin-bottom: 0; }
+  .bubble pre { background: var(--code); padding: 10px 12px; border-radius: 8px; overflow-x: auto; font-size: 14px; }
+  .bubble code { background: var(--code); padding: 1px 5px; border-radius: 4px; font-size: 0.92em; }
+  .bubble pre code { background: none; padding: 0; }
+  .bubble a, .sources a, .outfiles a { color: var(--link); }
+  .bubble h3 { margin: 14px 0 6px; font-size: 1em; }
+  .bubble ul, .bubble ol { margin: 0 0 10px; padding-left: 22px; }
+  sup.cite a { text-decoration: none; font-size: 0.8em; }
+  .sources { margin-top: 10px; font-size: 14px; color: var(--muted); }
+  .sources ol { padding-left: 22px; margin: 4px 0 0; }
+  .sources a { color: var(--muted); word-break: break-word; }
+  .meta { margin-top: 6px; font-size: 13px; color: var(--muted); }
+  details.steps { margin-top: 8px; font-size: 13px; color: var(--muted); }
+  details.steps summary { cursor: pointer; }
+  details.steps ol { margin: 6px 0 0; padding-left: 30px; max-height: 240px; overflow-y: auto; }
+  details.steps .tm { font-variant-numeric: tabular-nums; color: var(--muted); display: inline-block; min-width: 4.2em; }
+  .livestatus { color: var(--muted); font-size: 13px; font-style: italic; margin-top: 6px; }
+  .warnline { color: var(--err); font-size: 13px; margin-top: 6px; }
+  .status { color: var(--muted); font-size: 14px; font-style: italic; }
+  .error { color: var(--err); }
+  .muted { color: var(--muted); font-weight: 400; }
+  .empty { color: var(--muted); text-align: center; margin-top: 14vh; }
+  .empty img { width: 84px; height: 84px; margin-bottom: 8px; }
+  .empty h2 { color: var(--text); font-weight: 600; margin: 0 0 4px; }
+  .attached { font-size: 13px; color: var(--muted); margin-top: 4px; text-align: right; }
+  .outfiles {
+    margin-top: 12px; border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; font-size: 14px;
+    background: var(--panel);
+  }
+  .outfiles .head { display: flex; align-items: center; gap: 10px; margin-bottom: 6px; font-weight: 600; }
+  .outfiles .head a { margin-left: auto; font-weight: 400; }
+  .outfiles details { margin: 4px 0; }
+  .outfiles summary { cursor: pointer; }
+  .outfiles summary a { margin-left: 8px; font-size: 13px; }
+  .outfiles pre { background: var(--code); padding: 8px 10px; border-radius: 8px; overflow: auto; max-height: 320px; font-size: 13px; }
+
+  /* ---- modes ---- */
+  #mode { font-size: 14px; padding: 5px 8px; }
+  .tier { font-size: 12px; color: var(--muted); white-space: nowrap; }
+  .tier.warn { color: var(--err); }
+  .modetag { font-size: 11px; color: var(--muted); border: 1px solid var(--line); border-radius: 6px; padding: 0 5px; flex: none; }
+  .renders { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; margin: 10px 0 4px; }
+  .renders figure { margin: 0; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; background: var(--code); cursor: zoom-in; }
+  .renders img { width: 100%; display: block; aspect-ratio: 1; object-fit: contain; }
+  .renders figcaption { font-size: 12px; color: var(--muted); padding: 2px 8px; }
+  .viewer { margin-top: 8px; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; position: relative; background: var(--code); }
+  .viewer canvas { width: 100%; height: 360px; display: block; touch-action: none; cursor: grab; }
+  .viewer .hint { position: absolute; left: 10px; bottom: 8px; font-size: 12px; color: var(--muted); pointer-events: none; }
+  .bib pre { white-space: pre-wrap; }
+  .bib button { font-size: 13px; padding: 3px 10px; margin-top: 4px; }
+  #zoom { border: none; background: transparent; padding: 0; max-width: 92vw; }
+  #zoom img { max-width: 92vw; max-height: 88vh; border-radius: 10px; background: #fff; display: block; }
+  .models-list { font-size: 13px; }
+  .models-list div { margin: 6px 0; }
+  .models-list code { background: var(--code); padding: 1px 5px; border-radius: 4px; }
+
+  /* ---- composer ---- */
+  footer { border-top: 1px solid var(--line); background: var(--panel); }
+  #attachbar {
+    max-width: 820px; margin: 0 auto; padding: 10px 18px 0; display: flex; flex-wrap: wrap;
+    gap: 8px; align-items: center; font-size: 14px;
+  }
+  #attachbar button { font-size: 14px; padding: 4px 10px; }
+  #attachbar label { display: flex; align-items: center; gap: 6px; color: var(--muted); margin-left: auto; cursor: pointer; }
+  .chip {
+    display: inline-flex; align-items: center; gap: 6px; background: var(--user); color: var(--user-text);
+    border-radius: 999px; padding: 2px 4px 2px 10px; font-size: 13px; max-width: 260px;
+  }
+  .chip span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .chip button { border: none; background: none; padding: 0 6px; font-size: 15px; line-height: 1; color: inherit; }
+  #form { max-width: 820px; margin: 0 auto; padding: 12px 18px; display: flex; gap: 10px; align-items: flex-end; }
+  textarea {
+    flex: 1; resize: none; font: inherit; color: var(--text); background: var(--bg);
+    border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; max-height: 200px;
+  }
+  textarea:focus, select:focus, input:focus { outline: 2px solid var(--accent); outline-offset: -1px; }
+  #tokenbar { display: none; max-width: 820px; margin: 0 auto; padding: 10px 18px 0; gap: 8px; }
+  #tokenbar input { flex: 1; }
+  #bell { padding: 3px 8px; font-size: 15px; line-height: 1; }
+  #bell.on { border-color: var(--accent); }
+  #connbtn { font-size: 12px; padding: 3px 8px; max-width: 150px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  #connect input { width: 100%; font-family: ui-monospace, Consolas, monospace; font-size: 13px; }
+  #connect p { font-size: 14px; margin: 0 0 10px; }
+  #connect details { font-size: 13px; color: var(--muted); margin-top: 12px; }
+  #connect details li { margin: 4px 0; }
+  #connect code { background: var(--code); padding: 1px 5px; border-radius: 4px; }
+  #connectmsg { font-size: 14px; margin-top: 8px; min-height: 1em; white-space: pre-line; }
+  #connectmsg.ok { color: var(--muted); }
+  .dlg-foot a { margin-right: auto; align-self: center; font-size: 14px; color: var(--link); }
+
+  /* ---- settings dialog ---- */
+  dialog {
+    border: 1px solid var(--line); border-radius: 14px; background: var(--panel); color: var(--text);
+    padding: 0; width: min(460px, 94vw);
+  }
+  dialog::backdrop { background: rgba(0, 0, 0, 0.45); }
+  .dlg { padding: 18px 20px; }
+  .dlg h2 { margin: 0 0 14px; font-size: 18px; }
+  .dlg h3 { margin: 16px 0 8px; font-size: 14px; color: var(--muted); font-weight: 600; }
+  .seg { display: flex; border: 1px solid var(--line); border-radius: 9px; overflow: hidden; }
+  .seg label { flex: 1; text-align: center; padding: 7px 4px; cursor: pointer; font-size: 14px; }
+  .seg input { display: none; }
+  .seg label:has(input:checked) { background: var(--accent); color: var(--accent-text); }
+  .colours { display: none; gap: 14px; margin-top: 12px; }
+  .colours.show { display: grid; grid-template-columns: 1fr 1fr; }
+  .colour { display: flex; align-items: center; gap: 10px; font-size: 14px; }
+  .colour input[type=color] { width: 44px; height: 34px; border: 1px solid var(--line); border-radius: 8px; padding: 2px; background: none; }
+  .colour small { display: block; color: var(--muted); font-size: 12px; }
+  .preview { margin-top: 12px; border-radius: 10px; padding: 12px; border: 1px solid var(--line); font-size: 14px; }
+  .preview .pv-bubble { display: inline-block; border-radius: 10px; padding: 6px 10px; margin: 6px 0; }
+  .preview .pv-btn { display: inline-block; border-radius: 7px; padding: 4px 10px; margin-left: 6px; }
+  .row { display: flex; gap: 10px; align-items: center; justify-content: space-between; margin: 8px 0; font-size: 14px; }
+  .dlg-foot { display: flex; justify-content: flex-end; gap: 8px; padding: 12px 20px; border-top: 1px solid var(--line); }
+
+  /* ---- small screens: sidebar slides over ---- */
+  @media (max-width: 760px) {
+    #sidebar { position: fixed; inset: 0 auto 0 0; z-index: 20; transform: translateX(-100%); transition: transform 0.2s; box-shadow: 0 0 24px rgba(0,0,0,0.3); }
+    #sidebar.open { transform: none; }
+    #menu { display: inline-block; }
+    .chatitem button { visibility: visible; }
+  }
+</style>
+</head>
+<body>
+<div id="app">
+  <aside id="sidebar">
+    <div class="brand">
+      <img id="logo" src="assets/eyeT.png" alt="" onerror="this.style.display='none'">
+      <div><div class="name" id="name">SHEP</div><div class="sub" id="sub">connecting…</div></div>
+    </div>
+    <button id="newchat" type="button">+ New chat</button>
+    <nav id="chatlist"><div id="nochats">No saved chats yet.</div></nav>
+    <div class="side-foot">
+      <span class="sub" id="savedin"></span>
+      <button id="connbtn" type="button" title="Change which SHEP server this page uses" hidden>⇄ Connect</button>
+      <button id="opensettings" type="button" title="Settings">⚙ Settings</button>
+    </div>
+  </aside>
+
+  <div id="main">
+    <header>
+      <button id="menu" class="ghost" type="button" aria-label="Chats">☰</button>
+      <img class="eye" id="eye" src="assets/eyeT.png" alt="" onerror="this.style.display='none'">
+      <h1 id="chattitle">New chat</h1>
+      <span class="tier" id="tier"></span>
+      <button id="bell" type="button" title="Notify me when an answer is ready">🔕</button>
+      <select id="mode" title="Chat mode" aria-label="Chat mode"></select>
+    </header>
+
+    <main id="scroller">
+      <div id="log"></div>
+    </main>
+
+    <footer>
+      <div id="attachbar">
+        <button type="button" id="addfiles" title="Attach files to read">+ Files</button>
+        <button type="button" id="addfolder" title="Attach a whole folder">+ Folder</button>
+        <input type="file" id="filepick" multiple hidden>
+        <input type="file" id="folderpick" webkitdirectory multiple hidden>
+        <span id="chips"></span>
+        <label title="Let SHEP create files you can download"><input type="checkbox" id="wantfiles"> <span id="wantlabel">SHEP can write files</span></label>
+      </div>
+      <div id="tokenbar">
+        <input id="token" type="password" placeholder="Access token" autocomplete="off">
+        <button id="savetoken" type="button">Save</button>
+      </div>
+      <form id="form">
+        <textarea id="q" rows="1" placeholder="Message SHEP…" autofocus></textarea>
+        <select id="effort" title="Effort: how long SHEP spends researching and checking" aria-label="Effort">
+          <option value="low">Low</option>
+          <option value="medium" selected>Medium</option>
+          <option value="high">High</option>
+          <option value="extra">Extra</option>
+        </select>
+        <button class="primary" id="send" type="submit">Send</button>
+      </form>
+    </footer>
+  </div>
+</div>
+
+<dialog id="zoom"><img alt="" id="zoomimg"></dialog>
+<dialog id="connect">
+  <form class="dlg" id="connectform">
+    <h2>Connect to your SHEP</h2>
+    <p>Run <code>shep serve</code> on the PC with your models, then paste the address it prints.
+      It's remembered in this browser, so you only do this once.</p>
+    <input id="addr" type="text" placeholder="http://localhost:8000/#key=…" autocomplete="off" spellcheck="false" aria-label="SHEP address">
+    <div id="connectmsg"></div>
+    <details>
+      <summary>Can't connect?</summary>
+      <ul>
+        <li>Check the terminal running <code>shep serve</code> is still open.</li>
+        <li>Chrome and Edge ask to let this site reach devices on your network. Click <b>Allow</b>.</li>
+        <li>Firefox and Safari only reach <code>http://localhost</code> on the same PC. From a phone,
+          another network, Firefox or Safari, run <code>shep serve --tunnel</code> and use its https address.</li>
+        <li>Tunnel addresses change each time the tunnel starts: copy the new one.</li>
+      </ul>
+    </details>
+  </form>
+  <div class="dlg-foot">
+    <a id="setuplink" href="#" hidden>Setup instructions</a>
+    <button type="button" id="cancelconnect">Cancel</button>
+    <button type="button" class="primary" id="doconnect">Connect</button>
+  </div>
+</dialog>
+<dialog id="settings">
+  <form method="dialog" class="dlg" id="settingsform">
+    <h2>Settings</h2>
+    <h3>Theme</h3>
+    <div class="seg" id="themeseg">
+      <label><input type="radio" name="theme" value="system">System</label>
+      <label><input type="radio" name="theme" value="light">Light</label>
+      <label><input type="radio" name="theme" value="dark">Dark</label>
+      <label><input type="radio" name="theme" value="custom">Custom</label>
+    </div>
+    <div class="colours" id="colours">
+      <div class="colour"><input type="color" id="primary"><div>Primary<small>background</small></div></div>
+      <div class="colour"><input type="color" id="secondary"><div>Secondary<small>buttons, your messages, links</small></div></div>
+    </div>
+    <div class="preview" id="preview">
+      <div>Answer text looks like this, with a <a href="#" onclick="return false">link</a>.</div>
+      <span class="pv-bubble" id="pvbubble">Your message</span>
+      <span class="pv-btn" id="pvbtn">Send</span>
+    </div>
+    <h3>Models for each mode</h3>
+    <div class="models-list" id="modelslist">Loading…</div>
+  </form>
+  <div class="dlg-foot">
+    <button type="button" id="cancelsettings">Cancel</button>
+    <button type="button" class="primary" id="savesettings">Save</button>
+  </div>
+</dialog>
+
+<script>window.SHEP_REMOTE = {"logo": "assets/eyeT.png", "help": "shepllm.html"};</script>
+<script>
+(() => {
+  const $ = (id) => document.getElementById(id);
+  const log = $("log"), q = $("q"), send = $("send"), eye = $("eye"), scroller = $("scroller");
+  let busy = false;
+  let botName = "SHEP";
+  let chatId = null;            // the open saved chat (null = new, unsaved)
+  let modes = [], modeById = {}, defaultMode = "chat";
+  let settings = { theme: "system", primary: "#1e2a38", secondary: "#e8553e", effort: "medium", write_files: false };
+
+  const local = {
+    get(k) { try { return localStorage.getItem(k) || ""; } catch { return ""; } },
+    set(k, v) { try { v ? localStorage.setItem(k, v) : localStorage.removeItem(k); } catch {} },
+  };
+  const cookie = {
+    get(k) { const m = document.cookie.match(new RegExp("(?:^|; )" + k + "=([^;]*)")); return m ? decodeURIComponent(m[1]) : ""; },
+    set(k, v) { document.cookie = `${k}=${encodeURIComponent(v || "")}; Max-Age=${v ? 31536000 : 0}; Path=/; SameSite=Lax` +
+      (location.protocol === "https:" ? "; Secure" : ""); },
+  };
+
+  // ---------- which server ----------
+  // Served by `shep serve` itself: talk to the same server. On another site (shepai.github.io sets
+  // window.SHEP_REMOTE before this script): talk to the address the visitor pasted. The address is kept
+  // in a cookie; its key in localStorage, so it isn't sent to the website with every page load.
+  const REMOTE = window.SHEP_REMOTE || null;
+  const LOGO = (REMOTE && REMOTE.logo) || "logo.png";
+  let BASE = "";
+  function parseAddress(s) {
+    s = String(s || "").trim();
+    if (!s) throw new Error("Paste the address that `shep serve` printed.");
+    if (!/^https?:\/\//i.test(s)) s = "http://" + s;
+    let u;
+    try { u = new URL(s); } catch { throw new Error("That doesn't look like an address. It should start with http:// or https://"); }
+    const key = new URLSearchParams(u.hash.slice(1)).get("key") || u.searchParams.get("key") || "";
+    const path = u.pathname.replace(/index\.html$/, "").replace(/\/*$/, "/");
+    return { base: u.origin + path, key };
+  }
+  function addressSpace(url) {
+    // Chrome's Local Network Access: an https page may reach http:// devices at home once you allow it
+    let u; try { u = new URL(url, location.href); } catch { return null; }
+    if (u.protocol !== "http:" || u.origin === location.origin) return null;
+    const h = u.hostname.replace(/^\[|\]$/g, "").toLowerCase();
+    if (h === "localhost" || h.endsWith(".localhost") || /^127\./.test(h) || h === "::1") return "loopback";
+    if (/^(10\.|192\.168\.|172\.(1[6-9]|2\d|3[01])\.|169\.254\.)/.test(h) || h.endsWith(".local") || /^f[cd]|^fe80/.test(h)) return "local";
+    return null;
+  }
+  function fetchAny(url, opts = {}) {
+    const space = addressSpace(url);
+    return fetch(url, space ? { ...opts, targetAddressSpace: space } : opts);
+  }
+  const net = (path, opts = {}) => fetchAny(BASE + path, opts);
+  const shortHost = (base) => { try { return new URL(base).host; } catch { return base; } };
+  function useServer(base, key) {
+    BASE = base;
+    if (REMOTE) { cookie.set("shep_server", base); local.set("ponder-token", key); }
+    else if (key) local.set("ponder-token", key);
+  }
+  // an address in the link: #key=... (this server's page) or #connect=<address> (the website)
+  (() => {
+    const h = new URLSearchParams(location.hash.slice(1));
+    let used = false;
+    if (REMOTE && h.get("connect")) { try { const a = parseAddress(h.get("connect")); useServer(a.base, a.key); used = true; } catch {} }
+    else if (!REMOTE && h.get("key")) { local.set("ponder-token", h.get("key")); used = true; }
+    if (used) history.replaceState(null, "", location.pathname + location.search);
+    if (REMOTE && !used && cookie.get("shep_server")) BASE = cookie.get("shep_server");
+  })();
+  document.querySelectorAll('img[src="logo.png"]').forEach(i => i.src = LOGO);
+  document.querySelector('link[rel="icon"]').href = LOGO;
+
+  // ---------- theme (mirror of ponder/theme.py) ----------
+  const LIGHT = { bg: "#f6f5f2", panel: "#ffffff", text: "#1d1d1b", muted: "#6b6a66", line: "#e3e1db",
+    accent: "#2f6f5e", accent_text: "#ffffff", user: "#e8f0ed", user_text: "#1d1d1b", code: "#f0efea",
+    err: "#a33a2c", link: "#2f6f5e", sidebar: "#efede8" };
+  const DARK = { bg: "#161716", panel: "#1f201f", text: "#e9e8e4", muted: "#9a9993", line: "#333431",
+    accent: "#5fb39b", accent_text: "#0f1a16", user: "#23302c", user_text: "#e9e8e4", code: "#2a2b29",
+    err: "#e07a6b", link: "#5fb39b", sidebar: "#111211" };
+  const rgb = (h) => { h = h.replace("#", ""); if (h.length === 3) h = [...h].map(c => c + c).join("");
+    return [0, 2, 4].map(i => parseInt(h.slice(i, i + 2), 16)); };
+  const hex = (c) => "#" + c.map(v => Math.max(0, Math.min(255, Math.round(v))).toString(16).padStart(2, "0")).join("");
+  const lum = (h) => { const [r, g, b] = rgb(h).map(v => { v /= 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; });
+    return 0.2126 * r + 0.7152 * g + 0.0722 * b; };
+  const contrast = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((m, n) => n - m); return (x + 0.05) / (y + 0.05); };
+  const textOn = (h) => contrast(h, "#000000") >= contrast(h, "#ffffff") ? "#000000" : "#ffffff";
+  const mix = (a, b, t) => { const A = rgb(a), B = rgb(b); return hex(A.map((v, i) => v + (B[i] - v) * t)); };
+  const prefersDark = window.matchMedia ? window.matchMedia("(prefers-color-scheme: dark)") : null;
+
+  function palette(s) {
+    let theme = s.theme;
+    if (theme === "system") theme = prefersDark && prefersDark.matches ? "dark" : "light";
+    if (theme === "dark") return DARK;
+    if (theme !== "custom") return LIGHT;
+    const bg = s.primary, accent = s.secondary, text = textOn(bg), dark = text === "#ffffff";
+    return {
+      bg, panel: mix(bg, dark ? "#ffffff" : "#000000", 0.06), text,
+      muted: mix(text, bg, 0.42), line: mix(text, bg, 0.82),
+      accent, accent_text: textOn(accent), user: accent, user_text: textOn(accent),
+      code: mix(bg, text, 0.08), err: dark ? "#ff8a7a" : "#a33a2c",
+      link: contrast(accent, bg) >= 3 ? accent : text,
+      sidebar: mix(bg, dark ? "#000000" : "#ffffff", dark ? 0.18 : 0.35),
+    };
+  }
+  function applyTheme(s) {
+    const p = palette(s);
+    for (const [k, v] of Object.entries(p)) document.documentElement.style.setProperty("--" + k.replace("_", "-"), v);
+    document.documentElement.style.colorScheme = textOn(p.bg) === "#ffffff" ? "dark" : "light";
+    // live preview in the settings dialog
+    $("preview").style.background = p.bg; $("preview").style.color = p.text;
+    $("preview").querySelector("a").style.color = p.link;
+    $("pvbubble").style.background = p.user; $("pvbubble").style.color = p.user_text;
+    $("pvbtn").style.background = p.accent; $("pvbtn").style.color = p.accent_text;
+  }
+  prefersDark?.addEventListener?.("change", () => applyTheme(settings));
+  try { const cached = JSON.parse(local.get("ponder-settings") || "null"); if (cached) settings = { ...settings, ...cached }; } catch {}
+  applyTheme(settings);   // instant, before the server answers
+
+  // ---------- API ----------
+  function headers(json = true) {
+    const h = json ? { "Content-Type": "application/json" } : {};
+    const token = local.get("ponder-token");
+    if (token) h["Authorization"] = "Bearer " + token;
+    return h;
+  }
+  function needKey(msg) {
+    if (REMOTE) showConnect(msg);
+    else $("tokenbar").style.display = "flex";
+  }
+  async function api(path, opts = {}) {
+    const resp = await net(path, { ...opts, headers: headers(!!opts.body) });
+    if (resp.status === 401) {
+      needKey("The key in this address is wrong or old. Copy the address `shep serve` prints now.");
+      throw new Error(REMOTE ? "SHEP didn't accept the key. Connect again with the address it prints."
+        : "This server needs an access token. Enter it below.");
+    }
+    if (!resp.ok) { const e = await resp.json().catch(() => ({})); throw new Error(e.error || `Server error ${resp.status}`); }
+    return resp.json();
+  }
+
+  // ---------- tiny, safe markdown ----------
+  const esc = (s) => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  function inline(s, msgId) {
+    s = s.replace(/`([^`]+)`/g, (_, c) => `<code>${c}</code>`);
+    s = s.replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
+    s = s.replace(/(^|[^*])\*([^*\s][^*]*)\*/g, "$1<em>$2</em>");
+    s = s.replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g, '<a href="$2" target="_blank" rel="noopener noreferrer">$1</a>');
+    s = s.replace(/(^|[\s(])(https?:\/\/[^\s<)]+)/g, '$1<a href="$2" target="_blank" rel="noopener noreferrer">$2</a>');
+    s = s.replace(/\[(\d+(?:\s*,\s*\d+)*)\](?!\()/g, (_, nums) =>
+      nums.split(/\s*,\s*/).map(n => `<sup class="cite"><a href="#${msgId}-src-${n}">[${n}]</a></sup>`).join(""));
+    return s;
+  }
+  function markdown(text, msgId) {
+    const out = [];
+    esc(text).split(/```/).forEach((block, i) => {
+      if (i % 2 === 1) { out.push(`<pre><code>${block.replace(/^[a-z0-9_+-]*\n/i, "")}</code></pre>`); return; }
+      let list = null, para = [];
+      const flush = () => { if (list) { out.push(`<${list.tag}>${list.items.join("")}</${list.tag}>`); list = null; } };
+      const flushPara = () => { if (para.length) { out.push(`<p>${inline(para.join("<br>"), msgId)}</p>`); para = []; } };
+      for (const raw of block.split("\n")) {
+        const line = raw.trimEnd();
+        let m;
+        if (!line.trim()) { flushPara(); flush(); continue; }
+        if ((m = line.match(/^#{1,6}\s+(.*)/))) { flushPara(); flush(); out.push(`<h3>${inline(m[1], msgId)}</h3>`); continue; }
+        if ((m = line.match(/^\s*[-*•]\s+(.*)/)) || (m = line.match(/^\s*\d+[.)]\s+(.*)/))) {
+          flushPara();
+          const tag = /^\s*\d/.test(line) ? "ol" : "ul";
+          if (!list || list.tag !== tag) { flush(); list = { tag, items: [] }; }
+          list.items.push(`<li>${inline(m[1], msgId)}</li>`);
+          continue;
+        }
+        flush(); para.push(line);
+      }
+      flushPara(); flush();
+    });
+    return out.join("");
+  }
+
+  // ---------- messages ----------
+  const fmtSize = (n) => n < 1024 ? `${n} B` : n < 1048576 ? `${(n / 1024).toFixed(1)} KB` : `${(n / 1048576).toFixed(1)} MB`;
+  const fmtTook = (secs) => { secs = Math.round(secs || 0); return secs >= 60 ? `${Math.floor(secs / 60)}m ${String(secs % 60).padStart(2, "0")}s` : `${secs}s`; };
+  function scrollDown() { scroller.scrollTop = scroller.scrollHeight; }
+  function showEmpty(title = "Ask me anything", sub = "I'll research it, cross-check the sources, and cite them. Attach files, or let me write some.") {
+    log.innerHTML = `<div class="empty" id="empty"><img src="${esc(LOGO)}" alt="" onerror="this.remove()"><h2>${esc(title)}</h2><div>${esc(sub)}</div></div>`;
+  }
+  function addMessage(role) {
+    $("empty")?.remove();
+    const el = document.createElement("div");
+    el.className = `msg ${role}`;
+    el.id = "m" + Math.random().toString(36).slice(2, 9);
+    el.innerHTML = `<div class="bubble"></div>`;
+    log.appendChild(el);
+    return el;
+  }
+  function renderUser(text, attachments) {
+    const u = addMessage("user");
+    u.querySelector(".bubble").textContent = text;
+    if (attachments && attachments.length) {
+      const a = document.createElement("div");
+      a.className = "attached";
+      a.textContent = attachments.length > 4 ? `${attachments.length} files attached` : "Attached: " + attachments.join(", ");
+      u.appendChild(a);
+    }
+    return u;
+  }
+  function renderSources(b, sources) {
+    if (!sources || !sources.length) return;
+    const src = document.createElement("div");
+    src.className = "sources";
+    src.innerHTML = "Sources<ol>" + sources.map(s => s.kind === "file"
+      ? `<li id="${b.id}-src-${s.number}" value="${s.number}">${esc(s.title)} <span class="muted">(your file)</span></li>`
+      : `<li id="${b.id}-src-${s.number}" value="${s.number}"><a href="${esc(s.url)}" target="_blank" rel="noopener noreferrer">${esc(s.title || s.url)}</a></li>`
+    ).join("") + "</ol>";
+    b.appendChild(src);
+  }
+  function renderOutFiles(b, files, filesId, problems) {
+    if (!files || !files.length || !filesId) return;
+    const base = `${BASE}api/files/${encodeURIComponent(filesId)}`;
+    const link = (f) => `${base}/${f.path.split("/").map(encodeURIComponent).join("/")}`;
+    const images = files.filter(f => f.kind === "image" || /\.(png|jpe?g)$/i.test(f.path));
+    const model = files.find(f => f.kind === "model" || /\.stl$/i.test(f.path));
+    if (images.length) {
+      const g = document.createElement("div");
+      g.className = "renders";
+      g.innerHTML = images.map(f => `<figure data-src="${esc(link(f))}"><img loading="lazy" src="${esc(link(f))}" alt="${esc(f.path)}">` +
+        `<figcaption>${esc((f.path.split("/").pop().match(/_([a-z]+)\.png$/i) || [, f.path.split("/").pop()])[1])}</figcaption></figure>`).join("");
+      g.querySelectorAll("figure").forEach(fig => fig.onclick = () => { $("zoomimg").src = fig.dataset.src; $("zoom").showModal(); });
+      b.appendChild(g);
+    }
+    if (model) {
+      const v = document.createElement("div");
+      v.className = "viewer";
+      v.innerHTML = `<canvas></canvas><div class="hint">Drag to rotate · scroll to zoom · double-click to reset</div>`;
+      b.appendChild(v);
+      stlViewer(v.querySelector("canvas"), link(model) + "?inline=1");
+    }
+    files = files.filter(f => !images.includes(f));
+    if (!files.length) return;
+    const box = document.createElement("div");
+    box.className = "outfiles";
+    const total = files.reduce((n, f) => n + f.size, 0) + images.reduce((n, f) => n + f.size, 0);
+    box.innerHTML = `<div class="head">Files written <span class="muted">${files.length + images.length} · ${fmtSize(total)}</span>` +
+      `<a href="${base}.zip" download>Download all (.zip)</a></div>` +
+      files.map(f => {
+        const url = link(f);
+        if (f.kind === "model" || f.kind === "binary")
+          return `<div>${esc(f.path)} <span class="muted">${fmtSize(f.size)}</span> <a href="${url}" download>download</a></div>`;
+        return `<details data-link="${esc(url)}"><summary>${esc(f.path)} <span class="muted">${fmtSize(f.size)}</span>` +
+          `<a href="${url}" download>download</a></summary><pre><code>${f.preview !== undefined ? esc(f.preview) : "Loading…"}</code></pre></details>`;
+      }).join("") +
+      (problems && problems.length ? `<div class="muted">${problems.map(esc).join("<br>")}</div>` : "");
+    // saved chats don't carry previews: fetch a file when it's first opened
+    box.querySelectorAll("details").forEach(d => d.addEventListener("toggle", async () => {
+      const code = d.querySelector("code");
+      if (!d.open || code.dataset.loaded || code.textContent !== "Loading…") return;
+      code.dataset.loaded = "1";
+      try { const r = await fetchAny(d.dataset.link); code.textContent = r.ok ? (await r.text()).slice(0, 20000) : "(no longer available)"; }
+      catch { code.textContent = "(couldn't load)"; }
+    }));
+    b.appendChild(box);
+  }
+  function renderBib(b, bib) {
+    if (!bib) return;
+    const n = (bib.match(/^@/gm) || []).length;
+    const d = document.createElement("details");
+    d.className = "outfiles bib";
+    d.innerHTML = `<summary>BibTeX · ${n} reference${n === 1 ? "" : "s"}</summary><pre><code>${esc(bib)}</code></pre><button type="button">Copy BibTeX</button>`;
+    d.querySelector("button").onclick = async (e) => {
+      try { await navigator.clipboard.writeText(bib); e.target.textContent = "Copied"; }
+      catch { e.target.textContent = "Select the text above to copy"; }
+    };
+    b.appendChild(d);
+  }
+  function renderBot(m) {
+    const b = addMessage("bot");
+    b.querySelector(".bubble").innerHTML = markdown(m.content || "", b.id);
+    renderSources(b, m.sources);
+    renderOutFiles(b, m.files, m.files_id, m.file_problems);
+    renderBib(b, m.bibtex);
+    if (m.effort) {
+      const meta = document.createElement("div");
+      meta.className = "meta";
+      meta.textContent = `${m.effort} effort · ${fmtTook(m.elapsed)}`;
+      b.appendChild(meta);
+    }
+    return b;
+  }
+
+  // ---------- 3D viewer (WebGL, no libraries) ----------
+  function parseSTL(buf) {
+    const bytes = new Uint8Array(buf);
+    const head = new TextDecoder().decode(bytes.slice(0, 512)).trimStart();
+    let tris = [];
+    if (head.startsWith("solid") && new TextDecoder().decode(bytes.slice(0, 4096)).includes("facet")) {
+      const nums = new TextDecoder().decode(bytes).match(/vertex\s+([-+\d.eE]+)\s+([-+\d.eE]+)\s+([-+\d.eE]+)/g) || [];
+      for (const v of nums) { const p = v.trim().split(/\s+/); tris.push(+p[1], +p[2], +p[3]); }
+    } else {
+      const dv = new DataView(buf), n = dv.getUint32(80, true);
+      for (let i = 0; i < n && 84 + i * 50 + 50 <= buf.byteLength; i++)
+        for (let k = 0; k < 9; k++) tris.push(dv.getFloat32(84 + i * 50 + 12 + k * 4, true));
+    }
+    const pos = new Float32Array(tris), nor = new Float32Array(pos.length);
+    for (let i = 0; i < pos.length; i += 9) {
+      const ax = pos[i+3]-pos[i], ay = pos[i+4]-pos[i+1], az = pos[i+5]-pos[i+2];
+      const bx = pos[i+6]-pos[i], by = pos[i+7]-pos[i+1], bz = pos[i+8]-pos[i+2];
+      let nx = ay*bz-az*by, ny = az*bx-ax*bz, nz = ax*by-ay*bx; const l = Math.hypot(nx, ny, nz) || 1;
+      nx /= l; ny /= l; nz /= l;
+      for (let k = 0; k < 9; k += 3) { nor[i+k] = nx; nor[i+k+1] = ny; nor[i+k+2] = nz; }
+    }
+    return { pos, nor };
+  }
+  const M = {
+    mul(a, b) { const o = new Float32Array(16); for (let i = 0; i < 4; i++) for (let j = 0; j < 4; j++) { let s = 0; for (let k = 0; k < 4; k++) s += a[k*4+j] * b[i*4+k]; o[i*4+j] = s; } return o; },
+    persp(f, asp, n, fa) { const t = 1 / Math.tan(f / 2); return new Float32Array([t/asp,0,0,0, 0,t,0,0, 0,0,(fa+n)/(n-fa),-1, 0,0,2*fa*n/(n-fa),0]); },
+    rx(a) { const c = Math.cos(a), s = Math.sin(a); return new Float32Array([1,0,0,0, 0,c,s,0, 0,-s,c,0, 0,0,0,1]); },
+    rz(a) { const c = Math.cos(a), s = Math.sin(a); return new Float32Array([c,s,0,0, -s,c,0,0, 0,0,1,0, 0,0,0,1]); },
+    tr(x, y, z) { return new Float32Array([1,0,0,0, 0,1,0,0, 0,0,1,0, x,y,z,1]); },
+  };
+  function stlViewer(canvas, url) {
+    const gl = canvas.getContext("webgl", { antialias: true });
+    if (!gl) { canvas.replaceWith(Object.assign(document.createElement("div"), { className: "muted", textContent: "3D view needs WebGL." })); return; }
+    const vs = `attribute vec3 p; attribute vec3 n; uniform mat4 mvp; uniform mat4 rot; varying float l;
+      void main() { vec3 nn = normalize((rot * vec4(n, 0.0)).xyz); l = 0.35 + 0.65 * max(dot(nn, normalize(vec3(0.4, 0.5, 1.0))), 0.0)
+        + 0.15 * max(dot(nn, vec3(-0.5, -0.3, 0.4)), 0.0); gl_Position = mvp * vec4(p, 1.0); }`;
+    const fs = `precision mediump float; uniform vec3 col; varying float l; void main() { gl_FragColor = vec4(col * l, 1.0); }`;
+    const sh = (type, src) => { const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); return s; };
+    const prog = gl.createProgram(); gl.attachShader(prog, sh(gl.VERTEX_SHADER, vs)); gl.attachShader(prog, sh(gl.FRAGMENT_SHADER, fs)); gl.linkProgram(prog); gl.useProgram(prog);
+    let mesh = null, yaw = -0.6, pitch = 1.0, zoom = 1, center = [0, 0, 0], radius = 1;
+    const css = (v) => getComputedStyle(document.documentElement).getPropertyValue(v).trim() || "#888888";
+    function draw() {
+      if (!mesh) return;
+      const w = canvas.clientWidth, h = canvas.clientHeight, dpr = window.devicePixelRatio || 1;
+      if (canvas.width !== w * dpr || canvas.height !== h * dpr) { canvas.width = w * dpr; canvas.height = h * dpr; }
+      gl.viewport(0, 0, canvas.width, canvas.height);
+      const bg = rgb(css("--code")).map(v => v / 255), col = rgb(css("--accent")).map(v => v / 255);
+      gl.clearColor(bg[0], bg[1], bg[2], 1); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT); gl.enable(gl.DEPTH_TEST);
+      const rot = M.mul(M.rx(-pitch), M.rz(yaw));
+      const model = M.mul(rot, M.tr(-center[0], -center[1], -center[2]));
+      const view = M.tr(0, 0, -radius * 2.6 / zoom);
+      const mvp = M.mul(M.persp(0.8, w / h, radius * 0.05, radius * 20), M.mul(view, model));
+      gl.uniformMatrix4fv(gl.getUniformLocation(prog, "mvp"), false, mvp);
+      gl.uniformMatrix4fv(gl.getUniformLocation(prog, "rot"), false, rot);
+      gl.uniform3fv(gl.getUniformLocation(prog, "col"), col);
+      gl.drawArrays(gl.TRIANGLES, 0, mesh.count);
+    }
+    fetchAny(url).then(r => { if (!r.ok) throw new Error(); return r.arrayBuffer(); }).then(buf => {
+      const { pos, nor } = parseSTL(buf);
+      if (!pos.length) throw new Error();
+      const lo = [Infinity, Infinity, Infinity], hi = [-Infinity, -Infinity, -Infinity];
+      for (let i = 0; i < pos.length; i += 3) for (let k = 0; k < 3; k++) { lo[k] = Math.min(lo[k], pos[i+k]); hi[k] = Math.max(hi[k], pos[i+k]); }
+      center = lo.map((v, k) => (v + hi[k]) / 2); radius = Math.max(1e-3, Math.hypot(hi[0]-lo[0], hi[1]-lo[1], hi[2]-lo[2]) / 2);
+      const bind = (data, name) => { const b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferData(gl.ARRAY_BUFFER, data, gl.STATIC_DRAW);
+        const loc = gl.getAttribLocation(prog, name); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 3, gl.FLOAT, false, 0, 0); };
+      bind(pos, "p"); bind(nor, "n");
+      mesh = { count: pos.length / 3 };
+      draw();
+    }).catch(() => { canvas.parentElement.querySelector(".hint").textContent = "Couldn't load the 3D model."; });
+    let drag = null;
+    canvas.addEventListener("pointerdown", e => { drag = [e.clientX, e.clientY]; canvas.setPointerCapture(e.pointerId); canvas.style.cursor = "grabbing"; });
+    canvas.addEventListener("pointermove", e => { if (!drag) return; yaw += (e.clientX - drag[0]) * 0.01; pitch = Math.max(0, Math.min(Math.PI, pitch - (e.clientY - drag[1]) * 0.01)); drag = [e.clientX, e.clientY]; draw(); });
+    canvas.addEventListener("pointerup", () => { drag = null; canvas.style.cursor = "grab"; });
+    canvas.addEventListener("wheel", e => { e.preventDefault(); zoom = Math.max(0.3, Math.min(8, zoom * (e.deltaY < 0 ? 1.12 : 0.89))); draw(); }, { passive: false });
+    canvas.addEventListener("dblclick", () => { yaw = -0.6; pitch = 1.0; zoom = 1; draw(); });
+    new ResizeObserver(draw).observe(canvas);
+  }
+
+  // ---------- chat list ----------
+  function dayGroup(ts) {
+    const d = new Date(ts * 1000), now = new Date();
+    const days = Math.floor((new Date(now.toDateString()) - new Date(d.toDateString())) / 864e5);
+    return days === 0 ? "Today" : days === 1 ? "Yesterday" : days < 7 ? "Previous 7 days" : days < 30 ? "Previous 30 days" : "Older";
+  }
+  async function loadChats() {
+    let chats = [];
+    try { chats = await api("api/chats"); } catch { return; }
+    const nav = $("chatlist");
+    nav.innerHTML = chats.length ? "" : `<div id="nochats">No saved chats yet.</div>`;
+    let group = "";
+    for (const c of chats) {
+      const g = dayGroup(c.updated);
+      if (g !== group) { group = g; const h = document.createElement("div"); h.className = "group"; h.textContent = g; nav.appendChild(h); }
+      const item = document.createElement("div");
+      item.className = "chatitem" + (c.id === chatId ? " active" : "");
+      const tag = c.mode && c.mode !== defaultMode && modeById[c.mode] ? `<span class="modetag">${esc(modeById[c.mode].name)}</span>` : "";
+      item.innerHTML = `<span class="t" title="${esc(c.title)}">${esc(c.title)}</span>${tag}` +
+        `<button type="button" title="Rename" data-act="rename">✎</button><button type="button" title="Delete" data-act="delete">✕</button>`;
+      item.onclick = async (e) => {
+        const act = e.target.dataset?.act;
+        if (act === "rename") {
+          e.stopPropagation();
+          const title = prompt("Rename chat", c.title);
+          if (title && title.trim()) { await api(`api/chats/${c.id}`, { method: "POST", body: JSON.stringify({ title }) }); if (c.id === chatId) $("chattitle").textContent = title; loadChats(); }
+        } else if (act === "delete") {
+          e.stopPropagation();
+          if (confirm(`Delete “${c.title}”? This also deletes any files it wrote.`)) {
+            await api(`api/chats/${c.id}`, { method: "DELETE" });
+            if (c.id === chatId) newChat();
+            loadChats();
+          }
+        } else openChat(c.id);
+      };
+      nav.appendChild(item);
+    }
+  }
+  async function openChat(id) {
+    if (busy) return;
+    $("sidebar").classList.remove("open");
+    let chat;
+    try { chat = await api(`api/chats/${encodeURIComponent(id)}`); } catch (e) { return alertInline(e.message); }
+    chatId = chat.id;
+    $("chattitle").textContent = chat.title;
+    selectMode(chat.mode || defaultMode, true);
+    log.innerHTML = "";
+    for (const m of chat.messages) m.role === "user" ? renderUser(m.content, m.attachments) : renderBot(m);
+    if (!chat.messages.length) showEmpty();
+    document.querySelectorAll(".chatitem").forEach(el => el.classList.remove("active"));
+    loadChats();
+    scrollDown();
+  }
+  function newChat() {
+    if (busy) return;
+    chatId = null;
+    $("chattitle").textContent = "New chat";
+    selectMode($("mode").value || defaultMode, true);
+    showEmpty();
+    $("sidebar").classList.remove("open");
+    document.querySelectorAll(".chatitem").forEach(el => el.classList.remove("active"));
+    q.focus();
+  }
+  $("newchat").onclick = newChat;
+  $("menu").onclick = () => $("sidebar").classList.toggle("open");
+  scroller.addEventListener("click", () => $("sidebar").classList.remove("open"));
+
+  // ---------- settings ----------
+  function fillSettingsForm(s) {
+    document.querySelectorAll("#themeseg input").forEach(r => r.checked = r.value === s.theme);
+    $("primary").value = s.primary; $("secondary").value = s.secondary;
+    $("colours").classList.toggle("show", s.theme === "custom");
+  }
+  function formSettings() {
+    return { theme: document.querySelector("#themeseg input:checked")?.value || "system",
+      primary: $("primary").value, secondary: $("secondary").value };
+  }
+  const liveUpdate = () => { const s = formSettings(); $("colours").classList.toggle("show", s.theme === "custom"); applyTheme(s); };
+  $("settingsform").addEventListener("input", liveUpdate);
+  $("settingsform").addEventListener("change", liveUpdate);
+  $("opensettings").onclick = () => { fillSettingsForm(settings); applyTheme(settings); renderModelsList(); $("settings").showModal(); };
+  $("cancelsettings").onclick = () => { applyTheme(settings); $("settings").close(); };
+  $("settings").addEventListener("cancel", () => applyTheme(settings));
+  $("savesettings").onclick = async () => {
+    const s = formSettings();
+    try { settings = await api("api/settings", { method: "POST", body: JSON.stringify(s) }); }
+    catch (e) { settings = { ...settings, ...s }; alertInline("Couldn't save settings on the server: " + e.message); }
+    local.set("ponder-settings", JSON.stringify(settings));
+    applyTheme(settings);
+    $("settings").close();
+  };
+  async function loadSettings() {
+    try {
+      settings = { ...settings, ...(await api("api/settings")) };
+      local.set("ponder-settings", JSON.stringify(settings));
+    } catch { /* offline or no token yet: keep cached */ }
+    applyTheme(settings);
+  }
+
+  // ---------- modes ----------
+  function setupModes(info) {
+    modes = info.modes || [];
+    modeById = Object.fromEntries(modes.map(m => [m.id, m]));
+    defaultMode = info.default_mode || (modes[0] && modes[0].id) || "chat";
+    $("mode").innerHTML = modes.map(m => `<option value="${esc(m.id)}" title="${esc(m.description)}">${esc(m.name)}</option>`).join("");
+    $("mode").style.display = modes.length ? "" : "none";
+    selectMode(local.get("ponder-mode") in modeById ? local.get("ponder-mode") : defaultMode, true);
+  }
+  function selectMode(id, applyDefaults) {
+    const m = modeById[id] || modeById[defaultMode];
+    if (!m) return;
+    $("mode").value = m.id;
+    const tier = $("tier");
+    tier.className = "tier" + (m.tier === "missing" ? " warn" : "");
+    tier.textContent = m.tier === "missing" ? "models missing" : (m.tier === "lite" || m.tier === "mixed") ? "lite" : "";
+    tier.title = m.tier === "missing" ? "Run: shep models pull   (needs " + m.missing.join(", ") + ")"
+      : "Using: " + Object.values(m.models).join(", ");
+    q.placeholder = m.id === "cad" ? "Describe a part to design, or attach a .scad to edit…" : `Message ${botName}…`;
+    if (applyDefaults) {
+      if (m.effort) $("effort").value = m.effort;
+      $("wantfiles").checked = !!m.write_files;
+    }
+  }
+  $("mode").onchange = async () => {
+    const id = $("mode").value;
+    selectMode(id, true);
+    local.set("ponder-mode", id);
+    if (chatId) { try { await api(`api/chats/${chatId}`, { method: "POST", body: JSON.stringify({ mode: id }) }); loadChats(); } catch {} }
+  };
+  function renderModelsList() {
+    const box = $("modelslist");
+    if (!modes.length) { box.textContent = "No modes reported by the server."; return; }
+    box.innerHTML = modes.map(m => {
+      const state = m.tier === "missing" ? `<span class="error">missing: ${m.missing.map(x => `<code>${esc(x)}</code>`).join(" ")}</span>`
+        : `${m.tier === "full" ? "full" : m.tier} · ${Object.values(m.models).map(x => `<code>${esc(x)}</code>`).join(" ")}`;
+      return `<div><strong>${esc(m.name)}</strong> — ${state}</div>`;
+    }).join("") + `<div class="muted">Download with <code>shep models pull</code> (or <code>--lite</code> for smaller models). Edit them in <code>~/.shep/modes.toml</code> (<code>shep modes init</code>).</div>`;
+  }
+
+  // ---------- startup ----------
+  function setBusy(on) { busy = on; send.disabled = on; eye.classList.toggle("busy", on); }
+  function unreachable(base) {
+    const host = shortHost(base), space = addressSpace(base);
+    const lines = [`Couldn't reach SHEP at ${host}. Is \`shep serve\` still running?`];
+    if (space) lines.push("If your browser asked about devices on your network, choose Allow and try again. " +
+      "Firefox and Safari block this: use `shep serve --tunnel` and its https address.");
+    if (/trycloudflare\.com$/i.test(host)) lines.push("Tunnel addresses change every time it starts: copy the new one.");
+    return lines.join("\n");
+  }
+  async function start() {
+    if (REMOTE && !BASE) {
+      $("sub").textContent = "not connected"; $("mode").style.display = "none";
+      showEmpty("Connect to your SHEP", "Run shep serve on your PC, then paste the address it prints.");
+      return showConnect();
+    }
+    $("sub").textContent = "connecting…";
+    let info;
+    try {
+      const r = await net("api/info");
+      if (!r.ok) throw new Error(`HTTP ${r.status}`);
+      info = await r.json();
+      if (!info || !Array.isArray(info.modes)) throw new Error("that address isn't a SHEP server");
+    } catch (e) {
+      $("sub").textContent = "can't reach the server";
+      if (REMOTE) { showEmpty("Not connected", `Couldn't reach ${shortHost(BASE)}.`); showConnect(e instanceof TypeError ? unreachable(BASE) : `${shortHost(BASE)}: ${e.message}`); }
+      return false;
+    }
+    botName = info.name || "SHEP";
+    document.title = botName;
+    $("name").textContent = botName;
+    q.placeholder = `Message ${botName}…`;
+    $("wantlabel").textContent = `${botName} can write files`;
+    $("sub").textContent = `${info.model}${info.creator ? " · by " + info.creator : ""}`;
+    if (!info.logo && !REMOTE) document.querySelectorAll("img").forEach(i => i.style.display = "none");
+    if (REMOTE) { $("connbtn").hidden = false; $("connbtn").textContent = "⇄ " + shortHost(BASE); $("connbtn").title = "Connected to " + BASE + " · click to change"; }
+    setupModes(info);
+    if (info.auth && !local.get("ponder-token")) { needKey("This address has no key. Paste the whole address, including the #key=… part."); return false; }
+    try { await api("api/chats"); } catch { return false; }
+    showEmpty();
+    loadSettings(); loadChats();
+    return true;
+  }
+
+  // ---------- connect dialog (website only) ----------
+  function showConnect(msg) {
+    if (!REMOTE) return;
+    const m = $("connectmsg");
+    m.className = msg ? "error" : ""; m.textContent = msg || "";
+    if (!$("addr").value && BASE) $("addr").value = BASE;
+    if (REMOTE.help) { $("setuplink").hidden = false; $("setuplink").href = REMOTE.help; }
+    if (!$("connect").open) $("connect").showModal();
+    $("addr").focus();
+  }
+  $("connbtn").onclick = () => { $("addr").value = ""; showConnect(); };
+  $("cancelconnect").onclick = () => $("connect").close();
+  $("connectform").addEventListener("submit", (e) => { e.preventDefault(); $("doconnect").click(); });
+  $("doconnect").onclick = async () => {
+    let a;
+    try { a = parseAddress($("addr").value); } catch (e) { return showConnect(e.message); }
+    if (!a.key) return showConnect("That address has no key. Copy the whole line, including the #key=… part.");
+    $("connectmsg").className = "ok"; $("connectmsg").textContent = `Connecting to ${shortHost(a.base)}…`;
+    $("doconnect").disabled = true;
+    useServer(a.base, a.key);
+    chatId = null;
+    try {
+      if (await start()) { $("connect").close(); $("addr").value = ""; }
+      else if ($("connect").open && !$("connectmsg").textContent.trim()) showConnect("Couldn't connect.");
+    } finally { $("doconnect").disabled = false; }
+  };
+  $("connbtn").hidden = !REMOTE;
+  $("savetoken").onclick = () => {
+    local.set("ponder-token", $("token").value.trim());
+    $("tokenbar").style.display = "none";
+    loadSettings(); loadChats();
+  };
+  showEmpty();
+  start();
+
+  // ---------- notifications ----------
+  const canNotify = "Notification" in window && window.isSecureContext;
+  let notifyOn = canNotify && local.get("shep-notify") === "1" && Notification.permission === "granted";
+  function paintBell() {
+    $("bell").textContent = notifyOn ? "🔔" : "🔕";
+    $("bell").classList.toggle("on", notifyOn);
+    $("bell").title = !canNotify ? "This browser can't show notifications here"
+      : notifyOn ? "You'll get a notification when an answer is ready (click to turn off)"
+      : "Notify me when an answer is ready";
+  }
+  paintBell();
+  $("bell").onclick = async () => {
+    if (!canNotify) return alertInline("Notifications need a secure page (https:// or http://localhost) in a browser that supports them.");
+    if (notifyOn) { notifyOn = false; local.set("shep-notify", ""); return paintBell(); }
+    const perm = Notification.permission === "default" ? await Notification.requestPermission() : Notification.permission;
+    if (perm !== "granted") { alertInline("Notifications are blocked for this site. Allow them in the browser's site settings (the icon left of the address)."); return; }
+    notifyOn = true; local.set("shep-notify", "1"); paintBell();
+    try { new Notification(`${botName} notifications are on`, { body: "You'll hear from me when an answer is ready.", icon: LOGO, silent: true }); } catch {}
+  };
+  let unseen = 0;
+  const baseTitle = () => botName;
+  window.addEventListener("focus", () => { unseen = 0; document.title = baseTitle(); });
+  function announce(title, body, id) {
+    const away = document.hidden || !document.hasFocus();
+    if (away) { unseen++; document.title = `(${unseen}) ${title}`; }
+    if (!notifyOn || !away) return;
+    try {
+      const n = new Notification(title, { body: body.slice(0, 180), icon: LOGO, tag: id || undefined });
+      n.onclick = () => { window.focus(); n.close(); if (id && id !== chatId) openChat(id); };
+    } catch {}
+  }
+  const plain = (s) => String(s || "").replace(/```[\s\S]*?```/g, "[code]").replace(/[#*_`>\[\]]/g, "").replace(/\s+/g, " ").trim();
+
+  // ---------- lost connection: the run carries on and is saved, so wait for it ----------
+  const sleep = (ms) => new Promise(r => setTimeout(r, ms));
+  const answered = (chat, question) => {
+    const m = chat.messages, n = m.length;
+    return n >= 2 && m[n - 1].role === "assistant" && m[n - 2].role === "user" && m[n - 2].content === question;
+  };
+  async function waitForAnswer(id, question, b) {
+    const bubble = b.querySelector(".bubble");
+    bubble.innerHTML = `<div class="status">Lost the connection, but ${esc(botName)} carries on working. The answer will appear here when it's ready…</div>`;
+    let base = -1;
+    for (let i = 0; i < 720; i++) {          // up to an hour
+      let chat = null;
+      try { chat = await api(`api/chats/${encodeURIComponent(id)}`); } catch {}
+      if (chat) {
+        if (base < 0) { base = chat.messages.length; if (i === 0 && answered(chat, question)) base -= 2; }
+        if (chat.messages.length > base && answered(chat, question)) {
+          const last = chat.messages[chat.messages.length - 1];
+          if (chatId === id) { b.remove(); renderBot(last); scrollDown(); }
+          announce(`${botName} has answered`, `${question}\n${plain(last.content)}`, id);
+          loadChats();
+          return;
+        }
+      }
+      await sleep(5000);
+    }
+    bubble.innerHTML = `<div class="error">Still no answer after an hour. Check the terminal running shep serve.</div>`;
+  }
+
+  // ---------- attachments ----------
+  const SKIP = /(^|\/)(\.[^/]*|node_modules|__pycache__|venv|dist|build)(\/|$)/;
+  const BINARY = /\.(png|jpe?g|gif|bmp|ico|webp|mp3|wav|mp4|mov|avi|zip|gz|tar|7z|rar|exe|dll|so|bin|pyc|o|stl|3mf|step|stp|obj|glb|npy|npz|pt|pth|onnx|h5|pkl|db|sqlite|woff2?|ttf|otf)$/i;
+  const MAX_TOTAL = 25e6, MAX_FILE = 5e6, MAX_COUNT = 200;
+  let attachments = [];   // [{name, file}]
+
+  function renderChips() {
+    const box = $("chips");
+    box.innerHTML = "";
+    if (attachments.length > 6) {
+      const total = attachments.reduce((n, a) => n + a.file.size, 0);
+      const c = document.createElement("span");
+      c.className = "chip";
+      c.innerHTML = `<span>${attachments.length} files · ${fmtSize(total)}</span><button type="button" title="Remove all">×</button>`;
+      c.querySelector("button").onclick = () => { attachments = []; renderChips(); };
+      box.appendChild(c);
+      return;
+    }
+    attachments.forEach((a, i) => {
+      const c = document.createElement("span");
+      c.className = "chip";
+      c.innerHTML = `<span title="${esc(a.name)}">${esc(a.name)}</span><button type="button" title="Remove">×</button>`;
+      c.querySelector("button").onclick = () => { attachments.splice(i, 1); renderChips(); };
+      box.appendChild(c);
+    });
+  }
+  function addFiles(list) {
+    let skipped = 0;
+    for (const f of list) {
+      const name = f.webkitRelativePath || f.name;
+      if (SKIP.test(name) || BINARY.test(name) || f.size > MAX_FILE || attachments.length >= MAX_COUNT) { skipped++; continue; }
+      if (!attachments.some(a => a.name === name)) attachments.push({ name, file: f });
+    }
+    const total = attachments.reduce((n, a) => n + a.file.size, 0);
+    if (total > MAX_TOTAL) { attachments = []; alertInline("Those files add up to more than 25 MB. Try a smaller folder."); }
+    else if (skipped) alertInline(`Skipped ${skipped} file${skipped > 1 ? "s" : ""} (images, binaries, hidden folders or over 5 MB).`);
+    renderChips();
+  }
+  function alertInline(msg) {
+    const n = document.createElement("div");
+    n.className = "msg bot";
+    n.innerHTML = `<div class="bubble status">${esc(msg)}</div>`;
+    $("empty")?.remove();
+    log.appendChild(n);
+    scrollDown();
+  }
+  const toB64 = (file) => new Promise((resolve, reject) => {
+    const r = new FileReader();
+    r.onload = () => resolve(String(r.result).split(",", 2)[1] || "");
+    r.onerror = () => reject(r.error);
+    r.readAsDataURL(file);
+  });
+  $("addfiles").onclick = () => $("filepick").click();
+  $("addfolder").onclick = () => $("folderpick").click();
+  $("filepick").onchange = (e) => { addFiles(e.target.files); e.target.value = ""; };
+  $("folderpick").onchange = (e) => { addFiles(e.target.files); e.target.value = ""; };
+  document.addEventListener("dragover", (e) => e.preventDefault());
+  document.addEventListener("drop", (e) => { e.preventDefault(); if (e.dataTransfer?.files?.length) addFiles(e.dataTransfer.files); });
+
+  // ---------- ask ----------
+  async function ask(question) {
+    setBusy(true);
+    const sending = attachments;
+    attachments = [];
+    renderChips();
+    renderUser(question, sending.map(s => s.name));
+
+    const b = addMessage("bot");
+    const bubble = b.querySelector(".bubble");
+    bubble.innerHTML = `<div class="status">Thinking…</div>`;
+    const steps = document.createElement("details");
+    steps.className = "steps";
+    steps.innerHTML = `<summary>How I worked this out</summary><ol></ol>`;
+    const stepList = steps.querySelector("ol");
+    let streamed = false, lost = null;
+    scrollDown();
+
+    try {
+      if (sending.length) bubble.innerHTML = `<div class="status">Uploading ${sending.length} file${sending.length > 1 ? "s" : ""}…</div>`;
+      const files = await Promise.all(sending.map(async s => ({ name: s.name, data: await toB64(s.file) })));
+      const resp = await net("api/ask", {
+        method: "POST", headers: headers(), body: JSON.stringify({
+          question, chat_id: chatId, effort: $("effort").value, files, output: $("wantfiles").checked,
+          mode: $("mode").value || undefined,
+        }),
+      });
+      if (resp.status === 401) {
+        needKey("SHEP didn't accept the key. Paste the address it prints now.");
+        throw new Error(REMOTE ? "SHEP didn't accept the key. Connect again, then ask again."
+          : "This server needs an access token. Enter it below and ask again.");
+      }
+      if (!resp.ok) { const err = await resp.json().catch(() => ({})); throw new Error(err.error || `Server error ${resp.status}`); }
+      streamed = true;
+      const reader = resp.body.getReader();
+      const decoder = new TextDecoder();
+      let buf = "", done = false, finished = false, live = null;
+      while (!done) {
+        const chunk = await reader.read();
+        done = chunk.done;
+        buf += decoder.decode(chunk.value || new Uint8Array(), { stream: !done });
+        let nl;
+        while ((nl = buf.indexOf("\n")) >= 0) {
+          const line = buf.slice(0, nl).trim();
+          buf = buf.slice(nl + 1);
+          if (!line) continue;
+          const ev = JSON.parse(line);
+          if (ev.type === "ping") continue;
+          if (ev.type === "chat") {
+            if (chatId !== ev.chat_id) { chatId = ev.chat_id; $("chattitle").textContent = question.slice(0, 60); loadChats(); }
+          } else if (ev.type === "queued") {
+            bubble.innerHTML = `<div class="status">Waiting for ${ev.position} other question${ev.position > 1 ? "s" : ""} to finish…</div>`;
+          } else if (ev.type === "progress") {
+            if (live) live.status.textContent = ev.message;
+            else bubble.innerHTML = `<div class="status">${esc(ev.message)}</div>`;
+            const li = document.createElement("li");
+            const tm = typeof ev.t === "number" ? `<span class="tm">${ev.t.toFixed(1)}s</span> ` : "";
+            li.innerHTML = `${tm}${esc(ev.stage)}: ${esc(ev.message)}`;
+            stepList.appendChild(li);
+            if (ev.stage === "models") {
+              const w = document.createElement("div"); w.className = "warnline"; w.textContent = ev.message; b.appendChild(w);
+            }
+          } else if (ev.type === "token") {
+            if (!live) {
+              live = { text: "", status: document.createElement("div"), queued: false };
+              live.status.className = "livestatus";
+              bubble.innerHTML = "";
+              b.insertBefore(live.status, bubble.nextSibling);
+            }
+            live.text = ev.reset ? ev.text : live.text + ev.text;
+            if (!live.queued) {
+              const L = live;
+              L.queued = true;
+              requestAnimationFrame(() => { L.queued = false; if (live !== L) return; bubble.innerHTML = markdown(L.text, b.id); scrollDown(); });
+            }
+            continue;
+          } else if (ev.type === "result") {
+            finished = true;
+            if (live) { live.status.remove(); live = null; }
+            bubble.innerHTML = markdown(ev.answer, b.id);
+            renderSources(b, ev.sources);
+            renderOutFiles(b, ev.files, ev.files_id, ev.file_problems);
+            renderBib(b, ev.bibtex);
+            steps.querySelector("summary").textContent = `How I worked this out · ${ev.effort} effort · ${fmtTook(ev.elapsed)}`;
+            if (stepList.children.length) b.appendChild(steps);
+            announce(`${botName} has answered`, `${question}\n${plain(ev.answer)}`, ev.chat_id || chatId);
+            loadChats();
+          } else if (ev.type === "error") {
+            throw new Error(ev.message);
+          }
+          scrollDown();
+        }
+      }
+      if (!finished) throw new TypeError("The connection closed before an answer arrived.");
+    } catch (e) {
+      if (e instanceof TypeError && chatId && streamed) { lost = chatId; }
+      else {
+        bubble.innerHTML = `<div class="error">${esc(e.message || String(e))}</div>`;
+        if (e instanceof TypeError && REMOTE) bubble.insertAdjacentHTML("beforeend", `<div class="muted">${esc(unreachable(BASE))}</div>`);
+        announce(`${botName} hit a problem`, e.message || String(e), chatId);
+      }
+    } finally {
+      setBusy(false);
+      scrollDown();
+      q.focus();
+    }
+    if (lost) waitForAnswer(lost, question, b);
+  }
+
+  $("form").addEventListener("submit", (e) => {
+    e.preventDefault();
+    const question = q.value.trim();
+    if (!question || busy) return;
+    q.value = ""; q.style.height = "";
+    ask(question);
+  });
+  q.addEventListener("keydown", (e) => {
+    if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); $("form").requestSubmit(); }
+  });
+  q.addEventListener("input", () => { q.style.height = ""; q.style.height = Math.min(q.scrollHeight, 200) + "px"; });
+})();
+</script>
+</body>
+</html>
