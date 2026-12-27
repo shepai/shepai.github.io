@@ -24,6 +24,8 @@
     border-radius: 8px; padding: 6px 12px; cursor: pointer;
   }
   button.primary { background: var(--accent); color: var(--accent-text); border-color: var(--accent); }
+  button.primary.stop { background: transparent; color: var(--err); border-color: var(--err); }
+  button.primary.stop:disabled { opacity: 0.6; }
   button.ghost { border-color: transparent; background: transparent; }
   button:disabled { opacity: 0.5; cursor: default; }
   select, input[type=text], input[type=password] {
@@ -952,7 +954,30 @@
   }
 
   // ---------- startup ----------
-  function setBusy(on) { busy = on; send.disabled = on; eye.classList.toggle("busy", on); }
+  // while an answer is running, Send turns into Stop
+  function setBusy(on) {
+    busy = on;
+    send.disabled = false;
+    send.classList.toggle("stop", on);
+    send.textContent = on ? "■ Stop" : "Send";
+    send.title = on ? `Stop ${botName} (what it has written so far is kept)` : "";
+    eye.classList.toggle("busy", on);
+  }
+  async function stopAnswer() {
+    const ctx = following;
+    if (!ctx || ctx.finished) return;
+    ctx.stopWanted = true;
+    if (!ctx.jobId) { send.disabled = true; send.textContent = "Stopping…"; return; }   // stops once the job exists
+    send.disabled = true; send.textContent = "Stopping…";
+    try {
+      const resp = await net(`api/jobs/${encodeURIComponent(ctx.jobId)}/stop`, { method: "POST", headers: headers(), body: "{}" });
+      if (!resp.ok && resp.status !== 404) throw new Error(`HTTP ${resp.status}`);
+    } catch (e) {
+      send.disabled = false; send.textContent = "■ Stop";
+      const w = document.createElement("div"); w.className = "warnline";
+      w.textContent = `Couldn't send the stop: ${e.message || e}`; ctx.b.appendChild(w);
+    }
+  }
   function unreachable(base) {
     const host = shortHost(base), space = addressSpace(base);
     const lines = [`Couldn't reach SHEP at ${host}. Is \`shep serve\` still running?`];
@@ -1329,6 +1354,7 @@
     ctx.seen++;
     if (ev.type === "chat") {
       ctx.jobId = ev.job_id || ctx.jobId;
+      if (ctx.stopWanted && ctx.jobId) setTimeout(stopAnswer, 0);
       if (chatId !== ev.chat_id) { chatId = ev.chat_id; $("chattitle").textContent = question.slice(0, 60); }
       runningChats.add(ev.chat_id);
       loadChats();
@@ -1370,6 +1396,14 @@
       if (stepList.children.length) b.appendChild(steps);
       runningChats.delete(ev.chat_id || chatId);
       announce(`${botName} has answered`, `${question}\n${plain(ev.answer)}`, ev.chat_id || chatId);
+      loadChats();
+    } else if (ev.type === "stopped") {
+      ctx.finished = true;
+      if (ctx.live) { ctx.live.status.remove(); ctx.live = null; }
+      bubble.innerHTML = markdown(ev.answer, b.id);
+      steps.querySelector("summary").textContent = "How far I got before stopping";
+      if (stepList.children.length) b.appendChild(steps);
+      runningChats.delete(ev.chat_id || chatId);
       loadChats();
     } else if (ev.type === "error") {
       ctx.finished = true;
@@ -1452,8 +1486,9 @@
 
   $("form").addEventListener("submit", (e) => {
     e.preventDefault();
+    if (busy) { stopAnswer(); return; }
     const question = q.value.trim();
-    if (!question || busy) return;
+    if (!question) return;
     q.value = ""; q.style.height = "";
     ask(question);
   });
