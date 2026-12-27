@@ -130,6 +130,9 @@
   .renders figcaption { font-size: 12px; color: var(--muted); padding: 2px 8px; }
   .viewer { margin-top: 8px; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; position: relative; background: var(--code); }
   .viewer canvas { width: 100%; height: 360px; display: block; touch-action: none; cursor: grab; }
+  .modelpick { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+  .modelpick button { font: inherit; font-size: 12px; padding: 4px 10px; border-radius: 999px; border: 1px solid var(--line); background: transparent; color: inherit; cursor: pointer; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .modelpick button.on { background: var(--accent); color: var(--accent-text); border-color: var(--accent); }
   .viewer .hint { position: absolute; left: 10px; bottom: 8px; font-size: 12px; color: var(--muted); pointer-events: none; }
   .bib pre { white-space: pre-wrap; }
   .bib button { font-size: 13px; padding: 3px 10px; margin-top: 4px; }
@@ -572,6 +575,13 @@
     ).join("") + "</ol>";
     b.appendChild(src);
   }
+  // "models/2_hilux/body.stl" -> "2 · body.stl" when several downloaded models, else just the file name
+  function modelLabel(path, all) {
+    const parts = path.split("/"), name = parts.pop();
+    const m = parts.length && /^(\d+)_/.exec(parts[parts.length - 1]);
+    const several = new Set(all.map(f => f.path.split("/").slice(0, -1).join("/"))).size > 1;
+    return m && several ? `${m[1]} · ${name}` : name;
+  }
   function renderOutFiles(b, files, filesId, problems, expires) {
     if (!files || !files.length || !filesId) return;
     const gone = expires && Date.parse(expires) < Date.now();
@@ -586,7 +596,8 @@
     const base = `${BASE}api/files/${encodeURIComponent(filesId)}`;
     const link = (f) => `${base}/${f.path.split("/").map(encodeURIComponent).join("/")}`;
     const images = files.filter(f => f.kind === "image" || /\.(png|jpe?g)$/i.test(f.path));
-    const model = files.find(f => f.kind === "model" || /\.stl$/i.test(f.path));
+    const models = files.filter(f => f.kind === "model" || /\.stl$/i.test(f.path));
+    const model = models[0];
     if (images.length) {
       const g = document.createElement("div");
       g.className = "renders";
@@ -596,11 +607,28 @@
       b.appendChild(g);
     }
     if (model) {
-      const v = document.createElement("div");
-      v.className = "viewer";
-      v.innerHTML = `<canvas></canvas><div class="hint">Drag to rotate · scroll to zoom · double-click to reset</div>`;
-      b.appendChild(v);
-      stlViewer(v.querySelector("canvas"), link(model) + "?inline=1");
+      const holder = document.createElement("div");
+      const show = (m) => {
+        const v = document.createElement("div");
+        v.className = "viewer";
+        v.innerHTML = `<canvas></canvas><div class="hint">Drag to rotate · scroll to zoom · double-click to reset</div>`;
+        holder.querySelector(".viewer")?.remove();
+        holder.appendChild(v);
+        stlViewer(v.querySelector("canvas"), link(m) + "?inline=1");
+      };
+      if (models.length > 1) {
+        const pick = document.createElement("div");
+        pick.className = "modelpick";
+        pick.innerHTML = models.map((m, i) => `<button type="button" class="${i ? "" : "on"}" data-i="${i}">` +
+          `${esc(modelLabel(m.path, models))}</button>`).join("");
+        pick.querySelectorAll("button").forEach(btn => btn.onclick = () => {
+          pick.querySelectorAll("button").forEach(x => x.classList.toggle("on", x === btn));
+          show(models[+btn.dataset.i]);
+        });
+        holder.appendChild(pick);
+      }
+      b.appendChild(holder);
+      show(model);
     }
     files = files.filter(f => !images.includes(f));
     if (!files.length) return;
