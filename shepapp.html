@@ -116,6 +116,8 @@
   #mode { font-size: 14px; padding: 5px 8px; }
   .tier { font-size: 12px; color: var(--muted); white-space: nowrap; }
   .chip small { color: var(--muted); margin-left: 4px; }
+  .outfiles .zipall { font-weight: 600; }
+  .outfiles .keep { font-size: 12px; margin: -2px 0 6px; }
   .chip.failed { border-color: var(--err); }
   .modetag.working { color: var(--accent); border-color: var(--accent); animation: pulse 1.6s ease-in-out infinite; }
   @keyframes pulse { 50% { opacity: .45; } }
@@ -570,8 +572,17 @@
     ).join("") + "</ol>";
     b.appendChild(src);
   }
-  function renderOutFiles(b, files, filesId, problems) {
+  function renderOutFiles(b, files, filesId, problems, expires) {
     if (!files || !files.length || !filesId) return;
+    const gone = expires && Date.parse(expires) < Date.now();
+    const kept = expires && !gone ? `Kept on your PC until ${new Date(expires).toLocaleDateString(undefined, { day: "numeric", month: "short" })}` : "";
+    if (gone) {
+      const n = document.createElement("div");
+      n.className = "outfiles";
+      n.innerHTML = `<div class="head">Files written <span class="muted">${files.length} · removed after ${esc(String(keepDays))} days</span></div>`;
+      b.appendChild(n);
+      return;
+    }
     const base = `${BASE}api/files/${encodeURIComponent(filesId)}`;
     const link = (f) => `${base}/${f.path.split("/").map(encodeURIComponent).join("/")}`;
     const images = files.filter(f => f.kind === "image" || /\.(png|jpe?g)$/i.test(f.path));
@@ -597,7 +608,8 @@
     box.className = "outfiles";
     const total = files.reduce((n, f) => n + f.size, 0) + images.reduce((n, f) => n + f.size, 0);
     box.innerHTML = `<div class="head">Files written <span class="muted">${files.length + images.length} · ${fmtSize(total)}</span>` +
-      `<a href="${base}.zip" download>Download all (.zip)</a></div>` +
+      `<a href="${base}.zip" download class="zipall">⬇ Download everything (.zip)</a></div>` +
+      (kept ? `<div class="muted keep">${esc(kept)}</div>` : "") +
       files.map(f => {
         const url = link(f);
         if (f.kind === "model" || f.kind === "binary")
@@ -632,7 +644,7 @@
     const b = addMessage("bot");
     b.querySelector(".bubble").innerHTML = markdown(m.content || "", b.id);
     renderSources(b, m.sources);
-    renderOutFiles(b, m.files, m.files_id, m.file_problems);
+    renderOutFiles(b, m.files, m.files_id, m.file_problems, m.files_expires);
     renderBib(b, m.bibtex);
     if (m.effort) {
       const meta = document.createElement("div");
@@ -951,7 +963,7 @@
     showEmpty();
     loadSettings(); await loadChats();
     hasJobs = !!info.jobs; pushServer = !!info.push;
-    uploadsOn = !!info.uploads; maxFileMB = info.max_upload_mb || 5;
+    uploadsOn = !!info.uploads; maxFileMB = info.max_upload_mb || 5; keepDays = info.keep_days || 30;
     const wanted = window.__openChat; window.__openChat = null;
     if (wanted) await openChat(wanted);
     resumeRunning(wanted);
@@ -1177,6 +1189,7 @@
   const PICTURE = /\.(png|jpe?g|stl)$/i;    // kept as files: pictures and 3D models for 3D design mode
   const MAX_COUNT = 200;
   let uploadsOn = false, maxFileMB = 5;     // set from the server's /api/info
+  let keepDays = 30;
   const maxFile = () => (uploadsOn ? maxFileMB : 5) * 1e6;
   const maxTotal = () => uploadsOn ? 2e9 : 25e6;
   let attachments = [];   // [{name, file, state: "uploading" | "ready" | "failed", id, promise, error}]
@@ -1318,7 +1331,7 @@
       if (ctx.live) { ctx.live.status.remove(); ctx.live = null; }
       bubble.innerHTML = markdown(ev.answer, b.id);
       renderSources(b, ev.sources);
-      renderOutFiles(b, ev.files, ev.files_id, ev.file_problems);
+      renderOutFiles(b, ev.files, ev.files_id, ev.file_problems, ev.files_expires);
       renderBib(b, ev.bibtex);
       steps.querySelector("summary").textContent = `How I worked this out · ${ev.effort} effort · ${fmtTook(ev.elapsed)}`;
       if (stepList.children.length) b.appendChild(steps);
