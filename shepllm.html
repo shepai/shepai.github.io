@@ -58,6 +58,7 @@
 	<p class="button-row">
 		<a class="link-button" href="shepapp.html" target="_blank" rel="noopener"><i class="fa fa-comments" aria-hidden="true"></i> Try SHEP</a>
 		<a class="link-button" href="downloads/ponder.zip" download><i class="fa fa-download" aria-hidden="true"></i> Download (ponder.zip)</a>
+		<a class="link-button" href="#android"><i class="fa fa-android" aria-hidden="true"></i> Android app (optional)</a>
 	</p>
 
 	<figure class="fig">
@@ -111,9 +112,9 @@ pip install -e .</code></pre>
 		</li>
 		<li>
 			<h3>Download the models</h3>
-<pre><code>shep models pull --mid      # sized for a 12 GB GPU such as an RTX 3060
-shep models pull --lite     # or the smallest, fastest set
-shep models pull            # or the full set, for a 24 GB GPU
+<pre><code>shep models pull --mid      # a gaming PC with a 12 GB GPU, such as an RTX 3060 (gemma4, mimo-v2.6)
+shep models pull --lite     # a decent home computer: an 8 GB GPU, or none (qwen3.5 4B/2B)
+shep models pull            # a GPU workstation, ~40 GB+ of GPU memory (qwen4 35B)
 shep --check                # check Ollama, and which models each mode uses</code></pre>
 			<p>These are several GB of downloads. For 3D design, also install
 				<a href="https://openscad.org/downloads.html">OpenSCAD</a>, and run
@@ -153,6 +154,32 @@ shep --check                # check Ollama, and which models each mode uses</cod
 		No account is needed. Install it once with <code>winget install --id Cloudflare.cloudflared</code> and open a new
 		PowerShell window. The tunnel address changes every time it starts, so paste the new one into the page when it does.
 		With <code>--lan</code>, Windows may ask whether Python can use your network: allow it on private networks.</p>
+
+	<h2 id="android">Android app (optional)</h2>
+	<p>You don't need an app: Try SHEP works in your phone's browser. If you'd rather have SHEP as an app on an
+		Android phone, there's a small one. It shows the same chat, asks for your SHEP address once
+		(you can change it later with <b>Change server</b>), keeps watching answers that are still running and
+		notifies you when they're ready, and saves the files SHEP makes to your phone.</p>
+	<p class="button-row">
+		<a class="link-button" href="downloads/SHEP.apk" download type="application/vnd.android.package-archive"><i class="fa fa-download" aria-hidden="true"></i> Download SHEP.apk</a>
+	</p>
+	<table class="shep-table">
+		<tr><th>Version</th><td>1.0</td></tr>
+		<tr><th>Needs</th><td>Android 10 or newer</td></tr>
+		<tr><th>Size</th><td>46 KB</td></tr>
+		<tr><th>Permissions</th><td>Internet (to reach your SHEP), notifications, and running in the background
+			while an answer finishes</td></tr>
+		<tr><th>SHA-256</th><td><code style="word-break: break-all;">0b1c70a7d40b80e0606b19c1f5f043238d897ae29d5b37a285f448fb69feb36c</code></td></tr>
+	</table>
+	<ol>
+		<li>Open this page on your phone and tap <b>Download SHEP.apk</b>.</li>
+		<li>Open the downloaded file. The app isn't from the Play Store, so Android asks you to let your browser
+			install apps: allow it for this one install (you can turn it off again afterwards). If Play Protect asks,
+			choose to install anyway.</li>
+		<li>Open SHEP, paste your SHEP address (the same one you'd paste into Try SHEP) and allow notifications.</li>
+	</ol>
+	<p>Start SHEP on your PC with <code>shep serve --tunnel</code> to use the app away from home, or
+		<code>shep serve --lan</code> on the same Wi-Fi.</p>
 
 	<h2>Notifications</h2>
 	<p>Research and 3D designs can take a few minutes. You can switch tabs, lock your phone or refresh:
