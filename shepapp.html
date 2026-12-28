@@ -1150,6 +1150,9 @@
     const m = e.data || {};
     if (m.type === "open-chat" && m.chat_id && !busy) openChat(m.chat_id).then(() => resumeRunning(m.chat_id));
     if (m.type === "shep-push") loadChats();
+    if (m.type === "new-address" && m.connect && REMOTE) {
+      try { const a = parseAddress(m.connect); useServer(a.base, a.key); location.reload(); } catch {}
+    }
   });
   const plain = (s) => String(s || "").replace(/```[\s\S]*?```/g, "[code]").replace(/[#*_`>\[\]]/g, "").replace(/\s+/g, " ").trim();
 

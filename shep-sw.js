@@ -10,7 +10,7 @@ self.addEventListener("push", (e) => {
     const wins = await self.clients.matchAll({ type: "window", includeUncontrolled: true });
     // someone is looking at SHEP right now: tell the page instead of popping up a notification
     const watching = wins.find(c => c.visibilityState === "visible" && c.focused);
-    if (watching && d.kind !== "test") {
+    if (watching && d.kind !== "test" && d.kind !== "address") {
       wins.forEach(c => c.postMessage({ type: "shep-push", data: d }));
       return;
     }
@@ -28,6 +28,11 @@ self.addEventListener("notificationclick", (e) => {
   e.waitUntil((async () => {
     const wins = await self.clients.matchAll({ type: "window", includeUncontrolled: true });
     const open = wins.find(c => c.url.split("#")[0] === page.split("#")[0]) || wins[0];
+    if (d.connect) {                      // the tunnel restarted with a new address: reconnect to it
+      if (open) { await open.focus(); open.postMessage({ type: "new-address", connect: d.connect }); return; }
+      await self.clients.openWindow(page.split("#")[0] + "#connect=" + encodeURIComponent(d.connect));
+      return;
+    }
     if (open) {
       await open.focus();
       if (d.chat_id) open.postMessage({ type: "open-chat", chat_id: d.chat_id });
